@@ -1,5 +1,9 @@
 R_DEF: Internal format may change without notice
 local
+id cryptoRawButton
+id cryptoSampleButton
+id cryptoStepButton
+id dataRecyclerView
 id dataText
 id exportButton
 id exportText
@@ -10,6 +14,7 @@ id simulateButton
 id statusText
 id subtitleText
 id titleText
+id tvOutput
 id typeText
 id uidText
 layout activity_main
