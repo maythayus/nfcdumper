@@ -13,8 +13,8 @@ echo "Stratégie: Lecture déverrouillée imbriquée → Authentification → Va
 echo ""
 
 # Vérification des outils
-if ! command -v nfc-mfclassic &> /dev/null; then
-    echo "❌ nfc-mfclassic non trouvé"
+if ! command -v proxmark3 &> /dev/null; then
+    echo "❌ proxmark3 non trouvé"
     exit 1
 fi
 
