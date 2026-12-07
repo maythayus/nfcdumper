@@ -1,0 +1,16 @@
+[31m[-][0m Client pm3 introuvable.
+
+  Le client Proxmark3 (pm3) n'est pas installé. Commandes à lancer TOI-MÊME
+  (elles demandent sudo, je ne peux pas les exécuter seul) :
+
+    # Dépendances de build (Arch / Omarchy)
+    sudo pacman -S --needed base-devel readline bzip2 lz4 qt6-base \
+                            bluez libusb gd pkgconf
+
+    # Récupérer et compiler le client Iceman (le standard actuel)
+    git clone https://github.com/RfidResearchGroup/proxmark3.git ~/proxmark3
+    cd ~/proxmark3
+    make clean && make -j"$(nproc)"      # ou: make PLATFORM=PM3RDV4 -j$(nproc)
+    sudo make install                    # installe pm3 dans /usr/local/bin
+
+  Alternative AUR :  yay -S proxmark3-rrg-git
