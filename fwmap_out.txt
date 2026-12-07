@@ -1,0 +1,198 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (464 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 113 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 113 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (1439 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 224 extension points (115 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /tmp/claude-1000/s/305690817656/scratchpad/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_s3nrn82 (HeadlessAnalyzer)  
+INFO  Creating project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_s3nrn82 (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_s3nrn82 (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/maythayus/Work/nfc_backup/sec_s3nrn82_firmware.ORIGINAL.bin (HeadlessAnalyzer)  
+INFO  Successfully applied "-loader-baseAddr" to "Base Address" (old: "null", new: "0x2000") (ProgramLoader)  
+INFO  Using Loader: Raw Binary (ProgramLoader)  
+INFO  Using Language/Compiler: ARM:LE:32:Cortex:default (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64] (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/maythayus/Work/nfc_backup/sec_s3nrn82_firmware.ORIGINAL.bin (HeadlessAnalyzer)  
+WARN  Decompiling 0000f0d8, pcode error at 0000f258: Unable to resolve constructor at 0000f258 (DecompileCallback)  
+WARN  Decompiling 0000f0d8, pcode error at 0000f1d2: Unable to resolve constructor at 0000f1d2 (DecompileCallback)  
+WARN  Decompiling 0000f0d8, pcode error at 0000f12c: Failed to resolve varnode <thv_Qd0>, index=11 (DecompileCallback)  
+WARN  Decompiling 00011912, pcode error at 00011b4c: Unable to resolve constructor at 00011b4c (DecompileCallback)  
+WARN  Decompiling 00011912, pcode error at 00011a82: Unable to resolve constructor at 00011a82 (DecompileCallback)  
+WARN  Decompiling 00011912, pcode error at 00011a78: Unable to resolve constructor at 00011a78 (DecompileCallback)  
+WARN  Decompiling 00011912, pcode error at 00011c58: Unable to resolve constructor at 00011c58 (DecompileCallback)  
+WARN  Decompiling 00011912, pcode error at 00011c50: Unable to resolve constructor at 00011c50 (DecompileCallback)  
+WARN  Decompiling 000119ae, pcode error at 00011c58: Unable to resolve constructor at 00011c58 (DecompileCallback)  
+WARN  Decompiling 000119ae, pcode error at 00011c50: Unable to resolve constructor at 00011c50 (DecompileCallback)  
+WARN  Decompiling 000119ae, pcode error at 00011c46: Unable to resolve constructor at 00011c46 (DecompileCallback)  
+WARN  Decompiling 000119ae, pcode error at 00011bd8: Unable to resolve constructor at 00011bd8 (DecompileCallback)  
+WARN  Decompiling 000119ae, pcode error at 00011bca: Unable to resolve constructor at 00011bca (DecompileCallback)  
+WARN  Decompiling 0000de04, pcode error at 0000e058: Unable to resolve constructor at 0000e058 (DecompileCallback)  
+WARN  Decompiling 0000de04, pcode error at ff805e6c: Could not follow disassembly flow into non-existing memory at ff805e6c (DecompileCallback)  
+WARN  Decompiling 0000de04, pcode error at 0000de60: Unable to resolve constructor at 0000de60 (DecompileCallback)  
+WARN  Decompiling 0000de04, pcode error at 0000de5e: Unable to resolve constructor at 0000de5e (DecompileCallback)  
+WARN  Decompiling 0000e91e, pcode error at 0000ea3c: Unable to resolve constructor at 0000ea3c (DecompileCallback)  
+WARN  Decompiling 0000e91e, pcode error at 0000ea36: Unable to resolve constructor at 0000ea36 (DecompileCallback)  
+WARN  Decompiling 0000e91e, pcode error at 0000e9b0: Unable to resolve constructor at 0000e9b0 (DecompileCallback)  
+WARN  Decompiling 0000e91e, pcode error at 0000e998: Unable to resolve constructor at 0000e998 (DecompileCallback)  
+WARN  Decompiling 0000ba42, pcode error at 0000bc44: Unable to resolve constructor at 0000bc44 (DecompileCallback)  
+WARN  Decompiling 0000ba42, pcode error at 0000bbdc: Unable to resolve constructor at 0000bbdc (DecompileCallback)  
+WARN  Decompiling 0000ba42, pcode error at 0000bbcc: Unable to resolve constructor at 0000bbcc (DecompileCallback)  
+WARN  Decompiling 0000ba42, pcode error at 0000bbc0: Unable to resolve constructor at 0000bbc0 (DecompileCallback)  
+WARN  Decompiling 0000ba42, pcode error at 0000bbbc: Unable to resolve constructor at 0000bbbc (DecompileCallback)  
+WARN  Decompiling 000193d8, pcode error at 000195cc: Unable to resolve constructor at 000195cc (DecompileCallback)  
+WARN  Decompiling 000193d8, pcode error at 000195c4: Unable to resolve constructor at 000195c4 (DecompileCallback)  
+WARN  Decompiling 000193d8, pcode error at 000195ac: Unable to resolve constructor at 000195ac (DecompileCallback)  
+WARN  Decompiling 000193d8, pcode error at 00019592: Unable to resolve constructor at 00019592 (DecompileCallback)  
+WARN  Decompiling 00018aa0, pcode error at 00018c32: Unable to resolve constructor at 00018c32 (DecompileCallback)  
+WARN  Decompiling 0000f83c, pcode error at 0000f86a: Failed to resolve varnode <thv_Qm0>, index=15 (DecompileCallback)  
+WARN  Decompiling 0000918e, pcode error at 000092c2: Unable to resolve constructor at 000092c2 (DecompileCallback)  
+WARN  Decompiling 0000918e, pcode error at 00009202: Unable to resolve constructor at 00009202 (DecompileCallback)  
+WARN  Decompiling 00012fa6, pcode error at 000131e2: Unable to resolve constructor at 000131e2 (DecompileCallback)  
+WARN  Decompiling 00012fa6, pcode error at 000131ce: Unable to resolve constructor at 000131ce (DecompileCallback)  
+WARN  Decompiling 00022644, pcode error at 00022828: Unable to resolve constructor at 00022828 (DecompileCallback)  
+WARN  Decompiling 00022644, pcode error at 0002281e: Unable to resolve constructor at 0002281e (DecompileCallback)  
+WARN  Decompiling 00022644, pcode error at 000227fe: Failed to resolve varnode <thv_Qd1>, index=7 (DecompileCallback)  
+WARN  Decompiling 00022644, pcode error at 000226d8: Unable to resolve constructor at 000226d8 (DecompileCallback)  
+WARN  Decompiling 00017e24, pcode error at 00018084: Unable to resolve constructor at 00018084 (DecompileCallback)  
+WARN  Decompiling 00017e24, pcode error at 0001807e: Unable to resolve constructor at 0001807e (DecompileCallback)  
+WARN  Decompiling 00017e24, pcode error at 0001806c: Unable to resolve constructor at 0001806c (DecompileCallback)  
+WARN  Decompiling 00017e24, pcode error at 00018056: Unable to resolve constructor at 00018056 (DecompileCallback)  
+WARN  Decompiling 00023c10, pcode error at 00023e94: Unable to resolve constructor at 00023e94 (DecompileCallback)  
+WARN  Decompiling 00023c10, pcode error at 00023e8a: Unable to resolve constructor at 00023e8a (DecompileCallback)  
+WARN  Decompiling 00023c10, pcode error at 00023e30: Failed to resolve varnode <thv_Qn1>, index=7 (DecompileCallback)  
+WARN  Decompiling 00007000, pcode error at 000071fe: Unable to resolve constructor at 000071fe (DecompileCallback)  
+WARN  Decompiling 00007000, pcode error at 000071e6: Failed to resolve varnode <thv_Qd0>, index=7 (DecompileCallback)  
+WARN  Decompiling 00007000, pcode error at 000071da: Unable to resolve constructor at 000071da (DecompileCallback)  
+WARN  Decompiling 00007000, pcode error at 00007188: Unable to resolve constructor at 00007188 (DecompileCallback)  
+WARN  Decompiling 0000704a, pcode error at 000071fe: Unable to resolve constructor at 000071fe (DecompileCallback)  
+WARN  Decompiling 0000704a, pcode error at 000071e6: Failed to resolve varnode <thv_Qd0>, index=7 (DecompileCallback)  
+WARN  Decompiling 0000704a, pcode error at 000071da: Unable to resolve constructor at 000071da (DecompileCallback)  
+WARN  Decompiling 0000704a, pcode error at 00007188: Unable to resolve constructor at 00007188 (DecompileCallback)  
+WARN  Decompiling 0000657a, pcode error at 00006766: Unable to resolve constructor at 00006766 (DecompileCallback)  
+WARN  Decompiling 0000657a, pcode error at 00006758: Unable to resolve constructor at 00006758 (DecompileCallback)  
+WARN  Decompiling 00018fe0, pcode error at 000191e6: Unable to resolve constructor at 000191e6 (DecompileCallback)  
+WARN  Decompiling 00018fe0, pcode error at 000191de: Unable to resolve constructor at 000191de (DecompileCallback)  
+WARN  Decompiling 00018fe0, pcode error at 000191be: Unable to resolve constructor at 000191be (DecompileCallback)  
+WARN  Decompiling 00018fe0, pcode error at 0001919a: Unable to resolve constructor at 0001919a (DecompileCallback)  
+WARN  Decompiling 00018fe0, pcode error at 00019190: Unable to resolve constructor at 00019190 (DecompileCallback)  
+INFO  Packed database cache: /home/maythayus/.cache/ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+WARN  Decompiling 00014cc6, pcode error at 00014ee8: Unable to resolve constructor at 00014ee8 (DecompileCallback)  
+WARN  Decompiling 00014cc6, pcode error at 00014ea0: Unable to resolve constructor at 00014ea0 (DecompileCallback)  
+WARN  Decompiling 00014cc6, pcode error at 00014d82: Unable to resolve constructor at 00014d82 (DecompileCallback)  
+WARN  Decompiling 00014cc6, pcode error at 00014d3c: Unable to resolve constructor at 00014d3c (DecompileCallback)  
+WARN  Decompiling 0000769c, pcode error at 0000789a: Unable to resolve constructor at 0000789a (DecompileCallback)  
+WARN  Decompiling 0000769c, pcode error at 00007870: Unable to resolve constructor at 00007870 (DecompileCallback)  
+WARN  Decompiling 0000769c, pcode error at 00007868: Unable to resolve constructor at 00007868 (DecompileCallback)  
+WARN  Decompiling 000062ca, pcode error at 000064bc: Unable to resolve constructor at 000064bc (DecompileCallback)  
+WARN  Decompiling 000062ca, pcode error at 000064b2: Unable to resolve constructor at 000064b2 (DecompileCallback)  
+WARN  Decompiling 000062ca, pcode error at 0000649c: Unable to resolve constructor at 0000649c (DecompileCallback)  
+WARN  Decompiling 00014230, pcode error at 00014438: Failed to resolve varnode <thv_Qd0>, index=11 (DecompileCallback)  
+WARN  Decompiling 00014230, pcode error at 00014434: Unable to resolve constructor at 00014434 (DecompileCallback)  
+WARN  Decompiling 00014230, pcode error at 0001441c: Unable to resolve constructor at 0001441c (DecompileCallback)  
+WARN  Decompiling 00014230, pcode error at 000143dc: Unable to resolve constructor at 000143dc (DecompileCallback)  
+WARN  Decompiling 00014230, pcode error at 000143d8: Unable to resolve constructor at 000143d8 (DecompileCallback)  
+WARN  Decompiling 000075aa, pcode error at 000076a8: Unable to resolve constructor at 000076a8 (DecompileCallback)  
+WARN  Decompiling 000075aa, pcode error at 0000789a: Unable to resolve constructor at 0000789a (DecompileCallback)  
+WARN  Decompiling 000075aa, pcode error at 00007870: Unable to resolve constructor at 00007870 (DecompileCallback)  
+WARN  Decompiling 000075aa, pcode error at 00007868: Unable to resolve constructor at 00007868 (DecompileCallback)  
+WARN  Decompiling 0001991c, pcode error at 00019b1e: Unable to resolve constructor at 00019b1e (DecompileCallback)  
+WARN  Decompiling 0001991c, pcode error at 00019b0a: Unable to resolve constructor at 00019b0a (DecompileCallback)  
+WARN  Decompiling 0001ede8, pcode error at 0001efe8: Unable to resolve constructor at 0001efe8 (DecompileCallback)  
+WARN  Decompiling 0001ede8, pcode error at 0001ef86: Unable to resolve constructor at 0001ef86 (DecompileCallback)  
+WARN  Decompiling 0001ede8, pcode error at 0001eecc: Unable to resolve constructor at 0001eecc (DecompileCallback)  
+WARN  Decompiling 000066ce, pcode error at 000068ac: Unable to resolve constructor at 000068ac (DecompileCallback)  
+WARN  Decompiling 000066ce, pcode error at 00006856: Unable to resolve constructor at 00006856 (DecompileCallback)  
+WARN  Decompiling 000066ce, pcode error at 0000684e: Unable to resolve constructor at 0000684e (DecompileCallback)  
+WARN  Decompiling 000066ce, pcode error at 000067b2: Unable to resolve constructor at 000067b2 (DecompileCallback)  
+WARN  Decompiling 0002031c, pcode error at 0002052c: Failed to resolve varnode <thv_Qn0>, index=1 (DecompileCallback)  
+WARN  Decompiling 0002031c, pcode error at 000204ce: Unable to resolve constructor at 000204ce (DecompileCallback)  
+WARN  Decompiling 0002031c, pcode error at 00020498: Unable to resolve constructor at 00020498 (DecompileCallback)  
+WARN  Decompiling 0002031c, pcode error at 0002047a: Unable to resolve constructor at 0002047a (DecompileCallback)  
+INFO  -----------------------------------------------------
+    ARM Constant Reference Analyzer            0.621 secs
+    ARM Symbol                                 0.000 secs
+    ASCII Strings                              0.162 secs
+    Apply Data Archives                        0.189 secs
+    Call-Fixup Installer                       0.004 secs
+    Create Address Tables                      0.016 secs
+    Create Address Tables - One Time           0.037 secs
+    Create Function                            0.119 secs
+    Data Reference                             0.019 secs
+    Decompiler Switch Analysis                 7.662 secs
+    Demangler GNU                              0.008 secs
+    Disassemble                                0.434 secs
+    Disassemble Entry Points                   0.000 secs
+    Embedded Media                             0.005 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.013 secs
+    Function Start Pre Search                  0.011 secs
+    Function Start Search                      0.061 secs
+    Function Start Search After Code           0.056 secs
+    Function Start Search After Data           0.001 secs
+    Function Start Search delayed - One Time   0.000 secs
+    Non-Returning Functions - Discovered       0.026 secs
+    Reference                                  0.086 secs
+    Shared Return Calls                        0.020 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.402 secs
+    Subroutine References                      0.177 secs
+    Subroutine References - One Time           0.000 secs
+-----------------------------------------------------
+     Total Time   10 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/maythayus/Work/nfc_backup/sec_s3nrn82_firmware.ORIGINAL.bin (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: FwMap.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /tmp/claude-1000/s/305690817656/scratchpad/ghidra_scripts/FwMap.java (HeadlessAnalyzer)  
+INFO  FwMap.java> image base = 00000000 (GhidraScript)  
+INFO  FwMap.java> nb fonctions = 807 (GhidraScript)  
+INFO  FwMap.java> 
+=== 16 premiers mots @ base === (GhidraScript)  
+INFO  FwMap.java> 
+=== listing autour de +0xac === (GhidraScript)  
+INFO  FwMap.java>   (pas d'instructions decodees ici — zone data ou non analysee) (GhidraScript)  
+INFO  FwMap.java> 
+instructions totales decodees = 32265 (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///home/maythayus/Work/nfc_backup/sec_s3nrn82_firmware.ORIGINAL.bin (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///home/maythayus/Work/nfc_backup/sec_s3nrn82_firmware.ORIGINAL.bin (HeadlessAnalyzer)  
+INFO  /sec_s3nrn82_firmware.ORIGINAL.bin: file created (maythayus) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /sec_s3nrn82_firmware.ORIGINAL.bin (fw_s3nrn82:/sec_s3nrn82_firmware.ORIGINAL.bin) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

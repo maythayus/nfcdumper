@@ -1,0 +1,28 @@
+MIFARE Classic Crypto1 Card Mode Patch Report
+============================================================
+
+Patched firmware: sec_s3nrn82_firmware.PATCHED.bin
+Original firmware: sec_s3nrn82_firmware.ORIGINAL.bin
+Patch entries applied: 629
+
+Summary of modifications:
+----------------------------------------
+  Entry 0: offset=0x     0, length=  40 bytes
+  Entry 1: offset=0x     1, length=  39 bytes
+  Entry 2: offset=0x     2, length=  38 bytes
+  Entry 3: offset=0x     3, length=  37 bytes
+  Entry 4: offset=0x     4, length=  36 bytes
+  Entry 5: offset=0x     5, length=  35 bytes
+  Entry 6: offset=0x     6, length=  34 bytes
+  Entry 7: offset=0x     7, length=  33 bytes
+  Entry 8: offset=0x     8, length=  32 bytes
+  Entry 9: offset=0x     9, length=  31 bytes
+
+... and 619 more entries
+
+The patch enables Crypto1 authentication by properly initializing:
+- TagState structure (address 0x20002000)
+- NFC command/data pointers (addresses 0x40020200, 0x40020100)
+- Crypto1 MAC computation tables
+- Authentication state machine flow control
+- Block address validation for MIFARE Classic protocol

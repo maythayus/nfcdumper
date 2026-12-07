@@ -1,0 +1,1082 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (529 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 113 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 113 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (1043 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /tmp/claude-1000/s/305690817656/scratchpad/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_s3nrn82 (HeadlessAnalyzer)  
+INFO  Opening project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_s3nrn82 (HeadlessProject)  
+INFO  REPORT: Processing project file: /sec_s3nrn82_firmware.ORIGINAL.bin (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: RfSem.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /tmp/claude-1000/s/305690817656/scratchpad/ghidra_scripts/RfSem.java (HeadlessAnalyzer)  
+INFO  RfSem.java> ### Fonctions touchant les registres RF cibles ### (GhidraScript)  
+INFO  RfSem.java>   FUN_0000c604               @0000c604   384o  regs: +0x100  (GhidraScript)  
+INFO  RfSem.java>   FUN_0000707a               @0000707a   488o  regs: +0x78  (GhidraScript)  
+INFO  RfSem.java> 
+### Décompilation des 4 plus petites ### (GhidraScript)  
+INFO  RfSem.java> 
+===== FUN_0000c604 @0000c604 ===== (GhidraScript)  
+WARN  Decompiler: Codelabel switchD_0000c60e_caseD_22 overlaps object: pcRam0000c654 (DecompileProcess)  
+WARN  Decompiler: Codelabel switchD_0000c60e_caseD_3a overlaps object: pcRam0000c684 (DecompileProcess)  
+INFO  RfSem.java> 
+/* WARNING: Function: __ARM_common_switch8 replaced with injection: switch8_r3 */
+/* WARNING (jumptable): Removing unreachable block (ram,0x0000c60e) */
+/* WARNING: Removing unreachable block (ram,0x0000c60e) */
+
+code * FUN_0000c604(code *UNRECOVERED_JUMPTABLE)
+
+{
+  code cVar1;
+  code *pcVar2;
+  code *pcVar3;
+  uint *puVar4;
+  int iVar5;
+  code *pcVar6;
+  code *pcVar7;
+  uint uVar8;
+  code *pcVar9;
+  uint uVar10;
+  undefined4 *unaff_r4;
+  uint unaff_r5;
+  uint unaff_r6;
+  int unaff_r7;
+  bool bVar11;
+  undefined4 in_cr6;
+  undefined4 in_cr11;
+  undefined8 in_d6;
+  undefined8 unaff_d8;
+  undefined8 unaff_d13;
+  undefined8 in_d16;
+  
+  pcVar3 = DAT_0000ca7c;
+  pcVar2 = DAT_0000ca78;
+  uVar8 = 0;
+  pcVar7 = pcRam0000c654 + -0x20;
+  bVar11 = UNRECOVERED_JUMPTABLE == (code *)0x0;
+  pcVar6 = UNRECOVERED_JUMPTABLE;
+  if ((code *)(uint)bRam0000c612 <= UNRECOVERED_JUMPTABLE) {
+    pcVar6 = (code *)(uint)bRam0000c612;
+  }
+  pcVar9 = (code *)((uint)(byte)pcVar6[0xc613] * 2);
+  cVar1 = SUB41(UNRECOVERED_JUMPTABLE,0);
+  switch(pcVar6[0xc613]) {
+  case (code)0x0:
+    break;
+  case (code)0x1:
+    goto switchD_0000c60e_caseD_1;
+  case (code)0x2:
+    goto switchD_0000c60e_caseD_2;
+  case (code)0x3:
+    goto switchD_0000c60e_caseD_3;
+  case (code)0x4:
+    goto switchD_0000c60e_caseD_4;
+  case (code)0x5:
+    goto switchD_0000c60e_caseD_5;
+  case (code)0x6:
+    UNRECOVERED_JUMPTABLE = (code *)0x2;
+  case (code)0x7:
+    goto switchD_0000c60e_caseD_b;
+  case (code)0x8:
+    UNRECOVERED_JUMPTABLE = (code *)0x3;
+  case (code)0x9:
+    goto switchD_0000c60e_caseD_b;
+  case (code)0xa:
+    UNRECOVERED_JUMPTABLE = (code *)&Reset;
+  case (code)0xb:
+    goto switchD_0000c60e_caseD_b;
+  case (code)0xc:
+    goto switchD_0000c60e_caseD_c;
+  case (code)0xd:
+    pcRam0000c654[-0x1c] = (code)0x0;
+  case (code)0xe:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0xf:
+    UNRECOVERED_JUMPTABLE = pcRam0000c654;
+  case (code)0x10:
+    UNRECOVERED_JUMPTABLE = UNRECOVERED_JUMPTABLE + 0x28;
+switchD_0000c60e_caseD_11:
+    UNRECOVERED_JUMPTABLE = (code *)(uint)(byte)UNRECOVERED_JUMPTABLE[3];
+switchD_0000c60e_caseD_12:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0x11:
+    goto switchD_0000c60e_caseD_11;
+  case (code)0x12:
+    goto switchD_0000c60e_caseD_12;
+  case (code)0x13:
+    pcVar7 = pcRam0000c654;
+  case (code)0x14:
+    pcVar7 = pcVar7 + -0x20;
+switchD_0000c60e_caseD_15:
+    pcVar7[1] = cVar1;
+switchD_0000c60e_caseD_16:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0x15:
+    goto switchD_0000c60e_caseD_15;
+  case (code)0x16:
+    goto switchD_0000c60e_caseD_16;
+  case (code)0x17:
+  case (code)0x18:
+switchD_0000c60e_caseD_19:
+    if (UNRECOVERED_JUMPTABLE == (code *)0x0) {
+switchD_0000c60e_caseD_1d:
+      pcVar7 = pcRam0000c684;
+switchD_0000c60e_caseD_1e:
+      pcVar7 = pcVar7 + 0x3c;
+switchD_0000c60e_caseD_1f:
+    }
+    else {
+switchD_0000c60e_caseD_1a:
+      pcVar7 = pcRam0000c684;
+    }
+switchD_0000c60e_caseD_1b:
+switchD_0000c60e_caseD_1c:
+    break;
+  case (code)0x19:
+    goto switchD_0000c60e_caseD_19;
+  case (code)0x1a:
+    goto switchD_0000c60e_caseD_1a;
+  case (code)0x1b:
+    goto switchD_0000c60e_caseD_1b;
+  case (code)0x1c:
+    goto switchD_0000c60e_caseD_1c;
+  case (code)0x1d:
+    goto switchD_0000c60e_caseD_1d;
+  case (code)0x1e:
+    goto switchD_0000c60e_caseD_1e;
+  case (code)0x1f:
+    goto switchD_0000c60e_caseD_1f;
+  case (code)0x20:
+  case (code)0x21:
+switchD_0000c60e_caseD_22:
+    UNRECOVERED_JUMPTABLE = (code *)0x0;
+switchD_0000c60e_caseD_23:
+switchD_0000c60e_caseD_24:
+    *(undefined4 *)((int)UNRECOVERED_JUMPTABLE * 2) = 0;
+switchD_0000c60e_caseD_25:
+switchD_0000c60e_caseD_26:
+switchD_0000c60e_caseD_27:
+switchD_0000c60e_caseD_28:
+switchD_0000c60e_caseD_29:
+switchD_0000c60e_caseD_2a:
+switchD_0000c60e_caseD_2b:
+switchD_0000c60e_caseD_2c:
+switchD_0000c60e_caseD_2d:
+switchD_0000c60e_caseD_2e:
+  case (code)0x30:
+switchD_0000c60e_caseD_30:
+switchD_0000c60e_caseD_31:
+switchD_0000c60e_caseD_32:
+    UNRECOVERED_JUMPTABLE = (code *)0x0;
+switchD_0000c60e_caseD_33:
+    UNRECOVERED_JUMPTABLE = (code *)((int)UNRECOVERED_JUMPTABLE << 4);
+switchD_0000c60e_caseD_34:
+switchD_0000c60e_caseD_35:
+    pcVar7 = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_36:
+    UNRECOVERED_JUMPTABLE = pcVar7;
+    pcVar7 = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_37:
+    *(code **)UNRECOVERED_JUMPTABLE = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_38:
+code_r0x0000c684:
+switchD_0000c60e_caseD_3a:
+switchD_0000c60e_caseD_3b:
+switchD_0000c60e_caseD_3c:
+switchD_0000c60e_caseD_3d:
+    break;
+  case (code)0x22:
+    goto switchD_0000c60e_caseD_22;
+  case (code)0x23:
+    goto switchD_0000c60e_caseD_23;
+  case (code)0x24:
+    goto switchD_0000c60e_caseD_24;
+  case (code)0x25:
+    goto switchD_0000c60e_caseD_25;
+  case (code)0x26:
+    goto switchD_0000c60e_caseD_26;
+  case (code)0x27:
+    goto switchD_0000c60e_caseD_27;
+  case (code)0x28:
+    goto switchD_0000c60e_caseD_28;
+  case (code)0x29:
+    goto switchD_0000c60e_caseD_29;
+  case (code)0x2a:
+    goto switchD_0000c60e_caseD_2a;
+  case (code)0x2b:
+    goto switchD_0000c60e_caseD_2b;
+  case (code)0x2c:
+    goto switchD_0000c60e_caseD_2c;
+  case (code)0x2d:
+    goto switchD_0000c60e_caseD_2d;
+  case (code)0x2e:
+    goto switchD_0000c60e_caseD_2e;
+  case (code)0x2f:
+    goto switchD_0000c60e_caseD_30;
+  case (code)0x31:
+    goto switchD_0000c60e_caseD_31;
+  case (code)0x32:
+    goto switchD_0000c60e_caseD_32;
+  case (code)0x33:
+    goto switchD_0000c60e_caseD_33;
+  case (code)0x34:
+    goto switchD_0000c60e_caseD_34;
+  case (code)0x35:
+    goto switchD_0000c60e_caseD_35;
+  case (code)0x36:
+    goto switchD_0000c60e_caseD_36;
+  case (code)0x37:
+    goto switchD_0000c60e_caseD_37;
+  case (code)0x38:
+    goto switchD_0000c60e_caseD_38;
+  case (code)0x39:
+    goto code_r0x0000c684;
+  case (code)0x3a:
+    goto switchD_0000c60e_caseD_3a;
+  case (code)0x3b:
+    goto switchD_0000c60e_caseD_3b;
+  case (code)0x3c:
+    goto switchD_0000c60e_caseD_3c;
+  case (code)0x3d:
+    goto switchD_0000c60e_caseD_3d;
+  case (code)0x3e:
+    UNRECOVERED_JUMPTABLE = DAT_0000ca6c;
+  case (code)0x3f:
+    UNRECOVERED_JUMPTABLE = *(code **)UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_40:
+                    /* WARNING: Could not recover jumptable at 0x0000c692. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    pcVar6 = (code *)(*UNRECOVERED_JUMPTABLE)();
+    return pcVar6;
+  case (code)0x40:
+    goto switchD_0000c60e_caseD_40;
+  case (code)0x41:
+  case (code)0x42:
+switchD_0000c60e_caseD_43:
+    break;
+  case (code)0x43:
+    goto switchD_0000c60e_caseD_43;
+  case (code)0x44:
+    pcVar7 = DAT_0000ca70;
+  case (code)0x45:
+    pcVar7 = pcVar7 + -0x48;
+switchD_0000c60e_caseD_46:
+    pcVar7[6] = cVar1;
+switchD_0000c60e_caseD_47:
+    break;
+  case (code)0x46:
+    goto switchD_0000c60e_caseD_46;
+  case (code)0x47:
+    goto switchD_0000c60e_caseD_47;
+  case (code)0x48:
+    break;
+  case (code)0x49:
+    UNRECOVERED_JUMPTABLE = DAT_0000ca70;
+  case (code)0x4a:
+    UNRECOVERED_JUMPTABLE = UNRECOVERED_JUMPTABLE + -0x48;
+switchD_0000c60e_caseD_4b:
+    UNRECOVERED_JUMPTABLE = (code *)(uint)(byte)UNRECOVERED_JUMPTABLE[0x1f];
+switchD_0000c60e_caseD_4c:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0x4b:
+    goto switchD_0000c60e_caseD_4b;
+  case (code)0x4c:
+    goto switchD_0000c60e_caseD_4c;
+  case (code)0x4d:
+    pcVar7 = DAT_0000ca70;
+  case (code)0x4e:
+    pcVar7 = pcVar7 + -0x48;
+switchD_0000c60e_caseD_4f:
+    pcVar7[0x1f] = cVar1;
+switchD_0000c60e_caseD_50:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0x4f:
+    goto switchD_0000c60e_caseD_4f;
+  case (code)0x50:
+    goto switchD_0000c60e_caseD_50;
+  case (code)0x51:
+    pcVar7 = DAT_0000ca70;
+  case (code)0x52:
+    pcVar7 = pcVar7 + -0x48;
+switchD_0000c60e_caseD_53:
+    pcVar7[0x1e] = cVar1;
+switchD_0000c60e_caseD_54:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0x53:
+    goto switchD_0000c60e_caseD_53;
+  case (code)0x54:
+    goto switchD_0000c60e_caseD_54;
+  case (code)0x55:
+    pcVar7 = DAT_0000ca70;
+  case (code)0x56:
+    pcVar7 = pcVar7 + -0x48;
+switchD_0000c60e_caseD_57:
+    pcVar7[10] = cVar1;
+switchD_0000c60e_caseD_58:
+    break;
+  case (code)0x57:
+    goto switchD_0000c60e_caseD_57;
+  case (code)0x58:
+    goto switchD_0000c60e_caseD_58;
+  case (code)0x59:
+  case (code)0x5a:
+    unaff_r4 = DAT_0000ca74;
+switchD_0000c60e_caseD_5b:
+    pcVar7 = (code *)*unaff_r4;
+switchD_0000c60e_caseD_5c:
+    UNRECOVERED_JUMPTABLE = (code *)&Reset;
+switchD_0000c60e_caseD_5d:
+    pcVar7 = (code *)((uint)pcVar7 & ~(uint)UNRECOVERED_JUMPTABLE);
+switchD_0000c60e_caseD_5e:
+    *unaff_r4 = pcVar7;
+switchD_0000c60e_caseD_5f:
+    pcVar7 = (code *)*unaff_r4;
+switchD_0000c60e_caseD_60:
+    pcVar7 = (code *)((uint)pcVar7 | (uint)UNRECOVERED_JUMPTABLE);
+switchD_0000c60e_caseD_61:
+    *unaff_r4 = pcVar7;
+switchD_0000c60e_caseD_76:
+    pcVar7 = (code *)*unaff_r4;
+switchD_0000c60e_caseD_77:
+    pcVar7 = (code *)((uint)pcVar7 & ~(uint)UNRECOVERED_JUMPTABLE);
+switchD_0000c60e_caseD_78:
+    *unaff_r4 = pcVar7;
+switchD_0000c60e_caseD_79:
+    UNRECOVERED_JUMPTABLE = (code *)0xa;
+switchD_0000c60e_caseD_7a:
+    FUN_0000227a(UNRECOVERED_JUMPTABLE);
+switchD_0000c60e_caseD_7c:
+    UNRECOVERED_JUMPTABLE = (code *)*unaff_r4;
+  case (code)0x7d:
+switchD_0000c60e_caseD_7d:
+    unaff_r5 = 2;
+switchD_0000c60e_caseD_7e:
+    UNRECOVERED_JUMPTABLE = (code *)((uint)UNRECOVERED_JUMPTABLE | unaff_r5);
+switchD_0000c60e_caseD_7f:
+    *unaff_r4 = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_80:
+    UNRECOVERED_JUMPTABLE = (code *)unaff_r4[9];
+switchD_0000c60e_caseD_81:
+    unaff_r6 = 8;
+switchD_0000c60e_caseD_82:
+    UNRECOVERED_JUMPTABLE = (code *)((uint)UNRECOVERED_JUMPTABLE | unaff_r6);
+switchD_0000c60e_caseD_83:
+    unaff_r4[9] = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_84:
+    UNRECOVERED_JUMPTABLE = (code *)0x19;
+switchD_0000c60e_caseD_85:
+    FUN_0000227a(UNRECOVERED_JUMPTABLE);
+switchD_0000c60e_caseD_87:
+    UNRECOVERED_JUMPTABLE = (code *)*unaff_r4;
+switchD_0000c60e_caseD_88:
+    UNRECOVERED_JUMPTABLE = (code *)((uint)UNRECOVERED_JUMPTABLE & ~unaff_r5);
+switchD_0000c60e_caseD_89:
+    *unaff_r4 = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_8a:
+    UNRECOVERED_JUMPTABLE = (code *)&BusFault;
+switchD_0000c60e_caseD_8b:
+    FUN_0000227a(UNRECOVERED_JUMPTABLE);
+switchD_0000c60e_caseD_8d:
+    UNRECOVERED_JUMPTABLE = (code *)unaff_r4[9];
+switchD_0000c60e_caseD_8e:
+    UNRECOVERED_JUMPTABLE = (code *)((uint)UNRECOVERED_JUMPTABLE & ~unaff_r6);
+switchD_0000c60e_caseD_8f:
+    unaff_r4[9] = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_90:
+    UNRECOVERED_JUMPTABLE = (code *)0xa;
+switchD_0000c60e_caseD_91:
+    UNRECOVERED_JUMPTABLE = (code *)FUN_0000227a(UNRECOVERED_JUMPTABLE);
+switchD_0000c60e_caseD_93:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0x5b:
+    goto switchD_0000c60e_caseD_5b;
+  case (code)0x5c:
+    goto switchD_0000c60e_caseD_5c;
+  case (code)0x5d:
+    goto switchD_0000c60e_caseD_5d;
+  case (code)0x5e:
+    goto switchD_0000c60e_caseD_5e;
+  case (code)0x5f:
+    goto switchD_0000c60e_caseD_5f;
+  case (code)0x60:
+    goto switchD_0000c60e_caseD_60;
+  case (code)0x61:
+    goto switchD_0000c60e_caseD_61;
+  default:
+    goto switchD_0000c60e_caseD_76;
+  case (code)0x77:
+    goto switchD_0000c60e_caseD_77;
+  case (code)0x78:
+    goto switchD_0000c60e_caseD_78;
+  case (code)0x79:
+    goto switchD_0000c60e_caseD_79;
+  case (code)0x7a:
+    goto switchD_0000c60e_caseD_7a;
+  case (code)0x7b:
+    VectorComplexMultiplyAccumulate(in_d6,unaff_d8,in_d16,0x10e,4);
+    goto switchD_0000c60e_caseD_7d;
+  case (code)0x7c:
+    goto switchD_0000c60e_caseD_7c;
+  case (code)0x7e:
+    goto switchD_0000c60e_caseD_7e;
+  case (code)0x7f:
+    goto switchD_0000c60e_caseD_7f;
+  case (code)0x80:
+    goto switchD_0000c60e_caseD_80;
+  case (code)0x81:
+    goto switchD_0000c60e_caseD_81;
+  case (code)0x82:
+    goto switchD_0000c60e_caseD_82;
+  case (code)0x83:
+    goto switchD_0000c60e_caseD_83;
+  case (code)0x84:
+    goto switchD_0000c60e_caseD_84;
+  case (code)0x85:
+    goto switchD_0000c60e_caseD_85;
+  case (code)0x86:
+    VectorComplexMultiplyAccumulate(in_d6,unaff_d13,in_d16,0x10e,2);
+    goto switchD_0000c60e_caseD_88;
+  case (code)0x87:
+    goto switchD_0000c60e_caseD_87;
+  case (code)0x88:
+    goto switchD_0000c60e_caseD_88;
+  case (code)0x89:
+    goto switchD_0000c60e_caseD_89;
+  case (code)0x8a:
+    goto switchD_0000c60e_caseD_8a;
+  case (code)0x8b:
+    goto switchD_0000c60e_caseD_8b;
+  case (code)0x8c:
+    coprocessor_store(10,in_cr6,unaff_r7 + 0x180);
+    goto switchD_0000c60e_caseD_8e;
+  case (code)0x8d:
+    goto switchD_0000c60e_caseD_8d;
+  case (code)0x8e:
+    goto switchD_0000c60e_caseD_8e;
+  case (code)0x8f:
+    goto switchD_0000c60e_caseD_8f;
+  case (code)0x90:
+    goto switchD_0000c60e_caseD_90;
+  case (code)0x91:
+    goto switchD_0000c60e_caseD_91;
+  case (code)0x92:
+    coprocessor_store(0xd,in_cr11,pcRam0000c654 + 0x1a0);
+  case (code)0x94:
+    pcVar7 = DAT_0000ca70;
+switchD_0000c60e_caseD_95:
+    pcVar7 = pcVar7 + -0x1a;
+switchD_0000c60e_caseD_96:
+    *pcVar7 = cVar1;
+switchD_0000c60e_caseD_97:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0x93:
+    goto switchD_0000c60e_caseD_93;
+  case (code)0x95:
+    goto switchD_0000c60e_caseD_95;
+  case (code)0x96:
+    goto switchD_0000c60e_caseD_96;
+  case (code)0x97:
+    goto switchD_0000c60e_caseD_97;
+  case (code)0x98:
+    UNRECOVERED_JUMPTABLE = DAT_0000ca70;
+  case (code)0x99:
+    UNRECOVERED_JUMPTABLE = UNRECOVERED_JUMPTABLE + -0x1a;
+switchD_0000c60e_caseD_9a:
+    UNRECOVERED_JUMPTABLE = (code *)(uint)(byte)*UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_9b:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0x9a:
+    goto switchD_0000c60e_caseD_9a;
+  case (code)0x9b:
+    goto switchD_0000c60e_caseD_9b;
+  case (code)0x9c:
+    pcVar7 = DAT_0000ca70;
+  case (code)0x9d:
+    pcVar7 = pcVar7 + -0x1a;
+switchD_0000c60e_caseD_9e:
+    pcVar7[1] = cVar1;
+switchD_0000c60e_caseD_9f:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0x9e:
+    goto switchD_0000c60e_caseD_9e;
+  case (code)0x9f:
+    goto switchD_0000c60e_caseD_9f;
+  case (code)0xa0:
+    pcVar7 = DAT_0000ca70;
+  case (code)0xa1:
+    pcVar7 = pcVar7 + -0x48;
+switchD_0000c60e_caseD_a2:
+    pcVar7[8] = cVar1;
+switchD_0000c60e_caseD_a3:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0xa2:
+    goto switchD_0000c60e_caseD_a2;
+  case (code)0xa3:
+    goto switchD_0000c60e_caseD_a3;
+  case (code)0xa4:
+    UNRECOVERED_JUMPTABLE = DAT_0000ca78;
+  case (code)0xa5:
+    pcVar7 = *(code **)(UNRECOVERED_JUMPTABLE + 0x28);
+switchD_0000c60e_caseD_a6:
+    uVar8 = 0x17;
+switchD_0000c60e_caseD_a7:
+    uVar8 = uVar8 << 8;
+switchD_0000c60e_caseD_a8:
+    pcVar7 = (code *)((uint)pcVar7 & ~uVar8);
+switchD_0000c60e_caseD_a9:
+    *(code **)(UNRECOVERED_JUMPTABLE + 0x28) = pcVar7;
+switchD_0000c60e_caseD_aa:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0xa6:
+    goto switchD_0000c60e_caseD_a6;
+  case (code)0xa7:
+    goto switchD_0000c60e_caseD_a7;
+  case (code)0xa8:
+    goto switchD_0000c60e_caseD_a8;
+  case (code)0xa9:
+    goto switchD_0000c60e_caseD_a9;
+  case (code)0xaa:
+    goto switchD_0000c60e_caseD_aa;
+  case (code)0xab:
+    pcVar7 = DAT_0000ca78;
+  case (code)0xac:
+    uVar8 = *(uint *)(pcVar7 + 0x28);
+switchD_0000c60e_caseD_ad:
+    UNRECOVERED_JUMPTABLE = (code *)((int)UNRECOVERED_JUMPTABLE << 8);
+switchD_0000c60e_caseD_ae:
+    pcVar9 = (code *)((int)pcVar7 >> 0x12);
+switchD_0000c60e_caseD_af:
+    UNRECOVERED_JUMPTABLE = (code *)((uint)UNRECOVERED_JUMPTABLE | (uint)pcVar9);
+switchD_0000c60e_caseD_b0:
+    uVar8 = uVar8 | (uint)UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_b1:
+    *(uint *)(pcVar7 + 0x28) = uVar8;
+switchD_0000c60e_caseD_b2:
+    break;
+  case (code)0xad:
+    goto switchD_0000c60e_caseD_ad;
+  case (code)0xae:
+    goto switchD_0000c60e_caseD_ae;
+  case (code)0xaf:
+    goto switchD_0000c60e_caseD_af;
+  case (code)0xb0:
+    goto switchD_0000c60e_caseD_b0;
+  case (code)0xb1:
+    goto switchD_0000c60e_caseD_b1;
+  case (code)0xb2:
+    goto switchD_0000c60e_caseD_b2;
+  case (code)0xb3:
+    pcVar7 = DAT_0000ca7c;
+  case (code)0xb4:
+    uVar8 = 8;
+switchD_0000c60e_caseD_b5:
+    UNRECOVERED_JUMPTABLE = *(code **)pcVar7;
+switchD_0000c60e_caseD_b6:
+    UNRECOVERED_JUMPTABLE = (code *)((uint)UNRECOVERED_JUMPTABLE | uVar8);
+switchD_0000c60e_caseD_b7:
+    *(code **)pcVar7 = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_b8:
+    pcVar7 = DAT_0000ca78;
+switchD_0000c60e_caseD_b9:
+    pcVar7 = pcVar7 + 0x80;
+switchD_0000c60e_caseD_ba:
+    *(code **)(pcVar7 + 0x18) = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_bb:
+    break;
+  case (code)0xb5:
+    goto switchD_0000c60e_caseD_b5;
+  case (code)0xb6:
+    goto switchD_0000c60e_caseD_b6;
+  case (code)0xb7:
+    goto switchD_0000c60e_caseD_b7;
+  case (code)0xb8:
+    goto switchD_0000c60e_caseD_b8;
+  case (code)0xb9:
+    goto switchD_0000c60e_caseD_b9;
+  case (code)0xba:
+    goto switchD_0000c60e_caseD_ba;
+  case (code)0xbb:
+    goto switchD_0000c60e_caseD_bb;
+  case (code)0xbc:
+    pcVar7 = DAT_0000ca7c;
+  case (code)0xbd:
+    uVar8 = 8;
+switchD_0000c60e_caseD_be:
+    UNRECOVERED_JUMPTABLE = *(code **)pcVar7;
+switchD_0000c60e_caseD_bf:
+    UNRECOVERED_JUMPTABLE = (code *)((uint)UNRECOVERED_JUMPTABLE & ~uVar8);
+switchD_0000c60e_caseD_c0:
+    *(code **)pcVar7 = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_c1:
+    pcVar7 = DAT_0000ca78;
+switchD_0000c60e_caseD_c2:
+    pcVar7 = pcVar7 + 0x80;
+switchD_0000c60e_caseD_c3:
+    *(code **)(pcVar7 + 0x18) = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_c4:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0xbe:
+    goto switchD_0000c60e_caseD_be;
+  case (code)0xbf:
+    goto switchD_0000c60e_caseD_bf;
+  case (code)0xc0:
+    goto switchD_0000c60e_caseD_c0;
+  case (code)0xc1:
+    goto switchD_0000c60e_caseD_c1;
+  case (code)0xc2:
+    goto switchD_0000c60e_caseD_c2;
+  case (code)0xc3:
+    goto switchD_0000c60e_caseD_c3;
+  case (code)0xc4:
+    goto switchD_0000c60e_caseD_c4;
+  case (code)0xc5:
+    pcVar7 = DAT_0000ca70;
+  case (code)0xc6:
+    pcVar7 = pcVar7 + -0x48;
+switchD_0000c60e_caseD_c7:
+    pcVar7[2] = cVar1;
+switchD_0000c60e_caseD_c8:
+    break;
+  case (code)0xc7:
+    goto switchD_0000c60e_caseD_c7;
+  case (code)0xc8:
+    goto switchD_0000c60e_caseD_c8;
+  case (code)0xc9:
+    UNRECOVERED_JUMPTABLE = DAT_0000ca80;
+  case (code)0xca:
+    UNRECOVERED_JUMPTABLE = (code *)(uint)(byte)UNRECOVERED_JUMPTABLE[0x17];
+switchD_0000c60e_caseD_cb:
+    bVar11 = ((uint)UNRECOVERED_JUMPTABLE & 1) == 0;
+switchD_0000c60e_caseD_cc:
+    if (bVar11) {
+switchD_0000c60e_caseD_d1:
+switchD_0000c60e_caseD_d2:
+    }
+    else {
+switchD_0000c60e_caseD_cd:
+switchD_0000c60e_caseD_ce:
+switchD_0000c60e_caseD_cf:
+switchD_0000c60e_caseD_d0:
+    }
+    break;
+  case (code)0xcb:
+    goto switchD_0000c60e_caseD_cb;
+  case (code)0xcc:
+    goto switchD_0000c60e_caseD_cc;
+  case (code)0xcd:
+    goto switchD_0000c60e_caseD_cd;
+  case (code)0xce:
+    goto switchD_0000c60e_caseD_ce;
+  case (code)0xcf:
+    goto switchD_0000c60e_caseD_cf;
+  case (code)0xd0:
+    goto switchD_0000c60e_caseD_d0;
+  case (code)0xd1:
+    goto switchD_0000c60e_caseD_d1;
+  case (code)0xd2:
+    goto switchD_0000c60e_caseD_d2;
+  case (code)0xd3:
+    pcVar7 = DAT_0000ca80;
+  case (code)0xd4:
+    pcVar7 = (code *)(uint)(byte)pcVar7[0x17];
+switchD_0000c60e_caseD_d5:
+    pcVar7 = (code *)((int)pcVar7 << 0x1f);
+    bVar11 = pcVar7 == (code *)0x0;
+switchD_0000c60e_caseD_d6:
+    if (!bVar11) {
+switchD_0000c60e_caseD_d7:
+      pcVar7 = DAT_0000ca70;
+switchD_0000c60e_caseD_d8:
+      pcVar7 = pcVar7 + -0x28;
+switchD_0000c60e_caseD_d9:
+      pcVar7[2] = cVar1;
+    }
+switchD_0000c60e_caseD_da:
+    break;
+  case (code)0xd5:
+    goto switchD_0000c60e_caseD_d5;
+  case (code)0xd6:
+    goto switchD_0000c60e_caseD_d6;
+  case (code)0xd7:
+    goto switchD_0000c60e_caseD_d7;
+  case (code)0xd8:
+    goto switchD_0000c60e_caseD_d8;
+  case (code)0xd9:
+    goto switchD_0000c60e_caseD_d9;
+  case (code)0xda:
+    goto switchD_0000c60e_caseD_da;
+  case (code)0xdb:
+    pcVar9 = DAT_0000ca78;
+  case (code)0xdc:
+switchD_0000c60e_caseD_dd:
+    pcVar7 = DAT_0000ca78;
+switchD_0000c60e_caseD_de:
+    pcVar9 = pcVar9 + 0x40;
+switchD_0000c60e_caseD_df:
+switchD_0000c60e_caseD_e0:
+    if (UNRECOVERED_JUMPTABLE == (code *)0x0) {
+switchD_0000c60e_caseD_ed:
+      UNRECOVERED_JUMPTABLE = DAT_0000ca90;
+switchD_0000c60e_caseD_ee:
+      *(code **)(pcVar7 + 0x14) = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_ef:
+      UNRECOVERED_JUMPTABLE = DAT_0000ca94;
+switchD_0000c60e_caseD_f0:
+      *(code **)(pcVar7 + 0x28) = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_f1:
+      UNRECOVERED_JUMPTABLE = DAT_0000ca98;
+switchD_0000c60e_caseD_f2:
+      *(code **)(pcVar7 + 0x18) = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_f3:
+      UNRECOVERED_JUMPTABLE = DAT_0000ca9c;
+switchD_0000c60e_caseD_f4:
+switchD_0000c60e_caseD_ea:
+      *(code **)(pcVar7 + 0x1c) = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_eb:
+      *(undefined4 *)(pcVar9 + 0x3c) = 0;
+    }
+    else {
+switchD_0000c60e_caseD_e1:
+      bVar11 = UNRECOVERED_JUMPTABLE == (code *)0x1;
+switchD_0000c60e_caseD_e2:
+      if (bVar11) {
+switchD_0000c60e_caseD_e3:
+        UNRECOVERED_JUMPTABLE = DAT_0000ca84;
+switchD_0000c60e_caseD_e4:
+        *(code **)(pcVar7 + 0x14) = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_e5:
+        UNRECOVERED_JUMPTABLE = DAT_0000ca88;
+switchD_0000c60e_caseD_e6:
+        *(code **)(pcVar7 + 0x28) = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_e7:
+        UNRECOVERED_JUMPTABLE = DAT_0000ca8c;
+switchD_0000c60e_caseD_e8:
+        *(code **)(pcVar7 + 0x18) = UNRECOVERED_JUMPTABLE;
+switchD_0000c60e_caseD_e9:
+        UNRECOVERED_JUMPTABLE = (code *)((int)UNRECOVERED_JUMPTABLE >> 0x1f);
+        goto switchD_0000c60e_caseD_ea;
+      }
+    }
+switchD_0000c60e_caseD_ec:
+    break;
+  case (code)0xdd:
+    goto switchD_0000c60e_caseD_dd;
+  case (code)0xde:
+    goto switchD_0000c60e_caseD_de;
+  case (code)0xdf:
+    goto switchD_0000c60e_caseD_df;
+  case (code)0xe0:
+    goto switchD_0000c60e_caseD_e0;
+  case (code)0xe1:
+    goto switchD_0000c60e_caseD_e1;
+  case (code)0xe2:
+    goto switchD_0000c60e_caseD_e2;
+  case (code)0xe3:
+    goto switchD_0000c60e_caseD_e3;
+  case (code)0xe4:
+    goto switchD_0000c60e_caseD_e4;
+  case (code)0xe5:
+    goto switchD_0000c60e_caseD_e5;
+  case (code)0xe6:
+    goto switchD_0000c60e_caseD_e6;
+  case (code)0xe7:
+    goto switchD_0000c60e_caseD_e7;
+  case (code)0xe8:
+    goto switchD_0000c60e_caseD_e8;
+  case (code)0xe9:
+    goto switchD_0000c60e_caseD_e9;
+  case (code)0xea:
+    goto switchD_0000c60e_caseD_ea;
+  case (code)0xeb:
+    goto switchD_0000c60e_caseD_eb;
+  case (code)0xec:
+    goto switchD_0000c60e_caseD_ec;
+  case (code)0xed:
+    goto switchD_0000c60e_caseD_ed;
+  case (code)0xee:
+    goto switchD_0000c60e_caseD_ee;
+  case (code)0xef:
+    goto switchD_0000c60e_caseD_ef;
+  case (code)0xf0:
+    goto switchD_0000c60e_caseD_f0;
+  case (code)0xf1:
+    goto switchD_0000c60e_caseD_f1;
+  case (code)0xf2:
+    goto switchD_0000c60e_caseD_f2;
+  case (code)0xf3:
+    goto switchD_0000c60e_caseD_f3;
+  case (code)0xf4:
+    goto switchD_0000c60e_caseD_f4;
+  case (code)0xf5:
+    UNRECOVERED_JUMPTABLE = DAT_0000ca70;
+  case (code)0xf6:
+    pcVar7 = (code *)0x0;
+code_r0x0000c800:
+    UNRECOVERED_JUMPTABLE = UNRECOVERED_JUMPTABLE + -0x28;
+code_r0x0000c802:
+    UNRECOVERED_JUMPTABLE[3] = SUB41(pcVar7,0);
+switchD_0000c60e_caseD_f9:
+    return UNRECOVERED_JUMPTABLE;
+  case (code)0xf7:
+    goto code_r0x0000c800;
+  case (code)0xf8:
+    goto code_r0x0000c802;
+  case (code)0xf9:
+    goto switchD_0000c60e_caseD_f9;
+  case (code)0xfa:
+  case (code)0xfb:
+switchD_0000c60e_caseD_fc:
+switchD_0000c60e_caseD_fd:
+    break;
+  case (code)0xfc:
+    goto switchD_0000c60e_caseD_fc;
+  case (code)0xfd:
+    goto switchD_0000c60e_caseD_fd;
+  case (code)0xfe:
+  case (code)0xff:
+    uVar10 = *(uint *)DAT_0000ca7c & 0xbfffffff;
+    *(uint *)DAT_0000ca7c = uVar10;
+    *(uint *)(pcVar2 + 0x98) = uVar10;
+    puVar4 = DAT_0000caa0;
+    uVar8 = *DAT_0000caa0;
+    *(uint *)(pcVar2 + 0x9c) = uVar8 & 0xfffffff0;
+    iVar5 = DAT_0000caa4;
+    uVar8 = (uint)*(byte *)(DAT_0000caa4 + 5) | uVar8 & 0xfffffff0;
+    *(uint *)(pcVar2 + 0x9c) = uVar8;
+    uVar8 = uVar8 & 0xffffff8f;
+    *(uint *)(pcVar2 + 0x9c) = uVar8;
+    uVar8 = (uint)*(byte *)(iVar5 + 6) << 4 | uVar8;
+    *(uint *)(pcVar2 + 0x9c) = uVar8;
+    uVar8 = uVar8 & 0xfffffe7f;
+    *(uint *)(pcVar2 + 0x9c) = uVar8;
+    uVar8 = (uint)*(byte *)(iVar5 + 7) << 7 | uVar8;
+    *puVar4 = uVar8;
+    *(uint *)(pcVar2 + 0x9c) = uVar8;
+    *(uint *)(pcVar2 + 0x94) = *(uint *)(pcVar2 + 0x94) | (int)(pcVar2 + 0x80) * 0x10000;
+    if (*(char *)(iVar5 + 3) != '\0') {
+      uVar10 = uVar10 | (int)(pcVar2 + 0x80) * 0x1000000;
+      *(uint *)pcVar3 = uVar10;
+      *(uint *)(pcVar2 + 0x98) = uVar10;
+      *DAT_0000caa8 = *DAT_0000caa8 | 0x900;
+    }
+    switchD_0000c60e::caseD_f5();
+    pcVar6 = DAT_0000ca70 + -0x28;
+    *pcVar6 = (code)0x1;
+    return pcVar6;
+  }
+switchD_0000c60e_caseD_1:
+switchD_0000c60e_caseD_2:
+switchD_0000c60e_caseD_3:
+switchD_0000c60e_caseD_4:
+  UNRECOVERED_JUMPTABLE = (code *)0x1;
+switchD_0000c60e_caseD_5:
+switchD_0000c60e_caseD_b:
+  pcVar7[4] = SUB41(UNRECOVERED_JUMPTABLE,0);
+switchD_0000c60e_caseD_c:
+  return UNRECOVERED_JUMPTABLE;
+}
+
+ (GhidraScript)  
+INFO  RfSem.java> 
+===== FUN_0000707a @0000707a ===== (GhidraScript)  
+INFO  RfSem.java> 
+void FUN_0000707a(undefined1 *param_1)
+
+{
+  undefined1 uVar1;
+  undefined1 uVar2;
+  uint *puVar3;
+  int iVar4;
+  int iVar5;
+  char *pcVar6;
+  ushort uVar7;
+  uint uVar8;
+  uint uVar9;
+  int iVar10;
+  int iVar11;
+  char cVar12;
+  char cVar13;
+  undefined1 *puVar14;
+  
+  FUN_0000c300();
+  iVar5 = DAT_00007268;
+  iVar4 = DAT_00007264;
+  *(undefined1 *)(DAT_00007268 + 6) = 0;
+  pcVar6 = DAT_0000726c;
+  cVar12 = *(char *)(iVar4 + 1);
+  if (cVar12 == '\0') {
+    *(char *)(iVar5 + 1) = *(char *)(iVar5 + 1) + *DAT_0000726c;
+    thunk_FUN_0000cb22();
+    *(ushort *)(iVar5 + 0x1c) = (ushort)*(byte *)(iVar5 + 1);
+    *(undefined1 *)(iVar5 + 0x1a) = 0;
+  }
+  else if (cVar12 == '\x02') {
+    *(char *)(iVar5 + 1) = *(char *)(iVar5 + 1) + DAT_0000726c[5];
+    thunk_FUN_0000cb22();
+    *(ushort *)(iVar5 + 0x34) = (ushort)*(byte *)(iVar5 + 1);
+    *(undefined1 *)(iVar5 + 0x32) = 0;
+  }
+  else if (cVar12 == '\x03') {
+    *(char *)(iVar5 + 1) = *(char *)(iVar5 + 1) + DAT_0000726c[1];
+    thunk_FUN_0000cb22();
+    *(ushort *)(iVar5 + 0x28) = (ushort)*(byte *)(iVar5 + 1);
+    *(undefined1 *)(iVar5 + 0x26) = 0;
+  }
+  else if (cVar12 == '\x04') {
+    *(undefined1 *)(iVar5 + 0xe) = 0;
+  }
+  if ((*(char *)(DAT_00007264 + -0xb) == '\x01') && (*(char *)(DAT_00007270 + 0xd) == '\x01')) {
+    cVar12 = *(char *)(DAT_00007264 + 1);
+    if (cVar12 == '\0') {
+      cVar12 = *(char *)(iVar5 + 3);
+      cVar13 = *(char *)(DAT_00007270 + 0x13);
+LAB_00007122:
+      cVar12 = cVar12 + cVar13;
+      goto LAB_0000713e;
+    }
+    if (cVar12 == '\x02') {
+      cVar12 = *(char *)(iVar5 + 3);
+      cVar13 = *(char *)(DAT_00007270 + 0x15);
+      goto LAB_00007122;
+    }
+    if (cVar12 == '\x03') {
+      cVar12 = *(char *)(iVar5 + 3);
+      cVar13 = *(char *)(DAT_00007270 + 0x14);
+      goto LAB_00007122;
+    }
+  }
+  else {
+    cVar12 = *(char *)(DAT_00007264 + 1);
+    if (cVar12 == '\0') {
+      cVar12 = *(char *)(iVar5 + 3);
+      cVar13 = pcVar6[2];
+    }
+    else if (cVar12 == '\x02') {
+      cVar12 = *(char *)(iVar5 + 3);
+      cVar13 = pcVar6[0xe];
+    }
+    else {
+      if (cVar12 != '\x03') goto LAB_00007146;
+      cVar12 = *(char *)(iVar5 + 3);
+      cVar13 = pcVar6[3];
+    }
+    cVar12 = cVar12 + cVar13;
+LAB_0000713e:
+    FUN_0000704a(cVar12 + -1);
+  }
+LAB_00007146:
+  FUN_00007000();
+  if (*(char *)(DAT_00007264 + 1) == '\0') {
+    if (*(char *)(iVar5 + 0x14) == '\0') {
+      uVar9 = (uint)*(ushort *)(iVar5 + 0x18);
+    }
+    else {
+      if (pcVar6[0xf] == '\x01') {
+        iVar10 = FUN_0000c5ae();
+        iVar4 = DAT_00007270;
+        if (iVar10 == 1) {
+          FUN_0000cab4(CONCAT11(*(undefined1 *)(DAT_00007270 + 0xa7),
+                                *(undefined1 *)(DAT_00007270 + 0xa8)));
+          uVar1 = *(undefined1 *)(iVar4 + 0xa7);
+          uVar2 = *(undefined1 *)(iVar4 + 0xa8);
+        }
+        else {
+          if (iVar10 != 2) goto LAB_00007178;
+          FUN_0000cab4(CONCAT11(*(undefined1 *)(DAT_00007270 + 0xaa),
+                                *(undefined1 *)(DAT_00007270 + 0xab)));
+          uVar1 = *(undefined1 *)(iVar4 + 0xaa);
+          uVar2 = *(undefined1 *)(iVar4 + 0xab);
+        }
+        *(ushort *)(iVar5 + 0x18) = CONCAT11(uVar1,uVar2);
+        goto LAB_00007178;
+      }
+      uVar8 = ((uint)*(byte *)(iVar5 + 4) * 2 - (uint)(byte)pcVar6[10]) + 0x4f +
+              (uint)(byte)pcVar6[0xb];
+      uVar9 = uVar8 & 0xffff;
+      *(short *)(iVar5 + 0x18) = (short)uVar8;
+    }
+    FUN_0000ce44(uVar9 & 0xff,uVar9 >> 8);
+  }
+LAB_00007178:
+  iVar4 = DAT_00007264;
+  if (*(char *)(DAT_00007264 + 1) == '\x03') {
+    if (*(char *)(iVar5 + 0x20) == '\0') {
+      uVar7 = *(ushort *)(iVar5 + 0x24);
+    }
+    else {
+      if (pcVar6[6] == '\x01') {
+        iVar11 = FUN_0000c5ae();
+        iVar10 = DAT_00007270;
+        puVar14 = (undefined1 *)(DAT_00007270 + 0xe0);
+        if (iVar11 == 1) {
+          FUN_0000cab4(CONCAT11(*puVar14,*(undefined1 *)(DAT_00007270 + 0xe1)));
+          uVar1 = *puVar14;
+          uVar2 = *(undefined1 *)(iVar10 + 0xe1);
+        }
+        else {
+          if (iVar11 != 2) goto LAB_000071e8;
+          FUN_0000cab4(CONCAT11(*(undefined1 *)(DAT_00007270 + 0xe3),
+                                *(undefined1 *)(DAT_00007270 + 0xe4)));
+          uVar1 = *(undefined1 *)(iVar10 + 0xe3);
+          uVar2 = *(undefined1 *)(iVar10 + 0xe4);
+        }
+        *(ushort *)(iVar5 + 0x24) = CONCAT11(uVar1,uVar2);
+        goto LAB_000071e8;
+      }
+      uVar7 = FUN_000242a6(((byte)pcVar6[7] + 100) * (uint)*(ushort *)(iVar5 + 0x28),100);
+      *(ushort *)(iVar5 + 0x24) = uVar7;
+    }
+    FUN_0000ce44((char)uVar7,uVar7 >> 8);
+  }
+LAB_000071e8:
+  cVar12 = *(char *)(iVar4 + 1);
+  if (((cVar12 == '\0') || (cVar12 == '\x02')) || (cVar12 == '\x03')) {
+    *param_1 = (char)*(undefined4 *)(iVar5 + 0x3c);
+    FUN_00007c1a(1,5,*(undefined4 *)(iVar5 + 0x38),param_1);
+  }
+  iVar4 = DAT_00007260;
+  puVar3 = DAT_0000725c;
+  uVar9 = *DAT_0000725c;
+  *(uint *)(DAT_00007260 + 0x1c) = uVar9 | 0x800000;
+  uVar9 = uVar9 & 0xff7fffff;
+  *puVar3 = uVar9;
+  *(uint *)(iVar4 + 0x1c) = uVar9;
+  return;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /sec_s3nrn82_firmware.ORIGINAL.bin (HeadlessAnalyzer)  

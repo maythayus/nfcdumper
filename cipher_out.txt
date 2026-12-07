@@ -1,0 +1,70 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (530 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 113 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 113 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (1060 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/gscripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_based (HeadlessAnalyzer)  
+INFO  Opening project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_based (HeadlessProject)  
+INFO  Removed old presave file: /home/maythayus/Work/nfc_backup/ghidra_project/fw_based.rep/idata/00/~00000000.db/tmp1463479293022672251.ps (LocalBufferFile)  
+INFO  REPORT: Processing project file: /fw_payload.bin (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: CipherScan.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/maythayus/Work/nfc_backup/gscripts/CipherScan.java (HeadlessAnalyzer)  
+INFO  CipherScan.java> ### TOP 18 fonctions crypto-like ### (GhidraScript)  
+INFO  CipherScan.java> fonction             addr         tot  EOR   SH  AND  score (GhidraScript)  
+INFO  CipherScan.java> FUN_000207e6         000207e6      29    0   10    0   0.34 (GhidraScript)  
+INFO  CipherScan.java> FUN_00020b0e         00020b0e      30    0   10    0   0.33 (GhidraScript)  
+INFO  CipherScan.java> FUN_00002d04         00002d04      22    0    7    0   0.32 (GhidraScript)  
+INFO  CipherScan.java> FUN_0002415a         0002415a     162    1   46    0   0.30 (GhidraScript)  
+INFO  CipherScan.java> FUN_000243d4         000243d4      84    0   22    4   0.29 (GhidraScript)  
+INFO  CipherScan.java> FUN_000020d0         000020d0      30    0    7    3   0.28 (GhidraScript)  
+INFO  CipherScan.java> FUN_000057c8         000057c8      30    0    7    3   0.28 (GhidraScript)  
+INFO  CipherScan.java> FUN_00007844         00007844      30    0    7    3   0.28 (GhidraScript)  
+INFO  CipherScan.java> FUN_00020b4a         00020b4a      36    0   10    0   0.28 (GhidraScript)  
+INFO  CipherScan.java> FUN_0000fe7e         0000fe7e      22    0    6    0   0.27 (GhidraScript)  
+INFO  CipherScan.java> FUN_00020ae2         00020ae2      22    0    6    0   0.27 (GhidraScript)  
+INFO  CipherScan.java> FUN_00004a7e         00004a7e      24    0    6    0   0.25 (GhidraScript)  
+INFO  CipherScan.java> FUN_000245c0         000245c0      24    0    6    0   0.25 (GhidraScript)  
+INFO  CipherScan.java> FUN_00010910         00010910     133    0   32    2   0.25 (GhidraScript)  
+INFO  CipherScan.java> FUN_00023ef6         00023ef6     127    0   30    0   0.24 (GhidraScript)  
+INFO  CipherScan.java> FUN_0000bfa4         0000bfa4      32    0    7    1   0.23 (GhidraScript)  
+INFO  CipherScan.java> FUN_00010870         00010870      75    0   17    1   0.23 (GhidraScript)  
+INFO  CipherScan.java> FUN_0000fe4a         0000fe4a      26    0    6    0   0.23 (GhidraScript)  
+INFO  CipherScan.java> 
+Total EOR firmware: 7 (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /fw_payload.bin (HeadlessAnalyzer)  

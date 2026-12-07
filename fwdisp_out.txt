@@ -1,0 +1,73 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (529 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 113 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 113 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (1042 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /tmp/claude-1000/s/305690817656/scratchpad/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_s3nrn82 (HeadlessAnalyzer)  
+INFO  Opening project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_s3nrn82 (HeadlessProject)  
+INFO  REPORT: Processing project file: /sec_s3nrn82_firmware.ORIGINAL.bin (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: FwDispatch.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /tmp/claude-1000/s/305690817656/scratchpad/ghidra_scripts/FwDispatch.java (HeadlessAnalyzer)  
+INFO  FwDispatch.java> ### TOP 15 plus grosses fonctions (candidats dispatcher/SM) ### (GhidraScript)  
+INFO  FwDispatch.java>   FUN_0000918e                 @ 0000918e  (2090 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_0000f83c                 @ 0000f83c  (1194 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_0000f0d8                 @ 0000f0d8  (1134 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_0000e91e                 @ 0000e91e  (1122 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_0000da12                 @ 0000da12  (936 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_00016d66                 @ 00016d66  (878 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_00008524                 @ 00008524  (800 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_00009c8e                 @ 00009c8e  (744 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_00014cc6                 @ 00014cc6  (694 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_0001a0d0                 @ 0001a0d0  (616 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_000177ce                 @ 000177ce  (600 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_00016ada                 @ 00016ada  (594 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_0000cf10                 @ 0000cf10  (582 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_0001d68e                 @ 0001d68e  (556 octets) (GhidraScript)  
+INFO  FwDispatch.java>   FUN_00010648                 @ 00010648  (546 octets) (GhidraScript)  
+INFO  FwDispatch.java> 
+### fonctions contenant un switch (jump table) ### (GhidraScript)  
+INFO  FwDispatch.java>   switch @ 00004190 dans FUN_00004180 (00004180) (GhidraScript)  
+INFO  FwDispatch.java>   switch @ 0000c64a dans caseD_17 (0000c640) (GhidraScript)  
+INFO  FwDispatch.java>   switch @ 0000c68c dans FUN_0000c604 (0000c604) (GhidraScript)  
+INFO  FwDispatch.java>   switch @ 0000c692 dans caseD_3e (0000c68e) (GhidraScript)  
+INFO  FwDispatch.java>   switch @ 00020c6c dans FUN_00020c42 (00020c42) (GhidraScript)  
+INFO  FwDispatch.java>   switch @ 00020ca8 dans FUN_00020c6e (00020c6e) (GhidraScript)  
+INFO  FwDispatch.java>   switch @ 00020ce8 dans FUN_00020caa (00020caa) (GhidraScript)  
+INFO  FwDispatch.java>   switch @ 00024768 dans __ARM_common_switch8 (00024750) (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /sec_s3nrn82_firmware.ORIGINAL.bin (HeadlessAnalyzer)  
