@@ -1,0 +1,11 @@
+[33m[!][0m pm3 -c "hf mf rdbl --blk 8 -k FFFFFFFFFFFF -a"
+[=] Session log /home/maythayus/.proxmark3/logs/log_20261207.txt
+[+] loaded from JSON file /home/maythayus/.proxmark3/preferences.json
+[+] execute command from commandline: hf mf rdbl --blk 8 -k FFFFFFFFFFFF -a
+
+[=] Using UART port /dev/ttyACM0
+[=] Communicating with PM3 over USB-CDC
+[usb|script] pm3 --> hf mf rdbl --blk 8 -k FFFFFFFFFFFF -a
+[#] Card didn't answer to select
+[#] Can't select card
+

@@ -1,0 +1,9 @@
+[31m[-][0m Pas d'accès lecture/écriture sur /dev/ttyACM0.
+
+  Ton compte n'a pas accès au port série du Proxmark (/dev/ttyACM0 appartient à
+  root:uucp, et tu es dans les groupes maythayus/wheel). Corrige-le TOI-MÊME :
+
+    sudo usermod -aG uucp "maythayus"      # Arch : groupe 'uucp' pour les tty
+    #   puis DÉCONNEXION/RECONNEXION (ou: newgrp uucp) pour appliquer
+
+  Vérifier ensuite :  ls -l /dev/ttyACM0   &&   groups
