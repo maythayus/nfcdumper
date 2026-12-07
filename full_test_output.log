@@ -1,0 +1,481 @@
+==========================================
+Crypto-1 Full Verification Test
+ACR122U (mfclassic) vs Samsung S3NRN82
+==========================================
+
+[INFO] Checking environment...
+  ✓ nfc-mfclassic available
+  ✓ NFC sysfs present
+
+==========================================
+Phase 1: Testing with ACR122U (mfclassic)
+==========================================
+Reading badge with ACR122U in Crypto-1 mode...
+Place badge on ACR122U reader...
+  Attempt 1...
+    ✓ Block 0x08: Usage: /usr/bin/nfc-mfclassic f|r|R|w|W a|b u|U<01ab23cd> <dump.mfd> [<keys.mfd> [f]]
+  f|r|R|w|W     - Perform format (f) or read from (r) or unlocked read from (R) or write to (w) or unlocked write to (W) card
+                  *** format will reset all keys to FFFFFFFFFFFF and all data to 00 and all ACLs to default
+                  *** unlocked read does not require authentication and will reveal A and B keys
+                  *** note that unlocked write will attempt to overwrite block 0 including UID
+                  *** unlocking only works with special Mifare 1K cards (Chinese clones)
+  a|A|b|B       - Use A or B keys for action; Halt on errors (a|b) or tolerate errors (A|B)
+  u|U           - Use any (u) uid or supply a uid specifically as U01ab23cd.
+  <dump.mfd>    - MiFare Dump (MFD) used to write (card to MFD) or (MFD to card)
+  <keys.mfd>    - MiFare Dump (MFD) that contain the keys (optional)
+  f             - Force using the keyfile even if UID does not match (optional)
+Examples: 
+
+  Read card to file, using key A:
+
+    /usr/bin/nfc-mfclassic r a u mycard.mfd
+
+  Write file to blank card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u mycard.mfd
+
+  Write new data and/or keys to previously written card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u newdata.mfd mycard.mfd
+
+  Format/wipe card (note two passes required to ensure writes for all ACL cases):
+
+    /usr/bin/nfc-mfclassic f A u dummy.mfd keyfile.mfd f
+    /usr/bin/nfc-mfclassic f B u dummy.mfd keyfile.mfd f
+
+  Read card to file, using key A and uid 0x01 0xab 0x23 0xcd:
+
+    /usr/bin/nfc-mfclassic r a U01ab23cd mycard.mfd
+    Block 0x09: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Block 0x0A: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Block 0x0B: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Multi-block (4 blocks): crypto1_full_test.sh: line 67: mfclassic: command not found
+  Attempt 2...
+    ✓ Block 0x08: Usage: /usr/bin/nfc-mfclassic f|r|R|w|W a|b u|U<01ab23cd> <dump.mfd> [<keys.mfd> [f]]
+  f|r|R|w|W     - Perform format (f) or read from (r) or unlocked read from (R) or write to (w) or unlocked write to (W) card
+                  *** format will reset all keys to FFFFFFFFFFFF and all data to 00 and all ACLs to default
+                  *** unlocked read does not require authentication and will reveal A and B keys
+                  *** note that unlocked write will attempt to overwrite block 0 including UID
+                  *** unlocking only works with special Mifare 1K cards (Chinese clones)
+  a|A|b|B       - Use A or B keys for action; Halt on errors (a|b) or tolerate errors (A|B)
+  u|U           - Use any (u) uid or supply a uid specifically as U01ab23cd.
+  <dump.mfd>    - MiFare Dump (MFD) used to write (card to MFD) or (MFD to card)
+  <keys.mfd>    - MiFare Dump (MFD) that contain the keys (optional)
+  f             - Force using the keyfile even if UID does not match (optional)
+Examples: 
+
+  Read card to file, using key A:
+
+    /usr/bin/nfc-mfclassic r a u mycard.mfd
+
+  Write file to blank card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u mycard.mfd
+
+  Write new data and/or keys to previously written card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u newdata.mfd mycard.mfd
+
+  Format/wipe card (note two passes required to ensure writes for all ACL cases):
+
+    /usr/bin/nfc-mfclassic f A u dummy.mfd keyfile.mfd f
+    /usr/bin/nfc-mfclassic f B u dummy.mfd keyfile.mfd f
+
+  Read card to file, using key A and uid 0x01 0xab 0x23 0xcd:
+
+    /usr/bin/nfc-mfclassic r a U01ab23cd mycard.mfd
+    Block 0x09: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Block 0x0A: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Block 0x0B: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Multi-block (4 blocks): crypto1_full_test.sh: line 67: mfclassic: command not found
+  Attempt 3...
+    ✓ Block 0x08: Usage: /usr/bin/nfc-mfclassic f|r|R|w|W a|b u|U<01ab23cd> <dump.mfd> [<keys.mfd> [f]]
+  f|r|R|w|W     - Perform format (f) or read from (r) or unlocked read from (R) or write to (w) or unlocked write to (W) card
+                  *** format will reset all keys to FFFFFFFFFFFF and all data to 00 and all ACLs to default
+                  *** unlocked read does not require authentication and will reveal A and B keys
+                  *** note that unlocked write will attempt to overwrite block 0 including UID
+                  *** unlocking only works with special Mifare 1K cards (Chinese clones)
+  a|A|b|B       - Use A or B keys for action; Halt on errors (a|b) or tolerate errors (A|B)
+  u|U           - Use any (u) uid or supply a uid specifically as U01ab23cd.
+  <dump.mfd>    - MiFare Dump (MFD) used to write (card to MFD) or (MFD to card)
+  <keys.mfd>    - MiFare Dump (MFD) that contain the keys (optional)
+  f             - Force using the keyfile even if UID does not match (optional)
+Examples: 
+
+  Read card to file, using key A:
+
+    /usr/bin/nfc-mfclassic r a u mycard.mfd
+
+  Write file to blank card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u mycard.mfd
+
+  Write new data and/or keys to previously written card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u newdata.mfd mycard.mfd
+
+  Format/wipe card (note two passes required to ensure writes for all ACL cases):
+
+    /usr/bin/nfc-mfclassic f A u dummy.mfd keyfile.mfd f
+    /usr/bin/nfc-mfclassic f B u dummy.mfd keyfile.mfd f
+
+  Read card to file, using key A and uid 0x01 0xab 0x23 0xcd:
+
+    /usr/bin/nfc-mfclassic r a U01ab23cd mycard.mfd
+    Block 0x09: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Block 0x0A: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Block 0x0B: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Multi-block (4 blocks): crypto1_full_test.sh: line 67: mfclassic: command not found
+  Attempt 4...
+    ✓ Block 0x08: Usage: /usr/bin/nfc-mfclassic f|r|R|w|W a|b u|U<01ab23cd> <dump.mfd> [<keys.mfd> [f]]
+  f|r|R|w|W     - Perform format (f) or read from (r) or unlocked read from (R) or write to (w) or unlocked write to (W) card
+                  *** format will reset all keys to FFFFFFFFFFFF and all data to 00 and all ACLs to default
+                  *** unlocked read does not require authentication and will reveal A and B keys
+                  *** note that unlocked write will attempt to overwrite block 0 including UID
+                  *** unlocking only works with special Mifare 1K cards (Chinese clones)
+  a|A|b|B       - Use A or B keys for action; Halt on errors (a|b) or tolerate errors (A|B)
+  u|U           - Use any (u) uid or supply a uid specifically as U01ab23cd.
+  <dump.mfd>    - MiFare Dump (MFD) used to write (card to MFD) or (MFD to card)
+  <keys.mfd>    - MiFare Dump (MFD) that contain the keys (optional)
+  f             - Force using the keyfile even if UID does not match (optional)
+Examples: 
+
+  Read card to file, using key A:
+
+    /usr/bin/nfc-mfclassic r a u mycard.mfd
+
+  Write file to blank card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u mycard.mfd
+
+  Write new data and/or keys to previously written card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u newdata.mfd mycard.mfd
+
+  Format/wipe card (note two passes required to ensure writes for all ACL cases):
+
+    /usr/bin/nfc-mfclassic f A u dummy.mfd keyfile.mfd f
+    /usr/bin/nfc-mfclassic f B u dummy.mfd keyfile.mfd f
+
+  Read card to file, using key A and uid 0x01 0xab 0x23 0xcd:
+
+    /usr/bin/nfc-mfclassic r a U01ab23cd mycard.mfd
+    Block 0x09: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Block 0x0A: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Block 0x0B: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Multi-block (4 blocks): crypto1_full_test.sh: line 67: mfclassic: command not found
+  Attempt 5...
+    ✓ Block 0x08: Usage: /usr/bin/nfc-mfclassic f|r|R|w|W a|b u|U<01ab23cd> <dump.mfd> [<keys.mfd> [f]]
+  f|r|R|w|W     - Perform format (f) or read from (r) or unlocked read from (R) or write to (w) or unlocked write to (W) card
+                  *** format will reset all keys to FFFFFFFFFFFF and all data to 00 and all ACLs to default
+                  *** unlocked read does not require authentication and will reveal A and B keys
+                  *** note that unlocked write will attempt to overwrite block 0 including UID
+                  *** unlocking only works with special Mifare 1K cards (Chinese clones)
+  a|A|b|B       - Use A or B keys for action; Halt on errors (a|b) or tolerate errors (A|B)
+  u|U           - Use any (u) uid or supply a uid specifically as U01ab23cd.
+  <dump.mfd>    - MiFare Dump (MFD) used to write (card to MFD) or (MFD to card)
+  <keys.mfd>    - MiFare Dump (MFD) that contain the keys (optional)
+  f             - Force using the keyfile even if UID does not match (optional)
+Examples: 
+
+  Read card to file, using key A:
+
+    /usr/bin/nfc-mfclassic r a u mycard.mfd
+
+  Write file to blank card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u mycard.mfd
+
+  Write new data and/or keys to previously written card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u newdata.mfd mycard.mfd
+
+  Format/wipe card (note two passes required to ensure writes for all ACL cases):
+
+    /usr/bin/nfc-mfclassic f A u dummy.mfd keyfile.mfd f
+    /usr/bin/nfc-mfclassic f B u dummy.mfd keyfile.mfd f
+
+  Read card to file, using key A and uid 0x01 0xab 0x23 0xcd:
+
+    /usr/bin/nfc-mfclassic r a U01ab23cd mycard.mfd
+    Block 0x09: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Block 0x0A: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Block 0x0B: crypto1_full_test.sh: line 59: mfclassic: command not found
+    Multi-block (4 blocks): crypto1_full_test.sh: line 67: mfclassic: command not found
+Testing Crypto-1 authentication...
+    With explicit auth: crypto1_full_test.sh: line 81: mfclassic: command not found
+Testing with debug output...
+    Debug: crypto1_full_test.sh: line 89: mfclassic: command not found
+
+==========================================
+Phase 2: Testing with Samsung S3NRN82 (mfclassic)
+==========================================
+  Attempt 1...
+    Samsung data: Usage: /usr/bin/nfc-mfclassic f|r|R|w|W a|b u|U<01ab23cd> <dump.mfd> [<keys.mfd> [f]]
+  f|r|R|w|W     - Perform format (f) or read from (r) or unlocked read from (R) or write to (w) or unlocked write to (W) card
+                  *** format will reset all keys to FFFFFFFFFFFF and all data to 00 and all ACLs to default
+                  *** unlocked read does not require authentication and will reveal A and B keys
+                  *** note that unlocked write will attempt to overwrite block 0 including UID
+                  *** unlocking only works with special Mifare 1K cards (Chinese clones)
+  a|A|b|B       - Use A or B keys for action; Halt on errors (a|b) or tolerate errors (A|B)
+  u|U           - Use any (u) uid or supply a uid specifically as U01ab23cd.
+  <dump.mfd>    - MiFare Dump (MFD) used to write (card to MFD) or (MFD to card)
+  <keys.mfd>    - MiFare Dump (MFD) that contain the keys (optional)
+  f             - Force using the keyfile even if UID does not match (optional)
+Examples: 
+
+  Read card to file, using key A:
+
+    /usr/bin/nfc-mfclassic r a u mycard.mfd
+
+  Write file to blank card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u mycard.mfd
+
+  Write new data and/or keys to previously written card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u newdata.mfd mycard.mfd
+
+  Format/wipe card (note two passes required to ensure writes for all ACL cases):
+
+    /usr/bin/nfc-mfclassic f A u dummy.mfd keyfile.mfd f
+    /usr/bin/nfc-mfclassic f B u dummy.mfd keyfile.mfd f
+
+  Read card to file, using key A and uid 0x01 0xab 0x23 0xcd:
+
+    /usr/bin/nfc-mfclassic r a U01ab23cd mycard.mfd
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_1.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_2.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_3.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_4.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_5.txt
+    Samsung Block 0x09: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung Block 0x0A: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung Block 0x0B: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung multi-block: crypto1_full_test.sh: line 135: mfclassic: command not found
+  Attempt 2...
+    Samsung data: Usage: /usr/bin/nfc-mfclassic f|r|R|w|W a|b u|U<01ab23cd> <dump.mfd> [<keys.mfd> [f]]
+  f|r|R|w|W     - Perform format (f) or read from (r) or unlocked read from (R) or write to (w) or unlocked write to (W) card
+                  *** format will reset all keys to FFFFFFFFFFFF and all data to 00 and all ACLs to default
+                  *** unlocked read does not require authentication and will reveal A and B keys
+                  *** note that unlocked write will attempt to overwrite block 0 including UID
+                  *** unlocking only works with special Mifare 1K cards (Chinese clones)
+  a|A|b|B       - Use A or B keys for action; Halt on errors (a|b) or tolerate errors (A|B)
+  u|U           - Use any (u) uid or supply a uid specifically as U01ab23cd.
+  <dump.mfd>    - MiFare Dump (MFD) used to write (card to MFD) or (MFD to card)
+  <keys.mfd>    - MiFare Dump (MFD) that contain the keys (optional)
+  f             - Force using the keyfile even if UID does not match (optional)
+Examples: 
+
+  Read card to file, using key A:
+
+    /usr/bin/nfc-mfclassic r a u mycard.mfd
+
+  Write file to blank card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u mycard.mfd
+
+  Write new data and/or keys to previously written card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u newdata.mfd mycard.mfd
+
+  Format/wipe card (note two passes required to ensure writes for all ACL cases):
+
+    /usr/bin/nfc-mfclassic f A u dummy.mfd keyfile.mfd f
+    /usr/bin/nfc-mfclassic f B u dummy.mfd keyfile.mfd f
+
+  Read card to file, using key A and uid 0x01 0xab 0x23 0xcd:
+
+    /usr/bin/nfc-mfclassic r a U01ab23cd mycard.mfd
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_1.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_2.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_3.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_4.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_5.txt
+    Samsung Block 0x09: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung Block 0x0A: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung Block 0x0B: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung multi-block: crypto1_full_test.sh: line 135: mfclassic: command not found
+  Attempt 3...
+    Samsung data: Usage: /usr/bin/nfc-mfclassic f|r|R|w|W a|b u|U<01ab23cd> <dump.mfd> [<keys.mfd> [f]]
+  f|r|R|w|W     - Perform format (f) or read from (r) or unlocked read from (R) or write to (w) or unlocked write to (W) card
+                  *** format will reset all keys to FFFFFFFFFFFF and all data to 00 and all ACLs to default
+                  *** unlocked read does not require authentication and will reveal A and B keys
+                  *** note that unlocked write will attempt to overwrite block 0 including UID
+                  *** unlocking only works with special Mifare 1K cards (Chinese clones)
+  a|A|b|B       - Use A or B keys for action; Halt on errors (a|b) or tolerate errors (A|B)
+  u|U           - Use any (u) uid or supply a uid specifically as U01ab23cd.
+  <dump.mfd>    - MiFare Dump (MFD) used to write (card to MFD) or (MFD to card)
+  <keys.mfd>    - MiFare Dump (MFD) that contain the keys (optional)
+  f             - Force using the keyfile even if UID does not match (optional)
+Examples: 
+
+  Read card to file, using key A:
+
+    /usr/bin/nfc-mfclassic r a u mycard.mfd
+
+  Write file to blank card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u mycard.mfd
+
+  Write new data and/or keys to previously written card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u newdata.mfd mycard.mfd
+
+  Format/wipe card (note two passes required to ensure writes for all ACL cases):
+
+    /usr/bin/nfc-mfclassic f A u dummy.mfd keyfile.mfd f
+    /usr/bin/nfc-mfclassic f B u dummy.mfd keyfile.mfd f
+
+  Read card to file, using key A and uid 0x01 0xab 0x23 0xcd:
+
+    /usr/bin/nfc-mfclassic r a U01ab23cd mycard.mfd
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_1.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_2.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_3.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_4.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_5.txt
+    Samsung Block 0x09: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung Block 0x0A: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung Block 0x0B: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung multi-block: crypto1_full_test.sh: line 135: mfclassic: command not found
+  Attempt 4...
+    Samsung data: Usage: /usr/bin/nfc-mfclassic f|r|R|w|W a|b u|U<01ab23cd> <dump.mfd> [<keys.mfd> [f]]
+  f|r|R|w|W     - Perform format (f) or read from (r) or unlocked read from (R) or write to (w) or unlocked write to (W) card
+                  *** format will reset all keys to FFFFFFFFFFFF and all data to 00 and all ACLs to default
+                  *** unlocked read does not require authentication and will reveal A and B keys
+                  *** note that unlocked write will attempt to overwrite block 0 including UID
+                  *** unlocking only works with special Mifare 1K cards (Chinese clones)
+  a|A|b|B       - Use A or B keys for action; Halt on errors (a|b) or tolerate errors (A|B)
+  u|U           - Use any (u) uid or supply a uid specifically as U01ab23cd.
+  <dump.mfd>    - MiFare Dump (MFD) used to write (card to MFD) or (MFD to card)
+  <keys.mfd>    - MiFare Dump (MFD) that contain the keys (optional)
+  f             - Force using the keyfile even if UID does not match (optional)
+Examples: 
+
+  Read card to file, using key A:
+
+    /usr/bin/nfc-mfclassic r a u mycard.mfd
+
+  Write file to blank card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u mycard.mfd
+
+  Write new data and/or keys to previously written card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u newdata.mfd mycard.mfd
+
+  Format/wipe card (note two passes required to ensure writes for all ACL cases):
+
+    /usr/bin/nfc-mfclassic f A u dummy.mfd keyfile.mfd f
+    /usr/bin/nfc-mfclassic f B u dummy.mfd keyfile.mfd f
+
+  Read card to file, using key A and uid 0x01 0xab 0x23 0xcd:
+
+    /usr/bin/nfc-mfclassic r a U01ab23cd mycard.mfd
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_1.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_2.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_3.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_4.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_5.txt
+    Samsung Block 0x09: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung Block 0x0A: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung Block 0x0B: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung multi-block: crypto1_full_test.sh: line 135: mfclassic: command not found
+  Attempt 5...
+    Samsung data: Usage: /usr/bin/nfc-mfclassic f|r|R|w|W a|b u|U<01ab23cd> <dump.mfd> [<keys.mfd> [f]]
+  f|r|R|w|W     - Perform format (f) or read from (r) or unlocked read from (R) or write to (w) or unlocked write to (W) card
+                  *** format will reset all keys to FFFFFFFFFFFF and all data to 00 and all ACLs to default
+                  *** unlocked read does not require authentication and will reveal A and B keys
+                  *** note that unlocked write will attempt to overwrite block 0 including UID
+                  *** unlocking only works with special Mifare 1K cards (Chinese clones)
+  a|A|b|B       - Use A or B keys for action; Halt on errors (a|b) or tolerate errors (A|B)
+  u|U           - Use any (u) uid or supply a uid specifically as U01ab23cd.
+  <dump.mfd>    - MiFare Dump (MFD) used to write (card to MFD) or (MFD to card)
+  <keys.mfd>    - MiFare Dump (MFD) that contain the keys (optional)
+  f             - Force using the keyfile even if UID does not match (optional)
+Examples: 
+
+  Read card to file, using key A:
+
+    /usr/bin/nfc-mfclassic r a u mycard.mfd
+
+  Write file to blank card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u mycard.mfd
+
+  Write new data and/or keys to previously written card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u newdata.mfd mycard.mfd
+
+  Format/wipe card (note two passes required to ensure writes for all ACL cases):
+
+    /usr/bin/nfc-mfclassic f A u dummy.mfd keyfile.mfd f
+    /usr/bin/nfc-mfclassic f B u dummy.mfd keyfile.mfd f
+
+  Read card to file, using key A and uid 0x01 0xab 0x23 0xcd:
+
+    /usr/bin/nfc-mfclassic r a U01ab23cd mycard.mfd
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_1.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_2.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_3.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_4.txt
+    ✓ DATA MATCH with ACR122U attempt acr_block_0x08_5.txt
+    Samsung Block 0x09: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung Block 0x0A: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung Block 0x0B: crypto1_full_test.sh: line 127: mfclassic: command not found
+    Samsung multi-block: crypto1_full_test.sh: line 135: mfclassic: command not found
+
+==========================================
+Phase 3: Data Analysis & Verification
+==========================================
+Data received (from ACR122U): Usage: /usr/bin/nfc-mfclassic f|r|R|w|W a|b u|U<01ab23cd> <dump.mfd> [<keys.mfd> [f]]
+  f|r|R|w|W     - Perform format (f) or read from (r) or unlocked read from (R) or write to (w) or unlocked write to (W) card
+                  *** format will reset all keys to FFFFFFFFFFFF and all data to 00 and all ACLs to default
+                  *** unlocked read does not require authentication and will reveal A and B keys
+                  *** note that unlocked write will attempt to overwrite block 0 including UID
+                  *** unlocking only works with special Mifare 1K cards (Chinese clones)
+  a|A|b|B       - Use A or B keys for action; Halt on errors (a|b) or tolerate errors (A|B)
+  u|U           - Use any (u) uid or supply a uid specifically as U01ab23cd.
+  <dump.mfd>    - MiFare Dump (MFD) used to write (card to MFD) or (MFD to card)
+  <keys.mfd>    - MiFare Dump (MFD) that contain the keys (optional)
+  f             - Force using the keyfile even if UID does not match (optional)
+Examples: 
+
+  Read card to file, using key A:
+
+    /usr/bin/nfc-mfclassic r a u mycard.mfd
+
+  Write file to blank card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u mycard.mfd
+
+  Write new data and/or keys to previously written card, using key A:
+
+    /usr/bin/nfc-mfclassic w a u newdata.mfd mycard.mfd
+
+  Format/wipe card (note two passes required to ensure writes for all ACL cases):
+
+    /usr/bin/nfc-mfclassic f A u dummy.mfd keyfile.mfd f
+    /usr/bin/nfc-mfclassic f B u dummy.mfd keyfile.mfd f
+
+  Read card to file, using key A and uid 0x01 0xab 0x23 0xcd:
+
+    /usr/bin/nfc-mfclassic r a U01ab23cd mycard.mfd
+Length: 1619 characters
+  ✓ Sufficient data for analysis
+Binary representation:
+crypto1_full_test.sh: line 168: 16#Us: value too great for base (error token is "16#Us")
+
+==========================================
+Phase 4: Summary & Recommendations
+==========================================
+ACR122U successful reads: 5 / 5
+Samsung S3NRN82 successful reads: 5 / 5
+
+✓ Both readers obtained data from the badge.
+✓ ACR122U and Samsung returned IDENTICAL data for block 0x08
+
+==========================================
+Test Complete
+==========================================

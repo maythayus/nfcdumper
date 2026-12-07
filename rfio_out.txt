@@ -1,0 +1,85 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (467 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 113 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 113 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (992 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /tmp/claude-1000/s/305690817656/scratchpad/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_s3nrn82 (HeadlessAnalyzer)  
+INFO  Opening project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_s3nrn82 (HeadlessProject)  
+INFO  REPORT: Processing project file: /sec_s3nrn82_firmware.ORIGINAL.bin (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: RfIO.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /tmp/claude-1000/s/305690817656/scratchpad/ghidra_scripts/RfIO.java (HeadlessAnalyzer)  
+INFO  RfIO.java> 
+===== FUN_0000cb22 @0000cb22 (22o) ===== (GhidraScript)  
+INFO  RfIO.java> 
+void FUN_0000cb22(int param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = DAT_0000ce94;
+  *(uint *)(DAT_0000ce94 + -0x98) = *(uint *)(DAT_0000ce94 + -0x98) & 0xffffff;
+  *(uint *)(iVar1 + -0x98) = *(uint *)(iVar1 + -0x98) | param_1 << 0x18;
+  return;
+}
+
+ (GhidraScript)  
+INFO  RfIO.java> 
+===== FUN_0000704a @0000704a (24o) ===== (GhidraScript)  
+WARN  Decompiling 0000704a, pcode error at 000071fe: Unable to resolve constructor at 000071fe (DecompileCallback)  
+WARN  Decompiling 0000704a, pcode error at 000071e6: Failed to resolve varnode <thv_Qd0>, index=7 (DecompileCallback)  
+WARN  Decompiling 0000704a, pcode error at 000071da: Unable to resolve constructor at 000071da (DecompileCallback)  
+WARN  Decompiling 0000704a, pcode error at 00007188: Unable to resolve constructor at 00007188 (DecompileCallback)  
+INFO  RfIO.java> 
+===== FUN_00007000 @00007000 (22o) ===== (GhidraScript)  
+WARN  Decompiling 00007000, pcode error at 000071fe: Unable to resolve constructor at 000071fe (DecompileCallback)  
+WARN  Decompiling 00007000, pcode error at 000071e6: Failed to resolve varnode <thv_Qd0>, index=7 (DecompileCallback)  
+WARN  Decompiling 00007000, pcode error at 000071da: Unable to resolve constructor at 000071da (DecompileCallback)  
+WARN  Decompiling 00007000, pcode error at 00007188: Unable to resolve constructor at 00007188 (DecompileCallback)  
+INFO  RfIO.java> 
+===== FUN_0000c300 @0000c300 (8o) ===== (GhidraScript)  
+INFO  RfIO.java> 
+void FUN_0000c300(void)
+
+{
+  FUN_0000d57a();
+  return;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /sec_s3nrn82_firmware.ORIGINAL.bin (HeadlessAnalyzer)  

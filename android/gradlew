@@ -1,0 +1,2 @@
+#!/bin/bash
+exec java -Dorg.gradle.java.home=/home/maythayus/.local/share/mise/installs/java/temurin-17.0.21+9 -classpath /tmp/g8.5/gradle-8.5/lib/*:/tmp/g8.5/gradle-8.5/lib/plugins/* org.gradle.launcher.GradleMain assembleDebug

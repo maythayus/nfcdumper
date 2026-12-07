@@ -1,0 +1,175 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (528 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 113 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 113 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (1036 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating project: /home/maythayus/Work/nfc_backup/ghidra_project/nfc_s3nrn82 (HeadlessAnalyzer)  
+INFO  Creating project: /home/maythayus/Work/nfc_backup/ghidra_project/nfc_s3nrn82 (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /home/maythayus/Work/nfc_backup/ghidra_project/nfc_s3nrn82 (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///home/maythayus/Work/nfc_backup/nfc_nci_sec.so (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: ARM:LE:32:v8:default (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///home/maythayus/Work/nfc_backup/nfc_nci_sec.so?MD5=98f208f75f47c35d20a381ef7bba9a92...
+Found 99 symbols in .gnu_debugdata
+Function address is two bit aligned (reserved per ARM manual): 0001d90e
+Setting block .data.rel.ro to read-only
+Setting block .fini_array to read-only
+Setting block .init_array to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of 'nfc_nci_sec.so' to imported libraries...
+  [android.hardware.nfc@1.0.so] -> not found in project
+  [android.hardware.nfc@1.1.so] -> not found in project
+  [android.hardware.nfc@1.2.so] -> not found in project
+  [libbase.so] -> not found in project
+  [libcutils.so] -> not found in project
+  [libhardware.so] -> not found in project
+  [libhardware_legacy.so] -> not found in project
+  [libhidlbase.so] -> not found in project
+  [liblog.so] -> not found in project
+  [libutils.so] -> not found in project
+  [libcrypto.so] -> not found in project
+  [libsecnativefeature.so] -> not found in project
+  [libNfcProperties.so] -> not found in project
+  [libc++.so] -> not found in project
+  [libc.so] -> not found in project
+  [libm.so] -> not found in project
+  [libdl.so] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/nfc_nci_sec.so] - 114 unresolved symbols, no external libraries configured - skipping
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///home/maythayus/Work/nfc_backup/nfc_nci_sec.so (HeadlessAnalyzer)  
+INFO  Unable to find DWARF information, skipping DWARF analysis (DWARFAnalyzer)  
+WARN  WARNING! Removing function with bad body at 00023968 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0001d9e8 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0001db78 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0001dc78 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0001e854 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0001e8e4 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 000205b4 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 00021410 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 00021b80 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 00023db4 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 00024b88 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 00029344 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0002c5a8 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0002eed8 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0002eee4 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0002ef38 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0002ef98 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0002efa4 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0002efb0 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0002efec (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0002eff8 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0002f004 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Removing function with bad body at 0002f040 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 00024ae0 (ClearFlowAndRepairCmd)  
+ERROR ... function body repair failed due to overlap with another function: 00024ae0 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 000281e4 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 000282d0 (ClearFlowAndRepairCmd)  
+ERROR ... function body repair failed due to overlap with another function: 000282d0 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 00028f24 (ClearFlowAndRepairCmd)  
+ERROR ... function body repair failed due to overlap with another function: 00028f24 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 00029498 (ClearFlowAndRepairCmd)  
+ERROR ... function body repair failed due to overlap with another function: 00029498 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 000296a4 (ClearFlowAndRepairCmd)  
+ERROR ... function body repair failed due to overlap with another function: 000296a4 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 0002a080 (ClearFlowAndRepairCmd)  
+ERROR ... function body repair failed due to overlap with another function: 0002a080 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 0002b344 (ClearFlowAndRepairCmd)  
+ERROR ... function body repair failed due to overlap with another function: 0002b344 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 0002b3e4 (ClearFlowAndRepairCmd)  
+ERROR ... function body repair failed due to overlap with another function: 0002b3e4 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 0002bb08 (ClearFlowAndRepairCmd)  
+ERROR ... function body repair failed due to overlap with another function: 0002bb08 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 0002c1b8 (ClearFlowAndRepairCmd)  
+ERROR ... function body repair failed due to overlap with another function: 0002c1b8 (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 000242cc (ClearFlowAndRepairCmd)  
+WARN  WARNING! Repairing body of function at 00024608 (ClearFlowAndRepairCmd)  
+WARN  Decompiling 0002afdc, pcode error at 000304e4: Could not follow disassembly flow into non-existing memory at 000304e4 (DecompileCallback)  
+INFO  Packed database cache: /home/maythayus/.cache/ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+WARN  Decompiling 00024310, pcode error at 00024314: Unable to resolve constructor at 00024314 (DecompileCallback)  
+WARN  Decompiling 0001e79c, pcode error at 0001e7a8: Unable to resolve constructor at 0001e7a8 (DecompileCallback)  
+WARN  Decompiling 0002da84, pcode error at 0002da98: Unable to resolve constructor at 0002da98 (DecompileCallback)  
+WARN  Decompiling 0002da84, pcode error at 01869ecc: Could not follow disassembly flow into non-existing memory at 01869ecc (DecompileCallback)  
+WARN  Decompiling 00025aec, pcode error at 00025b08: Failed to resolve varnode <Rd2>, index=13 (DecompileCallback)  
+INFO  -----------------------------------------------------
+    ARM Constant Reference Analyzer            0.510 secs
+    ARM Symbol                                 0.002 secs
+    ASCII Strings                              0.162 secs
+    Apply Data Archives                        0.254 secs
+    Call Convention ID                         2.417 secs
+    Call-Fixup Installer                       0.133 secs
+    Create Address Tables                      0.020 secs
+    Create Address Tables - One Time           0.007 secs
+    Create Function                            0.101 secs
+    DWARF                                      0.001 secs
+    Data Reference                             0.045 secs
+    Decompiler Switch Analysis                 2.455 secs
+    Demangler GNU                              0.159 secs
+    Disassemble Entry Points                   0.937 secs
+    Embedded Media                             0.003 secs
+    External Entry References                  0.002 secs
+    Function ID                                0.009 secs
+    Function Start Pre Search                  0.007 secs
+    Function Start Search                      0.050 secs
+    Function Start Search After Code           0.027 secs
+    Function Start Search After Data           0.022 secs
+    Non-Returning Functions - Discovered       0.057 secs
+    Non-Returning Functions - Known            0.002 secs
+    Reference                                  0.072 secs
+    Shared Return Calls                        0.027 secs
+    Source Language Support                    0.002 secs
+    Stack                                      0.306 secs
+    Subroutine References                      0.037 secs
+    Variadic Function Signature Override       4.193 secs
+-----------------------------------------------------
+     Total Time   12 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///home/maythayus/Work/nfc_backup/nfc_nci_sec.so (HeadlessAnalyzer)  
+INFO  /nfc_nci_sec.so: file created (maythayus) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /nfc_nci_sec.so (nfc_s3nrn82:/nfc_nci_sec.so) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

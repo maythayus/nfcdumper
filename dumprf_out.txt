@@ -1,0 +1,64 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (530 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 113 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 113 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (1051 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /tmp/claude-1000/s/305690817656/scratchpad/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_based (HeadlessAnalyzer)  
+INFO  Opening project: /home/maythayus/Work/nfc_backup/ghidra_project/fw_based (HeadlessProject)  
+INFO  REPORT: Processing project file: /fw_payload.bin (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DumpRF.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /tmp/claude-1000/s/305690817656/scratchpad/ghidra_scripts/DumpRF.java (HeadlessAnalyzer)  
+WARN  Decompiling 0000902e, pcode error at 00009162: Unable to resolve constructor at 00009162 (DecompileCallback)  
+WARN  Decompiling 0000902e, pcode error at 000090a2: Unable to resolve constructor at 000090a2 (DecompileCallback)  
+WARN  Decompiler: Codelabel switchD_0000904a_caseD_92 overlaps object: pcRam00009170 (DecompileProcess)  
+WARN  Decompiler: Codelabel switchD_0000904a_caseD_94 overlaps object: pcRam00009174 (DecompileProcess)  
+WARN  Decompiler: Codelabel switchD_0000904a_caseD_96 overlaps object: pcRam00009178 (DecompileProcess)  
+WARN  Decompiler: Codelabel switchD_0000904a_caseD_a2 overlaps object: pcRam00009190 (DecompileProcess)  
+WARN  Decompiler: Codelabel switchD_0000904a_caseD_a4 overlaps object: pcRam00009194 (DecompileProcess)  
+WARN  Decompiler: Codelabel switchD_0000904a_caseD_a6 overlaps object: pcRam00009198 (DecompileProcess)  
+WARN  Decompiler: Codelabel switchD_0000904a_caseD_a8 overlaps object: pcRam0000919c (DecompileProcess)  
+INFO  DumpRF.java> driver RF sauvé (41416 car). Indices: (GhidraScript)  
+INFO  DumpRF.java>   'parity': 0 (GhidraScript)  
+INFO  DumpRF.java>   '0x40020': 0 (GhidraScript)  
+INFO  DumpRF.java>   'FUN_': 72 (GhidraScript)  
+INFO  DumpRF.java>   'switch': 443 (GhidraScript)  
+INFO  DumpRF.java>   'case ': 255 (GhidraScript)  
+INFO  DumpRF.java>   '0x60': 3 (GhidraScript)  
+INFO  DumpRF.java>   '0x61': 1 (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /fw_payload.bin (HeadlessAnalyzer)  

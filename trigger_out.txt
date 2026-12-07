@@ -1,0 +1,2879 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode)
+INFO  Using log config file: jar:file:/home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/maythayus/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (528 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 113 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 113 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (1040 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /tmp/claude-1000/s/305690817656/scratchpad/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/maythayus/Work/nfc_backup/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: /home/maythayus/Work/nfc_backup/ghidra_project/nfc_s3nrn82 (HeadlessAnalyzer)  
+INFO  Opening project: /home/maythayus/Work/nfc_backup/ghidra_project/nfc_s3nrn82 (HeadlessProject)  
+INFO  REPORT: Processing project file: /nfc_nci_sec.so (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: Trigger.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /tmp/claude-1000/s/305690817656/scratchpad/ghidra_scripts/Trigger.java (HeadlessAnalyzer)  
+INFO  Trigger.java> ### 20 fonctions ### (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC nfc_fw_force_update_check @ 00023bb8 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* nfc_fw_force_update_check(tNFC_HAL_FW_INFO*) */
+
+void nfc_fw_force_update_check(tNFC_HAL_FW_INFO *param_1)
+
+{
+  tNFC_HAL_FW_INFO tVar1;
+  uint uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int *piVar5;
+  int *piVar6;
+  bool bVar7;
+  bool bVar8;
+  uint local_1c;
+  int local_18;
+  
+  piVar5 = *(int **)(DAT_00023d48 + 0x23bc4);
+  local_18 = *piVar5;
+  local_1c = 0;
+  uVar2 = get_product_support_fw((uchar)param_1[0x28]);
+  piVar6 = *(int **)(DAT_00023d4c + 0x23bdc);
+  if ((0 < *piVar6) &&
+     (__android_log_print(3,DAT_00023d50 + 0x23bf8,DAT_00023d54 + 0x23bfa,DAT_00023d58 + 0x23bfc,
+                          *param_1,param_1[1],param_1[2]), 0 < *piVar6)) {
+    __android_log_print(3,DAT_00023d5c + 0x23c1a,DAT_00023d60 + 0x23c1c,DAT_00023d64 + 0x23c1e,
+                        param_1[4],param_1[5],param_1[6]);
+  }
+  if ((uVar2 != 0x10) && (((byte)*param_1 & 0xf0) != uVar2)) {
+    if (-1 < *piVar6) {
+      __android_log_print(6,DAT_00023d68 + 0x23cd4,DAT_00023d6c + 0x23cd6,DAT_00023d70 + 0x23cd8,
+                          (byte)*param_1 >> 4,uVar2 >> 4);
+    }
+    goto LAB_00023cda;
+  }
+  iVar3 = get_config_int(*(char **)(*(int *)(DAT_00023d74 + 0x23c34) + 0x3c),(int *)&local_1c);
+  if ((iVar3 != 0) && (0 < *piVar6)) {
+    __android_log_print(3,DAT_00023d78 + 0x23c54,DAT_00023d7c + 0x23c56,DAT_00023d80 + 0x23c58,
+                        local_1c);
+  }
+  tVar1 = *param_1;
+  bVar8 = 0x10 < (byte)tVar1;
+  bVar7 = tVar1 == (tNFC_HAL_FW_INFO)0x11;
+  if ((byte)tVar1 < 0x12) {
+    bVar8 = 0xb < (byte)param_1[2];
+    bVar7 = param_1[2] == (tNFC_HAL_FW_INFO)0xc;
+  }
+  if (!bVar8 || bVar7) {
+    if (0 < *piVar6) {
+      __android_log_print(3,DAT_00023d84 + 0x23cf0,DAT_00023d88 + 0x23cf2,DAT_00023d8c + 0x23cf4);
+    }
+    uVar2 = access((char *)(DAT_00023d90 + 0x23cfe),0);
+    if (uVar2 < 0x80000000) goto LAB_00023c68;
+    if ((-1 < *piVar6) &&
+       (__android_log_print(6,DAT_00023d94 + 0x23d18,DAT_00023d98 + 0x23d1a,DAT_00023d9c + 0x23d1c),
+       -1 < *piVar6)) {
+      __android_log_print(6,DAT_00023da0 + 0x23d30,DAT_00023da4 + 0x23d32,DAT_00023da8 + 0x23d34);
+    }
+  }
+  else {
+LAB_00023c68:
+    if (local_1c == **(byte **)(DAT_00023dac + 0x23c6e)) {
+      if (((byte)*param_1 <= (byte)param_1[4]) &&
+         (((byte)*param_1 < (byte)param_1[4] ||
+          (((byte)param_1[1] <= (byte)param_1[5] &&
+           (((byte)param_1[1] < (byte)param_1[5] || ((byte)param_1[2] <= (byte)param_1[6])))))))) {
+LAB_00023cda:
+        uVar4 = 0;
+        goto LAB_00023d38;
+      }
+    }
+    else if ((((local_1c != **(byte **)(DAT_00023db0 + 0x23c9a)) && (*param_1 == param_1[4])) &&
+             (param_1[1] == param_1[5])) && (param_1[2] == param_1[6])) goto LAB_00023cda;
+  }
+  uVar4 = 1;
+LAB_00023d38:
+  if (*piVar5 != local_18) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar4);
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC fw_force_update @ 00023db4 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* fw_force_update() */
+
+void fw_force_update(void)
+
+{
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  undefined4 local_130;
+  undefined4 uStack_12c;
+  undefined2 local_128;
+  byte local_120 [4];
+  undefined4 local_11c;
+  undefined1 auStack_118 [252];
+  int local_1c;
+  
+  piVar2 = *(int **)(DAT_00023ea0 + 0x23dc0);
+  local_1c = *piVar2;
+  local_130 = 0;
+  uStack_12c = 0;
+  local_128 = 0;
+  piVar4 = *(int **)(DAT_00023ea4 + 0x23dd4);
+  if (-1 < *piVar4) {
+    __android_log_print(6,DAT_00023ea8 + 0x23de6,DAT_00023eac + 0x23de8,DAT_00023eb0 + 0x23dea);
+  }
+  device_set_mode(2);
+  iVar3 = *(int *)(DAT_00023eb4 + 0x23dfe);
+  iVar1 = nfc_fw_get_image((tNFC_HAL_FW_INFO *)(iVar3 + 0x4c),*(uchar *)(iVar3 + 0x7a),true);
+  if (iVar1 != 0) {
+    TO_LITTLE_ARRY((uchar *)&local_130,*(uint *)(iVar3 + 100),2);
+    TO_LITTLE_ARRY((uchar *)((int)&local_130 + 2),*(uint *)(iVar3 + 0x5c),2);
+    __aeabi_memclr8(auStack_118,0xfc);
+    local_120[0] = *(byte *)(iVar3 + 0x90);
+    local_120[1] = 2;
+    *(byte *)(iVar3 + 0x90) = local_120[0] ^ 0x80;
+    local_120[2] = 4;
+    local_120[3] = 0;
+    local_11c = local_130;
+    iVar1 = device_write(local_120,8);
+    if ((iVar1 != 8) && (-1 < *piVar4)) {
+      __android_log_print(6,DAT_00023eb8 + 0x23e6c,DAT_00023ebc + 0x23e6e,DAT_00023ec0 + 0x23e70);
+    }
+    *(undefined4 *)(iVar3 + 0x88) = 0x11;
+    *(undefined4 *)(iVar3 + 0x48) = 3;
+    *(uint *)(iVar3 + 0x2ac) = **(uint **)(DAT_00023ec4 + 0x23e86) | *(uint *)(iVar3 + 0x2ac);
+  }
+  if (*piVar2 != local_1c) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC check_sec_mode @ 0002824c ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* check_sec_mode() */
+
+bool check_sec_mode(void)
+
+{
+  ushort uVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int *piVar6;
+  
+  piVar6 = *(int **)(DAT_000282ac + 0x28256);
+  uVar1 = android::sysprop::NfcProperties::support_sim1();
+  if (uVar1 < 0x100) {
+    if (*piVar6 < 0) goto LAB_0002829e;
+    uVar2 = 6;
+    iVar3 = DAT_000282c4 + 0x28298;
+    iVar4 = DAT_000282c8 + 0x2829a;
+    iVar5 = DAT_000282cc + 0x2829c;
+  }
+  else {
+    if (*piVar6 < 1) goto LAB_0002829e;
+    uVar2 = 3;
+    iVar3 = DAT_000282b8 + 0x28284;
+    iVar4 = DAT_000282bc + 0x28286;
+    iVar5 = DAT_000282c0 + 0x28288;
+  }
+  __android_log_print(uVar2,iVar3,iVar4,iVar5);
+LAB_0002829e:
+  return 0xff < uVar1;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC hal_fw_sm_FW_PROP_FW_CFG @ 00028f24 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* hal_fw_sm_FW_PROP_FW_CFG(tNFC_HAL_MSG*, tNFC_NCI_PKT*, tNFC_HAL_FW_INFO*, tNFC_HAL_FW_BL_INFO*)
+    */
+
+void hal_fw_sm_FW_PROP_FW_CFG
+               (tNFC_HAL_MSG *param_1,tNFC_NCI_PKT *param_2,tNFC_HAL_FW_INFO *param_3,
+               tNFC_HAL_FW_BL_INFO *param_4)
+
+{
+  uint uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  int iVar6;
+  int *piVar7;
+  uint uVar8;
+  int *piVar9;
+  undefined2 local_128;
+  undefined1 local_126;
+  byte local_125;
+  undefined1 auStack_124 [256];
+  int local_24;
+  
+  piVar7 = *(int **)(DAT_00029274 + 0x28f38);
+  local_24 = *piVar7;
+  uVar1 = NCI_MT(param_2);
+  if (((uVar1 != **(byte **)(DAT_00029278 + 0x28f48)) ||
+      (uVar1 = NCI_GID(param_2), uVar1 != **(byte **)(DAT_0002927c + 0x28f5a))) ||
+     (uVar1 = NCI_OID(param_2), uVar1 != **(byte **)(DAT_00029280 + 0x28f6c))) {
+    if (0 < **(int **)(DAT_00029284 + 0x28fde)) {
+      __android_log_print(3,DAT_00029288 + 0x28ff0,DAT_0002928c + 0x28ff2,DAT_00029290 + 0x28ff4);
+    }
+    iVar2 = isSEN4_4_Bootloader();
+    if (iVar2 == 0) {
+      if (*piVar7 == local_24) {
+        fw_force_update();
+        return;
+      }
+    }
+    else if (*piVar7 == local_24) {
+      sen4_timeout(param_1);
+      return;
+    }
+    goto LAB_00029270;
+  }
+  iVar2 = NCI_STATUS(param_2);
+  if (((iVar2 == 0) || (iVar2 = NCI_STATUS(param_2), iVar2 == 5)) ||
+     ((iVar2 = NCI_STATUS(param_2), iVar2 == 1 ||
+      ((iVar2 = NCI_STATUS(param_2), iVar2 == 2 || (iVar2 = NCI_STATUS(param_2), iVar2 == 3)))))) {
+    uVar3 = NCI_STATUS(param_2);
+    switch(uVar3) {
+    case 0:
+      if (0 < **(int **)(DAT_000292a4 + 0x28fc0)) {
+        uVar3 = 3;
+        iVar2 = DAT_000292a8 + 0x28fd4;
+        iVar5 = DAT_000292ac + 0x28fd6;
+        iVar6 = DAT_000292b0 + 0x28fd8;
+LAB_00029070:
+        __android_log_print(uVar3,iVar2,iVar5,iVar6);
+      }
+      break;
+    case 1:
+      if (-1 < **(int **)(DAT_000292e4 + 0x29042)) {
+        iVar2 = DAT_000292e8 + 0x29050;
+        iVar5 = DAT_000292ec + 0x29052;
+LAB_0002906a:
+        uVar3 = 6;
+        iVar6 = DAT_00029308 + 0x29072;
+        goto LAB_00029070;
+      }
+      break;
+    case 2:
+      if (-1 < **(int **)(DAT_000292f0 + 0x2902c)) {
+        iVar2 = DAT_000292f4 + 0x2903a;
+        iVar5 = DAT_000292f8 + 0x2903c;
+        goto LAB_0002906a;
+      }
+      break;
+    case 3:
+      if (-1 < **(int **)(DAT_000292fc + 0x29058)) {
+        iVar2 = DAT_00029300 + 0x2906a;
+        iVar5 = DAT_00029304 + 0x2906c;
+        goto LAB_0002906a;
+      }
+      break;
+    case 5:
+      piVar9 = *(int **)(DAT_000292b4 + 0x2907c);
+      iVar2 = *piVar9;
+      if (0 < iVar2) {
+        __android_log_print(3,DAT_000292b8 + 0x29094,DAT_000292bc + 0x29096,DAT_000292c0 + 0x29098);
+        iVar2 = *piVar9;
+        if (0 < iVar2) {
+          __android_log_print(3,DAT_000292c4 + 0x290b0,DAT_000292c8 + 0x290b2,DAT_000292cc + 0x290b4
+                             );
+          iVar2 = *piVar9;
+        }
+      }
+      __aeabi_memclr8(auStack_124,0xfe);
+      local_126 = 1;
+      local_128 = 0xff6f;
+      local_125 = **(byte **)(DAT_000292d0 + 0x290dc);
+      uVar1 = (uint)local_125;
+      if (-1 < iVar2) {
+        __android_log_print(6,DAT_000292d4 + 0x290f6,DAT_000292d8 + 0x290f8,DAT_000292dc + 0x290fa,
+                            uVar1);
+      }
+      **(uint **)(DAT_000292e0 + 0x29102) = uVar1;
+      nfc_data_callback((tNFC_NCI_PKT *)&local_128);
+    }
+    if (*(int *)param_4 < 0x70) {
+      uVar1 = *(uint *)(*(int *)(DAT_00029334 + 0x29146) + 0x2ac);
+      if (((**(uint **)(DAT_00029338 + 0x29150) & uVar1) == 0) ||
+         (((**(uint **)(DAT_0002933c + 0x2915e) | **(uint **)(DAT_00029340 + 0x29160)) & uVar1) != 0
+         )) {
+LAB_0002916c:
+        hal_nci_send_reset();
+        *(undefined4 *)(param_3 + 0x3c) = 0x22;
+      }
+      else {
+        *param_1 = (tNFC_HAL_MSG)0xf0;
+        nfc_hal_state_switch(param_1,2);
+      }
+    }
+    else {
+      iVar2 = NCI_STATUS(param_2);
+      if (iVar2 == 3) {
+        puVar4 = (undefined4 *)OSI_mem_get(1);
+        if (puVar4 == (undefined4 *)0x0) {
+          if (-1 < **(int **)(DAT_0002930c + 0x291e6)) {
+            __android_log_print(6,DAT_00029310 + 0x291f8,DAT_00029314 + 0x291fa,
+                                DAT_00029318 + 0x291fc);
+          }
+          nfc_stack_cback('\x06','\0');
+        }
+        else {
+          iVar2 = *(int *)(DAT_0002931c + 0x29130);
+          *(undefined4 *)(iVar2 + 0x48) = 3;
+          *puVar4 = *(undefined4 *)param_1;
+          OSI_queue_put(*(sOSI_QUEUE **)(iVar2 + 0x280),puVar4);
+        }
+        fw_force_update();
+      }
+      else {
+        iVar2 = NCI_STATUS(param_2);
+        if (iVar2 == 2) {
+          device_set_mode(0);
+          device_set_mode(1);
+          nfc_hal_state_switch(param_1,3);
+          *(undefined4 *)(param_3 + 0x3c) = 0x21;
+          hal_nci_send_prop_fw_cfg((uchar)*param_4);
+        }
+        else {
+          uVar8 = **(uint **)(DAT_00029320 + 0x291aa);
+          iVar2 = *(int *)(DAT_00029324 + 0x291b2);
+          uVar1 = *(uint *)(iVar2 + 0x2ac);
+          if (((uVar8 & uVar1) == 0) &&
+             (((**(uint **)(DAT_00029328 + 0x2921e) & uVar1) == 0 ||
+              (((**(uint **)(DAT_0002932c + 0x2922c) | **(uint **)(DAT_00029330 + 0x2922e)) & uVar1)
+               != 0)))) goto LAB_0002916c;
+          *param_1 = (tNFC_HAL_MSG)0xf0;
+          nfc_hal_state_switch(param_1,2);
+          *(uint *)(iVar2 + 0x2ac) = *(uint *)(iVar2 + 0x2ac) & ~uVar8;
+        }
+      }
+    }
+  }
+  else if (-1 < **(int **)(DAT_00029294 + 0x29242)) {
+    uVar3 = NCI_STATUS(param_2);
+    __android_log_print(6,DAT_00029298 + 0x2925c,DAT_0002929c + 0x2925e,DAT_000292a0 + 0x29260,uVar3
+                       );
+    if (*piVar7 == local_24) {
+      return;
+    }
+    goto LAB_00029270;
+  }
+  if (*piVar7 == local_24) {
+    return;
+  }
+LAB_00029270:
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC nfc_hal_fw_sm @ 00029888 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* nfc_hal_fw_sm(tNFC_HAL_MSG*) */
+
+void nfc_hal_fw_sm(tNFC_HAL_MSG *param_1)
+
+{
+  int iVar1;
+  tNFC_NCI_PKT *ptVar2;
+  int *piVar3;
+  uint uVar4;
+  int *piVar5;
+  int iVar6;
+  uchar local_130 [16];
+  undefined2 local_120;
+  undefined1 local_11e;
+  byte local_11d;
+  undefined1 auStack_11c [256];
+  int local_1c;
+  
+  piVar5 = *(int **)(DAT_00029c00 + 0x29898);
+  local_1c = *piVar5;
+  local_130[0] = '\0';
+  local_130[1] = '\0';
+  local_130[2] = '\0';
+  local_130[3] = '\0';
+  local_130[4] = '\0';
+  local_130[5] = '\0';
+  local_130[6] = '\0';
+  local_130[7] = '\0';
+  local_130[8] = '\0';
+  local_130[9] = '\0';
+  ptVar2 = (tNFC_NCI_PKT *)(param_1 + 2);
+  if (*param_1 == (tNFC_HAL_MSG)0x1) {
+    device_set_mode(2);
+    *param_1 = (tNFC_HAL_MSG)0x4;
+LAB_000298c0:
+    iVar6 = *(int *)(DAT_00029c04 + 0x298c6);
+    OSI_timer_stop(*(sOSI_TIMER **)(iVar6 + 0x294));
+    iVar1 = *(int *)(iVar6 + 0x88);
+    if (iVar1 << 0x1b < 0) {
+      OSI_timer_start(*(sOSI_TIMER **)(iVar6 + 0x294),5000,
+                      (_func_void_void_ptr *)(DAT_00029c08 + 0x298e6),(void *)0x0);
+      fw_read_payload(param_1);
+      iVar1 = *(int *)(iVar6 + 0x88);
+    }
+    if (iVar1 << 0x1a < 0) {
+      nci_read_payload(param_1);
+    }
+    iVar1 = isSEN4_4_Bootloader();
+    if (iVar1 == 0) {
+LAB_0002992e:
+      iVar1 = *(int *)(iVar6 + 0x88);
+      if ((iVar1 << 0x1b < 0) && (((byte)param_1[3] & 0xf) != 0)) {
+        piVar3 = *(int **)(DAT_00029c1c + 0x29942);
+        if (-1 < *piVar3) {
+          __android_log_print(6,DAT_00029c20 + 0x29958,DAT_00029c24 + 0x2995a,DAT_00029c28 + 0x2995c
+                              ,iVar1,param_1[3]);
+        }
+        nfc_fw_free_image((tNFC_HAL_FW_INFO *)(iVar6 + 0x4c));
+        __aeabi_memclr8(auStack_11c,0xfe);
+        local_11d = **(byte **)(DAT_00029c2c + 0x29976);
+        uVar4 = (uint)local_11d;
+        local_11e = 1;
+        local_120 = 0xff6f;
+        if (-1 < *piVar3) {
+          __android_log_print(6,DAT_00029c30 + 0x2999e,DAT_00029c34 + 0x299a0,DAT_00029c38 + 0x299a2
+                              ,uVar4);
+        }
+        **(uint **)(DAT_00029c3c + 0x299aa) = uVar4;
+        nfc_data_callback((tNFC_NCI_PKT *)&local_120);
+        goto switchD_000299bc_caseD_2;
+      }
+    }
+    else {
+      iVar1 = *(int *)(iVar6 + 0x88);
+      if (iVar1 << 0x1b < 0) {
+        if (((int)((uint)(byte)param_1[3] << 0x1b) < 0) && (-1 < **(int **)(DAT_00029c0c + 0x29916))
+           ) {
+          __android_log_print(6,DAT_00029c10 + 0x29928,DAT_00029c14 + 0x2992a,DAT_00029c18 + 0x2992c
+                             );
+        }
+        goto LAB_0002992e;
+      }
+    }
+    switch(iVar1) {
+    case 1:
+      piVar3 = *(int **)(DAT_00029d4c + 0x29a0c);
+      if (0 < *piVar3) {
+        __android_log_print(3,DAT_00029d50 + 0x29a1e,DAT_00029d54 + 0x29a20,DAT_00029d58 + 0x29a22);
+      }
+      if (*(int *)(iVar6 + 0x54) != 0) {
+        TO_LITTLE_ARRY(local_130,*(uint *)(iVar6 + 100),2);
+        TO_LITTLE_ARRY(local_130 + 2,*(uint *)(iVar6 + 0x5c),2);
+        nfc_fw_send_cmd(2,local_130,4);
+        *(undefined4 *)(iVar6 + 0x88) = 0x11;
+        break;
+      }
+      if (*piVar3 < 0) break;
+      iVar1 = DAT_00029d5c + 0x29d40;
+      iVar6 = DAT_00029d60 + 0x29d42;
+      goto LAB_00029a6c;
+    case 0x11:
+      piVar3 = *(int **)(DAT_00029d64 + 0x29a7e);
+      iVar1 = *piVar3;
+      if (0 < iVar1) {
+        __android_log_print(3,DAT_00029d68 + 0x29a94,DAT_00029d6c + 0x29a96,DAT_00029d70 + 0x29a98);
+        iVar1 = *piVar3;
+      }
+      __aeabi_memclr8(auStack_11c,0xfe);
+      local_11e = 1;
+      local_120 = 0xff6f;
+      local_11d = **(byte **)(DAT_00029d74 + 0x29abe);
+      uVar4 = (uint)local_11d;
+      if (-1 < iVar1) {
+        __android_log_print(6,DAT_00029d78 + 0x29ad4,DAT_00029d7c + 0x29ad6,DAT_00029d80 + 0x29ad8,
+                            uVar4);
+      }
+      **(uint **)(DAT_00029d84 + 0x29ae0) = uVar4;
+      nfc_data_callback((tNFC_NCI_PKT *)&local_120);
+      if (0 < *piVar3) {
+        __android_log_print(3,DAT_00029d88 + 0x29afc,DAT_00029d8c + 0x29afe,DAT_00029d90 + 0x29b00);
+      }
+      nfc_fw_send_data(*(uchar **)(iVar6 + 0x60),*(int *)(iVar6 + 100));
+      *(undefined4 *)(iVar6 + 0x88) = 0x12;
+      break;
+    case 0x12:
+      piVar3 = *(int **)(DAT_00029d94 + 0x29b18);
+      if ((0 < *piVar3) &&
+         (__android_log_print(3,DAT_00029d98 + 0x29b2a,DAT_00029d9c + 0x29b2c,DAT_00029da0 + 0x29b2e
+                             ), 0 < *piVar3)) {
+        __android_log_print(3,DAT_00029da4 + 0x29b42,DAT_00029da8 + 0x29b44,DAT_00029dac + 0x29b46);
+      }
+      nfc_fw_send_data(*(uchar **)(iVar6 + 0x58),*(int *)(iVar6 + 0x5c));
+      *(undefined4 *)(iVar6 + 0x88) = 0x13;
+      break;
+    case 0x13:
+      piVar3 = *(int **)(DAT_00029db0 + 0x29b5e);
+      if (0 < *piVar3) {
+        __android_log_print(3,DAT_00029db4 + 0x29b70,DAT_00029db8 + 0x29b72,DAT_00029dbc + 0x29b74);
+      }
+      *(undefined4 *)(iVar6 + 0x8c) = 0;
+      *(undefined4 *)(iVar6 + 0x70) = 0;
+      TO_LITTLE_ARRY(local_130,(uint)*(ushort *)(iVar6 + 0x84),4);
+      if (0 < *piVar3) {
+        __android_log_print(3,DAT_00029dc0 + 0x29b9c,DAT_00029dc4 + 0x29b9e,DAT_00029dc8 + 0x29ba0);
+      }
+      nfc_fw_send_cmd(4,local_130,4);
+      *(undefined4 *)(iVar6 + 0x88) = 0x14;
+      break;
+    case 0x14:
+      if (0 < **(int **)(DAT_00029dcc + 0x29bba)) {
+        __android_log_print(3,DAT_00029dd0 + 0x29bd2,DAT_00029dd4 + 0x29bd4,DAT_00029dd8 + 0x29bd6,
+                            *(undefined4 *)(iVar6 + 0x8c));
+      }
+      iVar1 = nfc_fw_cal_next_frame_length((tNFC_HAL_FW_INFO *)(iVar6 + 0x4c),0x100);
+      iVar1 = nfc_fw_send_data((uchar *)(*(int *)(iVar6 + 0x68) + *(int *)(iVar6 + 0x70)),iVar1);
+      *(undefined4 *)(iVar6 + 0x88) = 0x15;
+      *(int *)(iVar6 + 0x70) = iVar1 + *(int *)(iVar6 + 0x70);
+      break;
+    case 0x15:
+      if (0 < **(int **)(DAT_00029ddc + 0x29c46)) {
+        __android_log_print(3,DAT_00029de0 + 0x29c58,DAT_00029de4 + 0x29c5a,DAT_00029de8 + 0x29c5c);
+      }
+      hal_fw_sm_FW_DATA_RSP
+                ((tNFC_HAL_FW_INFO *)(iVar6 + 0x4c),(tNFC_HAL_FW_IMAGE_INFO *)(iVar6 + 0x54),
+                 (tNFC_HAL_FW_BL_INFO *)(iVar6 + 0x74));
+      break;
+    case 0x16:
+      if (0 < **(int **)(DAT_00029dec + 0x29c76)) {
+        __android_log_print(3,DAT_00029df0 + 0x29c88,DAT_00029df4 + 0x29c8a,DAT_00029df8 + 0x29c8c);
+      }
+      hal_fw_sm_FW_COMPLETE_RSP
+                ((tNFC_HAL_FW_INFO *)(iVar6 + 0x4c),(tNFC_HAL_FW_BL_INFO *)(iVar6 + 0x74));
+      break;
+    case 0x21:
+      if (0 < **(int **)(DAT_00029dfc + 0x29ca2)) {
+        __android_log_print(3,DAT_00029e00 + 0x29cb4,DAT_00029e04 + 0x29cb6,DAT_00029e08 + 0x29cb8);
+      }
+      hal_fw_sm_FW_PROP_FW_CFG
+                (param_1,ptVar2,(tNFC_HAL_FW_INFO *)(iVar6 + 0x4c),
+                 (tNFC_HAL_FW_BL_INFO *)(iVar6 + 0x74));
+      break;
+    case 0x22:
+      if (0 < **(int **)(DAT_00029e0c + 0x29cd2)) {
+        __android_log_print(3,DAT_00029e10 + 0x29ce4,DAT_00029e14 + 0x29ce6,DAT_00029e18 + 0x29ce8);
+      }
+      hal_fw_sm_FW_NCI_RESET_RSP(ptVar2,(tNFC_HAL_FW_INFO *)(iVar6 + 0x4c));
+      break;
+    case 0x23:
+      if (0 < **(int **)(DAT_00029e1c + 0x29cfc)) {
+        __android_log_print(3,DAT_00029e20 + 0x29d0e,DAT_00029e24 + 0x29d10,DAT_00029e28 + 0x29d12);
+      }
+      hal_fw_sm_FW_NCI_INIT_RSP
+                (param_1,ptVar2,(tNFC_HAL_FW_INFO *)(iVar6 + 0x4c),
+                 (tNFC_HAL_FW_BL_INFO *)(iVar6 + 0x74));
+    }
+  }
+  else {
+    if (*param_1 == (tNFC_HAL_MSG)0x4) goto LAB_000298c0;
+    if (**(int **)(DAT_00029d48 + 0x29a5a) < 0) goto switchD_000299bc_caseD_2;
+    iVar1 = DAT_00029e2c + 0x29a6c;
+    iVar6 = DAT_00029e30 + 0x29a6e;
+LAB_00029a6c:
+    __android_log_print(6,iVar1,iVar6,DAT_00029e34 + 0x29a74);
+  }
+switchD_000299bc_caseD_2:
+  if (*piVar5 != local_1c) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC check_sec_mode @ 0002f8a0 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void check_sec_mode(void)
+
+{
+  (*(code *)PTR_check_sec_mode_00031894)();
+  return;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC fw_force_update @ 0002fd10 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void fw_force_update(void)
+
+{
+  (*(code *)PTR_fw_force_update_000319b0)();
+  return;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC hal_fw_sm_FW_PROP_FW_CFG @ 0002fef0 ===== (GhidraScript)  
+INFO  Trigger.java> 
+void hal_fw_sm_FW_PROP_FW_CFG
+               (tNFC_HAL_MSG *param_1,tNFC_NCI_PKT *param_2,tNFC_HAL_FW_INFO *param_3,
+               tNFC_HAL_FW_BL_INFO *param_4)
+
+{
+  (*(code *)PTR_hal_fw_sm_FW_PROP_FW_CFG_00031a28)(param_1);
+  return;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC nfc_hal_fw_sm @ 00030090 ===== (GhidraScript)  
+INFO  Trigger.java> 
+void nfc_hal_fw_sm(tNFC_HAL_MSG *param_1)
+
+{
+  (*(code *)PTR_nfc_hal_fw_sm_00031a90)(param_1);
+  return;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC hal_sen4_sm_SEN4_T4T_RECOVERY_REQ @ 0002b830 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* hal_sen4_sm_SEN4_T4T_RECOVERY_REQ(tNFC_HAL_MSG*) */
+
+void hal_sen4_sm_SEN4_T4T_RECOVERY_REQ(tNFC_HAL_MSG *param_1)
+
+{
+  byte bVar1;
+  bool bVar2;
+  tNFC_HAL_MSG tVar3;
+  uint uVar4;
+  int iVar5;
+  char *pcVar6;
+  int iVar7;
+  undefined4 *puVar8;
+  tNFC_NCI_PKT *ptVar9;
+  int *piVar10;
+  int *piVar11;
+  int *piVar12;
+  uchar local_25;
+  int local_24;
+  
+  piVar11 = *(int **)(DAT_0002ba80 + 0x2b83e);
+  local_24 = *piVar11;
+  local_25 = '\0';
+  piVar12 = *(int **)(DAT_0002ba84 + 0x2b852);
+  if (0 < *piVar12) {
+    __android_log_print(3,DAT_0002ba88 + 0x2b868,DAT_0002ba8c + 0x2b86a,DAT_0002ba90 + 0x2b86c);
+  }
+  tVar3 = *param_1;
+  puVar8 = (undefined4 *)(DAT_0002ba94 + 0x2b878);
+  if (tVar3 == (tNFC_HAL_MSG)0xe) {
+    local_25 = '\x01';
+    device_set_mode(1);
+    *(undefined4 *)*puVar8 = 1;
+    hal_vs_nci_send(**(uchar **)(DAT_0002ba98 + 0x2b894),&local_25,1);
+    OSI_timer_start(*(sOSI_TIMER **)(*(int *)(DAT_0002ba9c + 0x2b8a2) + 0x294),1000,
+                    *(_func_void_void_ptr **)(DAT_0002baa0 + 0x2b8ac),(void *)0x0);
+    if (0 < *piVar12) {
+      __android_log_print(3,DAT_0002baa4 + 0x2b8c8,DAT_0002baa8 + 0x2b8ca,DAT_0002baac + 0x2b8cc);
+    }
+    tVar3 = *param_1;
+  }
+  if (tVar3 == (tNFC_HAL_MSG)0x4) {
+    nci_read_payload(param_1);
+    puVar8 = (undefined4 *)*puVar8;
+    ptVar9 = (tNFC_NCI_PKT *)(param_1 + 2);
+    *puVar8 = 2;
+    uVar4 = NCI_GID(ptVar9);
+    bVar1 = **(byte **)(DAT_0002bab0 + 0x2b8f4);
+    if ((uVar4 == bVar1) && (uVar4 = NCI_MT(ptVar9), uVar4 == **(byte **)(DAT_0002bab4 + 0x2b906)))
+    {
+      uVar4 = NCI_OID(ptVar9);
+      bVar2 = uVar4 == **(byte **)(DAT_0002bab8 + 0x2b918);
+    }
+    else {
+      bVar2 = false;
+    }
+    uVar4 = NCI_GID(ptVar9);
+    if (((uVar4 == bVar1) && (uVar4 = NCI_MT(ptVar9), uVar4 == **(byte **)(DAT_0002babc + 0x2b93c)))
+       && (iVar5 = NCI_OID(ptVar9), iVar5 == 0x3f)) {
+      **(undefined4 **)(DAT_0002bac0 + 0x2b954) = 0;
+      *puVar8 = 3;
+      if (0 < *piVar12) {
+        __android_log_print(3,DAT_0002bac4 + 0x2b970,DAT_0002bac8 + 0x2b972,DAT_0002bacc + 0x2b974);
+      }
+      sen4_timeout(param_1);
+    }
+    else {
+      if ((bVar2) && (pcVar6 = (char *)NCI_PAYLOAD(ptVar9), *pcVar6 != '\0')) {
+        **(undefined4 **)(DAT_0002bad0 + 0x2b992) = 0;
+        *puVar8 = 4;
+        if (0 < *piVar12) {
+          __android_log_print(3,DAT_0002bad4 + 0x2b9ae,DAT_0002bad8 + 0x2b9b0,DAT_0002badc + 0x2b9b2
+                             );
+        }
+        *param_1 = (tNFC_HAL_MSG)0xe;
+      }
+      else {
+        piVar10 = *(int **)(DAT_0002baf0 + 0x2b9c0);
+        iVar5 = *piVar10;
+        if (iVar5 - 1U < 3) {
+          __aeabi_memcpy4((void *)(*(int *)(*(int *)(DAT_0002baf4 + 0x2b9d0) + iVar5 * 4) + 2),
+                          param_1 + 5,(uint)(byte)param_1[4]);
+          retry_store_t4t_data(*piVar10);
+          iVar5 = *piVar10;
+          *(tNFC_HAL_MSG *)(*(int *)(DAT_0002baf8 + 0x2b9ea) + iVar5) = param_1[4];
+        }
+        iVar7 = *piVar12;
+        iVar5 = iVar5 + 1;
+        *piVar10 = iVar5;
+        if (0 < iVar7) {
+          __android_log_print(3,DAT_0002bafc + 0x2ba08,DAT_0002bb00 + 0x2ba0a,DAT_0002bb04 + 0x2ba0c
+                              ,iVar5);
+          iVar5 = *piVar10;
+        }
+        if (iVar5 < 4) goto LAB_0002ba6a;
+        retry_store_t4t_data_length();
+        *param_1 = (tNFC_HAL_MSG)0xe;
+        *piVar10 = 0;
+      }
+      iVar5 = *(int *)(DAT_0002bae0 + 0x2ba26);
+      *(undefined4 *)(iVar5 + 0x278) = 6;
+      puVar8 = (undefined4 *)OSI_mem_get(1);
+      if (puVar8 == (undefined4 *)0x0) {
+        if (-1 < *piVar12) {
+          __android_log_print(6,DAT_0002bae4 + 0x2ba5c,DAT_0002bae8 + 0x2ba5e,DAT_0002baec + 0x2ba60
+                             );
+        }
+        nfc_stack_cback('\x06','\0');
+      }
+      else {
+        *(undefined4 *)(iVar5 + 0x48) = 10;
+        *puVar8 = *(undefined4 *)param_1;
+        OSI_queue_put(*(sOSI_QUEUE **)(iVar5 + 0x280),puVar8);
+      }
+    }
+  }
+LAB_0002ba6a:
+  if (*piVar11 != local_24) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC hal_sen4_sm_SEN4_OPEN @ 0002b480 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* hal_sen4_sm_SEN4_OPEN(tNFC_HAL_MSG*) */
+
+void hal_sen4_sm_SEN4_OPEN(tNFC_HAL_MSG *param_1)
+
+{
+  int iVar1;
+  
+  if (0 < **(int **)(DAT_0002b510 + 0x2b48a)) {
+    __android_log_print(3,DAT_0002b514 + 0x2b49c,DAT_0002b518 + 0x2b49e,DAT_0002b51c + 0x2b4a0);
+  }
+  if (*param_1 == (tNFC_HAL_MSG)0x4) {
+    fw_read_payload(param_1);
+    device_set_mode(1);
+    iVar1 = *(int *)(DAT_0002b520 + 0x2b4cc);
+    *(undefined4 *)(iVar1 + 0x88) = 0x21;
+    *(undefined4 *)(iVar1 + 0x48) = 3;
+    *(uint *)(iVar1 + 0x2ac) = **(uint **)(DAT_0002b524 + 0x2b4e0) | *(uint *)(iVar1 + 0x2ac);
+    hal_nci_send_prop_fw_cfg(*(uchar *)**(undefined4 **)(DAT_0002b528 + 0x2b4ee));
+    __ThumbV7PILongThunk__Z15OSI_timer_startP10sOSI_TIMERjPFvPvES1_
+              (*(sOSI_TIMER **)(iVar1 + 0x294),1000,
+               *(_func_void_void_ptr **)(DAT_0002b52c + 0x2b502),(void *)0x0);
+    return;
+  }
+  if (*param_1 == (tNFC_HAL_MSG)0xe) {
+    __ThumbV7PILongThunk__Z15nfc_fw_send_cmd13eNFC_FW_BLCMDPhj(8,0,0);
+    return;
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC nfc_hal_open_sm @ 00027d44 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* nfc_hal_open_sm(tNFC_HAL_MSG*) */
+
+void nfc_hal_open_sm(tNFC_HAL_MSG *param_1)
+
+{
+  tNFC_HAL_MSG tVar1;
+  undefined2 uVar2;
+  ushort uVar3;
+  undefined4 uVar4;
+  int iVar5;
+  uchar uVar6;
+  int *piVar7;
+  ushort uVar8;
+  int iVar9;
+  int *piVar10;
+  uint uVar11;
+  int *piVar12;
+  int iVar13;
+  uint local_24;
+  int local_20;
+  
+  piVar12 = *(int **)(DAT_000280d0 + 0x27d52);
+  local_20 = *piVar12;
+  local_24 = 0;
+  tVar1 = *param_1;
+  if (0xef < (byte)tVar1) {
+    if (tVar1 == (tNFC_HAL_MSG)0xf0) {
+      device_set_mode(1);
+      *(undefined4 *)(*(int *)(DAT_000280d4 + 0x27e0e) + 0x48) = 5;
+      uVar6 = '\0';
+    }
+    else {
+      if (tVar1 != (tNFC_HAL_MSG)0xf1) goto LAB_00027f80;
+      device_set_mode(0);
+LAB_00027da6:
+      uVar6 = '\x01';
+    }
+    nfc_stack_cback('\0',uVar6);
+    goto LAB_00027f80;
+  }
+  if (tVar1 == (tNFC_HAL_MSG)0x0) {
+    resetConfig();
+    device_set_mode(2);
+    piVar10 = *(int **)(DAT_0002812c + 0x27dbc);
+    if (*piVar10 < 1) {
+      **(undefined4 **)(DAT_00028130 + 0x27f66) = *(undefined4 *)(DAT_00028134 + 0x27f68);
+    }
+    else {
+      __android_log_print(3,DAT_00028138 + 0x27dd0,DAT_0002813c + 0x27dd2,DAT_00028140 + 0x27dd4);
+      **(undefined4 **)(DAT_00028144 + 0x27dde) = *(undefined4 *)(DAT_00028148 + 0x27de0);
+      if (0 < *piVar10) {
+        __android_log_print(3,DAT_0002814c + 0x27df8,DAT_00028150 + 0x27dfa,DAT_00028154 + 0x27dfc);
+      }
+    }
+    set_config_for_sen4();
+    local_24 = nfc_fw_send_cmd(1,*(undefined4 *)(DAT_00028158 + 0x27f78),5);
+    goto LAB_00027f80;
+  }
+  if (tVar1 != (tNFC_HAL_MSG)0x4) goto LAB_00027f80;
+  fw_read_payload(param_1);
+  if (param_1[3] != (tNFC_HAL_MSG)0x0) {
+    if (-1 < **(int **)(DAT_0002811c + 0x27d7a)) {
+      __android_log_print(6,DAT_00028120 + 0x27d8e,DAT_00028124 + 0x27d90,DAT_00028128 + 0x27d92,
+                          param_1[3]);
+    }
+    goto LAB_00027da6;
+  }
+  iVar13 = *(int *)(DAT_0002815c + 0x27e24);
+  *(undefined4 *)(iVar13 + 0x78) = *(undefined4 *)(param_1 + 6);
+  uVar2 = FROM_LITTLE_ARRY((uchar *)(param_1 + 10),2);
+  *(undefined2 *)(iVar13 + 0x7c) = uVar2;
+  uVar2 = FROM_LITTLE_ARRY((uchar *)(param_1 + 0xc),2);
+  *(undefined2 *)(iVar13 + 0x7e) = uVar2;
+  uVar2 = FROM_LITTLE_ARRY((uchar *)(param_1 + 0xe),2);
+  *(undefined2 *)(iVar13 + 0x80) = uVar2;
+  uVar2 = FROM_LITTLE_ARRY((uchar *)(param_1 + 0x10),2);
+  *(undefined2 *)(iVar13 + 0x82) = uVar2;
+  uVar4 = product_map((uchar *)(iVar13 + 0x78),(ushort *)(iVar13 + 0x84));
+  *(undefined4 *)(iVar13 + 0x74) = uVar4;
+  iVar5 = isSEN4_4_Bootloader();
+  if (iVar5 != 0) {
+    if (0 < **(int **)(DAT_00028160 + 0x27e74)) {
+      __android_log_print(3,DAT_00028164 + 0x27e8a,DAT_00028168 + 0x27e8c,DAT_0002816c + 0x27e8e,
+                          param_1[0x14]);
+    }
+    piVar10 = *(int **)(DAT_00028170 + 0x27e9a);
+    iVar5 = *piVar10;
+    *(undefined4 *)(iVar5 + 4) = *(undefined4 *)(param_1 + 6);
+    *(undefined2 *)(iVar5 + 8) = *(undefined2 *)(iVar13 + 0x7c);
+    *(undefined2 *)(iVar5 + 10) = *(undefined2 *)(iVar13 + 0x7e);
+    *(undefined2 *)(iVar5 + 0xc) = *(undefined2 *)(iVar13 + 0x80);
+    *(undefined2 *)(iVar5 + 0xe) = *(undefined2 *)(iVar13 + 0x82);
+    uVar4 = product_map((uchar *)(iVar5 + 4),(ushort *)(iVar13 + 0x84));
+    *(undefined4 *)*piVar10 = uVar4;
+  }
+  piVar10 = *(int **)(DAT_00028174 + 0x27eca);
+  iVar5 = *piVar10;
+  if (0 < iVar5) {
+    __android_log_print(3,DAT_00028178 + 0x27f06,DAT_0002817c + 0x27f08,DAT_00028180 + 0x27f0a,
+                        *(undefined1 *)(iVar13 + 0x78),*(undefined1 *)(iVar13 + 0x79),
+                        *(undefined1 *)(iVar13 + 0x7a),*(undefined1 *)(iVar13 + 0x7b),
+                        *(int *)(iVar13 + 0x74) >> 8,*(undefined2 *)(iVar13 + 0x7c),
+                        *(undefined2 *)(iVar13 + 0x7e));
+    iVar5 = *piVar10;
+  }
+  uVar11 = *(uint *)(iVar13 + 0x74);
+  piVar7 = (int *)(DAT_00028184 + 0x27f18);
+  if (uVar11 == 0x10) {
+    if (0 < iVar5) {
+      __android_log_print(3,DAT_00028190 + 0x27f2c,DAT_00028194 + 0x27f2e,DAT_00028198 + 0x27f30);
+    }
+    iVar5 = get_config_int(*(char **)(*piVar7 + 0x4c),(int *)(iVar13 + 0x84));
+    if (iVar5 == 0) {
+      *param_1 = (tNFC_HAL_MSG)0xf1;
+      nfc_hal_state_switch(param_1,2);
+      if (-1 < *piVar10) {
+        __android_log_print(6,DAT_000281bc + 0x280c8,DAT_000281c0 + 0x280ca,DAT_000281c4 + 0x280cc);
+      }
+      goto LAB_00027f80;
+    }
+    if (0 < *piVar10) {
+      uVar11 = (uint)*(ushort *)(iVar13 + 0x84);
+      iVar5 = DAT_0002819c + 0x27f5c;
+      iVar9 = DAT_000281a0 + 0x27f5e;
+      goto LAB_00027fa6;
+    }
+  }
+  else if (0 < iVar5) {
+    get_product_name((uchar)uVar11);
+    iVar5 = DAT_00028188 + 0x27fa6;
+    iVar9 = DAT_0002818c + 0x27fa8;
+LAB_00027fa6:
+    __android_log_print(3,iVar5,iVar9,DAT_000281a4 + 0x27fae,uVar11);
+  }
+  if (0x73 < *(byte *)(iVar13 + 0x78)) {
+    uVar2 = FROM_LITTLE_ARRY((uchar *)(param_1 + 0x12),2);
+    *(undefined2 *)(iVar13 + 0x84) = uVar2;
+  }
+  local_24 = 0;
+  iVar5 = get_config_int(*(char **)(*piVar7 + 0x3c),(int *)&local_24);
+  if ((iVar5 != 0) && (0 < *piVar10)) {
+    __android_log_print(3,DAT_000281a8 + 0x27ff0,DAT_000281ac + 0x27ff2,DAT_000281b0 + 0x27ff4,
+                        local_24);
+  }
+  *(undefined4 *)(iVar13 + 0x48) = 5;
+  *(uint *)(iVar13 + 0x2ac) = *(uint *)(iVar13 + 0x2ac) & ~**(uint **)(DAT_000281b4 + 0x28004);
+  if (local_24 < **(byte **)(DAT_000281b8 + 0x28016)) {
+    uVar3 = android::sysprop::NfcProperties::force_fw_download();
+    uVar8 = 0;
+    if (0x100 < uVar3) {
+      uVar8 = uVar3;
+    }
+    iVar5 = isSEN4_4_Bootloader();
+    if ((uVar8 & 0xff) != 0) goto LAB_0002805c;
+    if ((iVar5 == 0) || (*(char *)(**(int **)(DAT_000281d8 + 0x2803e) + 7) == '\x03')) {
+      device_set_mode(1);
+      if (*(int *)(iVar13 + 0x74) < 0x70) {
+        hal_nci_send_reset();
+      }
+      else {
+        *(undefined4 *)(iVar13 + 0x88) = 0x21;
+        *(undefined4 *)(iVar13 + 0x48) = 3;
+        *(uint *)(iVar13 + 0x2ac) = **(uint **)(DAT_000281e0 + 0x280ee) | *(uint *)(iVar13 + 0x2ac);
+        hal_nci_send_prop_fw_cfg((uchar)*(int *)(iVar13 + 0x74));
+      }
+      OSI_timer_start(*(sOSI_TIMER **)(iVar13 + 0x294),1000,
+                      *(_func_void_void_ptr **)(DAT_000281dc + 0x28106),(void *)0x0);
+      goto LAB_00027f80;
+    }
+    *param_1 = (tNFC_HAL_MSG)0xe;
+    uVar4 = 0;
+  }
+  else {
+    iVar5 = isSEN4_4_Bootloader();
+LAB_0002805c:
+    if (iVar5 == 0) {
+      if (0 < *piVar10) {
+        __android_log_print(3,DAT_000281cc + 0x2809a,DAT_000281d0 + 0x2809c,DAT_000281d4 + 0x2809e);
+      }
+      fw_force_update();
+      goto LAB_00027f80;
+    }
+    *param_1 = (tNFC_HAL_MSG)0xe;
+    uVar4 = 5;
+    *(undefined4 *)(iVar13 + 0x278) = 5;
+    if (*(char *)(**(int **)(DAT_000281c8 + 0x2806e) + 7) == '\x03') {
+      uVar4 = 2;
+    }
+  }
+  *(undefined4 *)(iVar13 + 0x278) = uVar4;
+  nfc_hal_state_switch(param_1,10);
+LAB_00027f80:
+  if (*piVar12 != local_20) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC nfc_hal_postinit_sm @ 000282d0 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* nfc_hal_postinit_sm(tNFC_HAL_MSG*) */
+
+void nfc_hal_postinit_sm(tNFC_HAL_MSG *param_1)
+
+{
+  byte bVar1;
+  tNFC_HAL_MSG tVar2;
+  uchar uVar3;
+  undefined1 uVar4;
+  uint uVar5;
+  undefined4 *puVar6;
+  int iVar7;
+  void *pvVar8;
+  uchar *puVar9;
+  uchar uVar10;
+  undefined4 uVar11;
+  int iVar12;
+  tNFC_NCI_PKT *ptVar13;
+  int *piVar14;
+  int iVar15;
+  int *piVar16;
+  uchar local_1d;
+  int local_1c;
+  
+  piVar16 = *(int **)(DAT_0002865c + 0x282e0);
+  local_1c = *piVar16;
+  ptVar13 = (tNFC_NCI_PKT *)(param_1 + 2);
+  tVar2 = *param_1;
+  switch(tVar2) {
+  case (tNFC_HAL_MSG)0x1:
+    iVar7 = *(int *)(DAT_00028660 + 0x28306);
+    if ((**(uint **)(DAT_00028664 + 0x28310) & *(uint *)(iVar7 + 0x2ac)) == 0) {
+LAB_00028372:
+      if (*piVar16 == local_1c) {
+        uVar3 = '\x02';
+        uVar10 = '\x01';
+LAB_000285fa:
+        nfc_stack_cback(uVar3,uVar10);
+        return;
+      }
+      goto LAB_00028916;
+    }
+    if (**(int **)(DAT_0002866c + 0x28320) != **(int **)(DAT_00028668 + 0x2831e)) {
+      pvVar8 = (void *)NCI_MF_INFO(ptVar13);
+      bVar1 = **(byte **)(DAT_00028670 + 0x2833a);
+      __aeabi_memcpy4((void *)(iVar7 + 0x50),pvVar8,(uint)bVar1);
+      iVar15 = IS_DUAL_OPT_CHIPS((tNFC_HAL_FW_BL_INFO *)(iVar7 + 0x74));
+      puVar9 = (uchar *)NCI_MF_INFO(ptVar13);
+      iVar12 = bVar1 - 1;
+      if (iVar15 == 0) {
+        select_image_set_fw_version(puVar9,iVar12);
+      }
+      else {
+        select_image_set_fw_version_dual_Opt(puVar9,iVar12);
+      }
+    }
+    uVar4 = NCI_PROP_FEATURE_BYTE(ptVar13);
+    *(undefined1 *)(iVar7 + 0x91) = uVar4;
+    iVar15 = IS_DUAL_OPT_CHIPS((tNFC_HAL_FW_BL_INFO *)(iVar7 + 0x74));
+    if (iVar15 == 0) {
+      if (*(byte *)(iVar7 + 0x78) < 0x74) {
+        if (*piVar16 == local_1c) {
+          puVar6 = (undefined4 *)(DAT_0002893c + 0x287ae);
+          goto LAB_000287ac;
+        }
+      }
+      else if (*piVar16 == local_1c) {
+        puVar6 = (undefined4 *)(DAT_00028938 + 0x2879e);
+LAB_000287ac:
+        hal_vs_nci_send(*(uchar *)*puVar6,(uchar *)0x0,0);
+        return;
+      }
+      goto LAB_00028916;
+    }
+    local_1d = **(uchar **)(DAT_00028930 + 0x28764);
+    hal_vs_nci_send(**(uchar **)(DAT_00028934 + 0x28770),&local_1d,1);
+    break;
+  case (tNFC_HAL_MSG)0x2:
+  case (tNFC_HAL_MSG)0x5:
+  case (tNFC_HAL_MSG)0x6:
+    break;
+  case (tNFC_HAL_MSG)0x3:
+    uVar5 = NCI_GID(ptVar13);
+    if (uVar5 == **(byte **)(DAT_00028674 + 0x2838e)) {
+      uVar5 = NCI_OID(ptVar13);
+      if (uVar5 == **(byte **)(DAT_00028678 + 0x283a2)) {
+        iVar7 = *(int *)(DAT_0002867c + 0x283b0);
+        if ((**(uint **)(DAT_00028680 + 0x283ba) & *(uint *)(iVar7 + 0x2ac)) == 0) {
+          *(uint *)(iVar7 + 0x2ac) = *(uint *)(iVar7 + 0x2ac) | **(uint **)(DAT_00028940 + 0x28850);
+          OSI_timer_start(*(sOSI_TIMER **)(iVar7 + 0x294),1000,
+                          *(_func_void_void_ptr **)(DAT_00028944 + 0x28862),(void *)0x0);
+          iVar7 = **(int **)(DAT_00028948 + 0x28870);
+joined_r0x000288ce:
+          if (iVar7 < 1) goto LAB_000288e8;
+          uVar11 = 3;
+          iVar7 = DAT_00028964 + 0x288e2;
+          iVar15 = DAT_00028968 + 0x288e4;
+          iVar12 = DAT_0002896c + 0x288e6;
+        }
+        else {
+          if (param_1[4] != (tNFC_HAL_MSG)0x0) {
+LAB_000285cc:
+            iVar7 = IS_DUAL_OPT_CHIPS((tNFC_HAL_FW_BL_INFO *)
+                                      (*(int *)(DAT_0002892c + 0x285d2) + 0x74));
+            if (iVar7 == 0) {
+              nfc_hal_postinit_set_single_opt('\x01',ptVar13);
+            }
+            else {
+              nfc_hal_postinit_set_dual_opt('\x01',ptVar13);
+            }
+            if (*piVar16 != local_1c) goto LAB_00028916;
+            uVar3 = '\x02';
+            goto LAB_000285f8;
+          }
+          if (**(int **)(DAT_00028684 + 0x283d0) < 0) goto LAB_000288e8;
+          uVar11 = 6;
+          iVar7 = DAT_00028688 + 0x283e4;
+          iVar15 = DAT_0002868c + 0x283e6;
+          iVar12 = DAT_00028690 + 0x283e8;
+        }
+        __android_log_print(uVar11,iVar7,iVar15,iVar12);
+      }
+      else {
+        uVar5 = NCI_OID(ptVar13);
+        if (uVar5 == **(byte **)(DAT_0002894c + 0x285ac)) {
+          iVar7 = *(int *)(DAT_00028950 + 0x285ba);
+          if ((**(uint **)(DAT_00028954 + 0x285c4) & *(uint *)(iVar7 + 0x2ac)) != 0)
+          goto LAB_000285cc;
+          *(uint *)(iVar7 + 0x2ac) = *(uint *)(iVar7 + 0x2ac) | **(uint **)(DAT_00028958 + 0x288aa);
+          OSI_timer_start(*(sOSI_TIMER **)(iVar7 + 0x294),1000,
+                          *(_func_void_void_ptr **)(DAT_0002895c + 0x288bc),(void *)0x0);
+          iVar7 = **(int **)(DAT_00028960 + 0x288ca);
+          goto joined_r0x000288ce;
+        }
+      }
+    }
+LAB_000288e8:
+    if (*piVar16 == local_1c) {
+      __ThumbV7PILongThunk__Z12hal_nci_sendP12tNFC_NCI_PKT(ptVar13);
+      return;
+    }
+    goto LAB_00028916;
+  case (tNFC_HAL_MSG)0x4:
+    nci_read_payload(param_1);
+    uVar5 = NCI_GID(ptVar13);
+    if (uVar5 == **(byte **)(DAT_00028694 + 0x283fa)) {
+      uVar5 = NCI_OID(ptVar13);
+      if (uVar5 == **(byte **)(DAT_00028698 + 0x2840c)) {
+        if (0 < **(int **)(DAT_0002869c + 0x2841a)) {
+          __android_log_print(3,DAT_000286a0 + 0x2842c,DAT_000286a4 + 0x2842e,DAT_000286a8 + 0x28430
+                             );
+        }
+        iVar15 = *(int *)(DAT_000286b0 + 0x2843c);
+        *(uint *)(iVar15 + 0x2ac) =
+             *(uint *)(iVar15 + 0x2ac) & ~**(uint **)(DAT_000286ac + 0x2843a) |
+             **(uint **)(DAT_000286b4 + 0x2844e);
+        iVar7 = NCI_LEN(ptVar13);
+        if ((iVar7 == 3) && (uVar5 = NCI_MT(ptVar13), uVar5 == **(byte **)(DAT_000286b8 + 0x2846e)))
+        {
+          **(undefined4 **)(DAT_000286bc + 0x28480) = **(undefined4 **)(DAT_000286c0 + 0x2847e);
+        }
+        else {
+          **(undefined4 **)(DAT_00028970 + 0x28702) = **(undefined4 **)(DAT_00028974 + 0x28700);
+          pvVar8 = (void *)NCI_MF_INFO(ptVar13);
+          bVar1 = **(byte **)(DAT_00028978 + 0x28716);
+          __aeabi_memcpy4((void *)(iVar15 + 0x50),pvVar8,(uint)bVar1);
+          iVar7 = IS_DUAL_OPT_CHIPS((tNFC_HAL_FW_BL_INFO *)(iVar15 + 0x74));
+          puVar9 = (uchar *)NCI_MF_INFO(ptVar13);
+          iVar15 = bVar1 - 1;
+          if (iVar7 == 0) {
+            select_image_set_fw_version(puVar9,iVar15);
+          }
+          else {
+            select_image_set_fw_version_dual_Opt(puVar9,iVar15);
+          }
+        }
+      }
+      else {
+        uVar5 = NCI_OID(ptVar13);
+        if (uVar5 == **(byte **)(DAT_0002897c + 0x28610)) {
+          if (0 < **(int **)(DAT_00028980 + 0x2861e)) {
+            __android_log_print(3,DAT_00028984 + 0x28630,DAT_00028988 + 0x28632,
+                                DAT_0002898c + 0x28634);
+          }
+          *(uint *)(*(int *)(DAT_00028994 + 0x28640) + 0x2ac) =
+               *(uint *)(*(int *)(DAT_00028994 + 0x28640) + 0x2ac) &
+               ~**(uint **)(DAT_00028990 + 0x2863e) | **(uint **)(DAT_00028998 + 0x28652);
+        }
+      }
+      OSI_timer_stop(*(sOSI_TIMER **)(*(int *)(DAT_0002899c + 0x28886) + 0x294));
+    }
+    else {
+      uVar5 = NCI_GID(ptVar13);
+      if (uVar5 == **(byte **)(DAT_000286e4 + 0x28504)) {
+        uVar5 = NCI_OID(ptVar13);
+        if (uVar5 != **(byte **)(DAT_000286e8 + 0x28518)) {
+          iVar7 = *(int *)(DAT_000286ec + 0x28524);
+          if (0x73 < *(byte *)(iVar7 + 0x78)) {
+            uVar5 = NCI_OID(ptVar13);
+            if (uVar5 == **(byte **)(DAT_000286f0 + 0x28538)) goto LAB_0002855c;
+            if (0x73 < *(byte *)(iVar7 + 0x78)) goto LAB_0002888e;
+          }
+          uVar5 = NCI_OID(ptVar13);
+          if (uVar5 != **(byte **)(DAT_000286f4 + 0x28554)) goto LAB_0002888e;
+        }
+LAB_0002855c:
+        iVar15 = *(int *)(DAT_0002891c + 0x28562);
+        iVar7 = IS_DUAL_OPT_CHIPS((tNFC_HAL_FW_BL_INFO *)(iVar15 + 0x74));
+        if (iVar7 == 0) {
+          nfc_hal_postinit_set_single_opt('\0',ptVar13);
+        }
+        else {
+          nfc_hal_postinit_set_dual_opt('\0',ptVar13);
+        }
+        if (((**(uint **)(DAT_000289a0 + 0x287d0) & *(uint *)(iVar15 + 0x2ac)) == 0) &&
+           (iVar7 = nfc_fw_get_image((tNFC_HAL_FW_INFO *)(iVar15 + 0x4c),*(uchar *)(iVar15 + 0x7a),
+                                     false), iVar7 != 0)) {
+          if (0 < **(int **)(DAT_000289a4 + 0x287ec)) {
+            __android_log_print(3,DAT_000289a8 + 0x287fe,DAT_000289ac + 0x28800,
+                                DAT_000289b0 + 0x28802);
+          }
+          select_image_set_chip_code((char *)(DAT_000289b4 + 0x2880a));
+          iVar7 = isSEN4_4_Bootloader();
+          if (iVar7 == 0) {
+            device_set_mode(2);
+            *(undefined4 *)(iVar15 + 0x88) = 1;
+            if (*piVar16 == local_1c) {
+              uVar11 = 3;
+              goto LAB_0002883e;
+            }
+          }
+          else {
+            *param_1 = (tNFC_HAL_MSG)0xe;
+            *(undefined4 *)(iVar15 + 0x278) = 1;
+            if (*piVar16 == local_1c) {
+              uVar11 = 10;
+LAB_0002883e:
+              nfc_hal_state_switch(param_1,uVar11);
+              return;
+            }
+          }
+        }
+        else {
+          *(undefined4 *)(iVar15 + 0x94) = 0;
+          if (*piVar16 == local_1c) {
+            uVar11 = 4;
+            goto LAB_0002883e;
+          }
+        }
+        goto LAB_00028916;
+      }
+    }
+LAB_0002888e:
+    if (*piVar16 == local_1c) {
+      __ThumbV7PILongThunk__Z17nfc_data_callbackP12tNFC_NCI_PKT(ptVar13);
+      return;
+    }
+    goto LAB_00028916;
+  case (tNFC_HAL_MSG)0x7:
+    piVar14 = *(int **)(DAT_000286c4 + 0x2848e);
+    if (1 < *piVar14) {
+      __android_log_print(4,DAT_000286c8 + 0x284a0,DAT_000286cc + 0x284a2,DAT_000286d0 + 0x284a4);
+    }
+    device_sleep();
+    device_close();
+    if (1 < *piVar14) {
+      __android_log_print(4,DAT_000286d4 + 0x284c0,DAT_000286d8 + 0x284c2,DAT_000286dc + 0x284c4);
+    }
+    puVar6 = (undefined4 *)OSI_mem_get(1);
+    if (puVar6 != (undefined4 *)0x0) {
+      iVar7 = *(int *)(DAT_000286e0 + 0x284da);
+      *(undefined4 *)(iVar7 + 0x48) = 9;
+      *puVar6 = *(undefined4 *)param_1;
+      if (*piVar16 == local_1c) {
+        OSI_queue_put(*(sOSI_QUEUE **)(iVar7 + 0x280),puVar6);
+        return;
+      }
+      goto LAB_00028916;
+    }
+    if (-1 < *piVar14) {
+      __android_log_print(6,DAT_00028920 + 0x2858c,DAT_00028924 + 0x2858e,DAT_00028928 + 0x28590);
+    }
+    if (*piVar16 != local_1c) goto LAB_00028916;
+    uVar3 = '\x06';
+LAB_000285f8:
+    uVar10 = '\0';
+    goto LAB_000285fa;
+  default:
+    if (tVar2 == (tNFC_HAL_MSG)0xf0) goto LAB_000285cc;
+    if (tVar2 == (tNFC_HAL_MSG)0xf1) goto LAB_00028372;
+  }
+  if (*piVar16 == local_1c) {
+    return;
+  }
+LAB_00028916:
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC nfc_hal_close @ 00021de4 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* nfc_hal_close() */
+
+undefined4 nfc_hal_close(void)
+
+{
+  undefined1 *puVar1;
+  int iVar2;
+  int *piVar3;
+  int iVar4;
+  
+  piVar3 = *(int **)(DAT_00021ef4 + 0x21dec);
+  if (1 < *piVar3) {
+    __android_log_print(4,DAT_00021ef8 + 0x21dfe,DAT_00021efc + 0x21e00,DAT_00021f00 + 0x21e02);
+  }
+  iVar4 = *(int *)(DAT_00021f04 + 0x21e0a);
+  if (*(int *)(iVar4 + 0x48) == 8) {
+    if (*piVar3 < 2) {
+      return 1;
+    }
+    __android_log_print(4,DAT_00021f08 + 0x21e22,DAT_00021f0c + 0x21e24,DAT_00021f10 + 0x21e26);
+    return 1;
+  }
+  puVar1 = (undefined1 *)OSI_mem_get(1);
+  if (puVar1 != (undefined1 *)0x0) {
+    *puVar1 = 6;
+    OSI_queue_put(*(sOSI_QUEUE **)(iVar4 + 0x280),puVar1);
+  }
+  iVar2 = check_sec_mode();
+  if (iVar2 == 0) {
+    usleep(20000);
+  }
+  else {
+    if (1 < *piVar3) {
+      __android_log_print(4,DAT_00021f14 + 0x21e5a,DAT_00021f18 + 0x21e5c,DAT_00021f1c + 0x21e5e);
+    }
+    OSI_task_stop(*(sOSI_TASK **)(iVar4 + 0x27c));
+    if (1 < *piVar3) {
+      __android_log_print(4,DAT_00021f20 + 0x21e7a,DAT_00021f24 + 0x21e7c,DAT_00021f28 + 0x21e7e);
+    }
+  }
+  device_sleep();
+  device_close();
+  *(undefined4 *)(iVar4 + 0x48) = 8;
+  iVar2 = check_sec_mode();
+  if (iVar2 != 0) {
+    if (1 < *piVar3) {
+      __android_log_print(4,DAT_00021f2c + 0x21eb2,DAT_00021f30 + 0x21eb4,DAT_00021f34 + 0x21eb6);
+    }
+    if (*(code **)(iVar4 + 0x284) != (code *)0x0) {
+      (**(code **)(iVar4 + 0x284))(1,0);
+    }
+  }
+  if (**(char **)(DAT_00021f38 + 0x21eca) != '\0') {
+    nfc_hal_deinit();
+  }
+  OSI_deinit();
+  if (1 < *piVar3) {
+    __android_log_print(4,DAT_00021f3c + 0x21ee8,DAT_00021f40 + 0x21eea,DAT_00021f44 + 0x21eec);
+  }
+  return 0;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC nfc_hal_sen4_sm @ 0002bcf4 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* nfc_hal_sen4_sm(tNFC_HAL_MSG*) */
+
+void nfc_hal_sen4_sm(tNFC_HAL_MSG *param_1)
+
+{
+  int iVar1;
+  uint uVar2;
+  int *piVar3;
+  int *piVar4;
+  
+  piVar3 = *(int **)(DAT_0002c050 + 0x2bd00);
+  iVar1 = *piVar3;
+  piVar4 = *(int **)(DAT_0002c054 + 0x2bd10);
+  if (1 < *piVar4) {
+    __android_log_print(4,DAT_0002c058 + 0x2bd22,DAT_0002c05c + 0x2bd24,DAT_0002c060 + 0x2bd26);
+  }
+  uVar2 = *(uint *)(*(int *)(DAT_0002c064 + 0x2bd2e) + 0x278);
+  if (uVar2 < 0xe) {
+                    /* WARNING: Could not recover jumptable at 0x0002bd38. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (*(code *)(&switchD_0002bd38::switchdataD_0002bd3c +
+              (&switchD_0002bd38::switchdataD_0002bd3c)[uVar2]))();
+    return;
+  }
+  if (0 < *piVar4) {
+    __android_log_print(3,DAT_0002c1a0 + 0x2bf84,DAT_0002c1a4 + 0x2bf86,DAT_0002c1a8 + 0x2bf88,uVar2
+                       );
+    if (1 < *piVar4) {
+      __android_log_print(4,DAT_0002c1ac + 0x2c0b8,DAT_0002c1b0 + 0x2c0ba,DAT_0002c1b4 + 0x2c0bc,
+                          uVar2);
+    }
+  }
+  if (*piVar3 != iVar1) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC nfc_hal_task @ 0002c1b8 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* nfc_hal_task() */
+
+void nfc_hal_task(void)
+
+{
+  sOSI_MEM sVar1;
+  ushort uVar2;
+  sOSI_TASK *psVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  int iVar13;
+  sOSI_MEM *psVar14;
+  int iVar15;
+  uint uVar16;
+  int iVar17;
+  int *piVar18;
+  int iVar19;
+  uint uVar20;
+  
+  piVar18 = *(int **)(DAT_0002c46c + 0x2c1c4);
+  if (1 < *piVar18) {
+    __android_log_print(4,DAT_0002c470 + 0x2c1d6,DAT_0002c474 + 0x2c1d8,DAT_0002c478 + 0x2c1da);
+  }
+  iVar19 = *(int *)(DAT_0002c47c + 0x2c1e2);
+  psVar3 = *(sOSI_TASK **)(iVar19 + 0x27c);
+  if ((psVar3 == (sOSI_TASK *)0x0 || *(int *)(iVar19 + 0x294) == 0) ||
+     (*(int *)(iVar19 + 0x280) == 0 || *(int *)(iVar19 + 0x2a4) == 0)) {
+    if (-1 < *piVar18) {
+      __android_log_print(6,DAT_0002c4a8 + 0x2c218,DAT_0002c4ac + 0x2c21a,DAT_0002c4b0 + 0x2c21c,
+                          psVar3,*(int *)(iVar19 + 0x294),*(int *)(iVar19 + 0x280),
+                          *(int *)(iVar19 + 0x2a4));
+    }
+    nfc_hal_deinit();
+    if (-1 < *piVar18) {
+      __android_log_print(6,DAT_0002c4b4 + 0x2c234,DAT_0002c4b8 + 0x2c236,DAT_0002c4bc + 0x2c238);
+    }
+    nfc_stack_cback('\x06','\x01');
+    return;
+  }
+  iVar4 = OSI_task_isRun(psVar3);
+  if (iVar4 == 4) {
+    iVar4 = DAT_0002c480 + 0x2c258;
+    iVar5 = DAT_0002c484 + 0x2c25e;
+    iVar6 = DAT_0002c488 + 0x2c264;
+    iVar7 = DAT_0002c48c + 0x2c26a;
+    iVar8 = DAT_0002c490 + 0x2c270;
+    iVar9 = DAT_0002c494 + 0x2c276;
+    iVar10 = DAT_0002c498 + 0x2c27c;
+    iVar11 = DAT_0002c49c + 0x2c282;
+    iVar12 = DAT_0002c4a0 + 0x2c288;
+    iVar13 = DAT_0002c4a4 + 0x2c28e;
+    do {
+      psVar14 = (sOSI_MEM *)OSI_queue_get_wait(*(sOSI_QUEUE **)(iVar19 + 0x280));
+      if (psVar14 != (sOSI_MEM *)0x0) {
+        if (0 < *piVar18) {
+          sVar1 = *psVar14;
+          iVar15 = iVar4;
+          switch(sVar1) {
+          case (sOSI_MEM)0x0:
+            break;
+          case (sOSI_MEM)0x1:
+            iVar15 = iVar11;
+            break;
+          case (sOSI_MEM)0x2:
+switchD_0002c2d4_caseD_2:
+            iVar15 = iVar10;
+            break;
+          case (sOSI_MEM)0x3:
+            iVar15 = iVar12;
+            break;
+          case (sOSI_MEM)0x4:
+            iVar15 = iVar13;
+            break;
+          case (sOSI_MEM)0x5:
+            iVar15 = DAT_0002c4c0 + 0x2c302;
+            break;
+          case (sOSI_MEM)0x6:
+            iVar15 = DAT_0002c4c8 + 0x2c308;
+            break;
+          case (sOSI_MEM)0x7:
+            iVar15 = DAT_0002c4c4 + 0x2c30e;
+            break;
+          default:
+            if (sVar1 == (sOSI_MEM)0xf0) {
+              iVar15 = iVar5;
+            }
+            else {
+              if (sVar1 != (sOSI_MEM)0xf1) goto switchD_0002c2d4_caseD_2;
+              iVar15 = iVar6;
+            }
+          }
+          __android_log_print(3,iVar7,iVar8,iVar9,iVar15,sVar1);
+        }
+        if (*psVar14 == (sOSI_MEM)0x6) {
+          uVar2 = android::sysprop::NfcProperties::support_sim1();
+          if (uVar2 < 0x100) {
+            if (-1 < *piVar18) {
+              __android_log_print(6,DAT_0002c4e0 + 0x2c422,DAT_0002c4e4 + 0x2c424,
+                                  DAT_0002c4e8 + 0x2c426);
+            }
+            nfc_stack_cback('\x01','\0');
+            if (*piVar18 < 1) {
+              return;
+            }
+            iVar19 = DAT_0002c4ec + 0x2c440;
+            iVar4 = DAT_0002c4f0 + 0x2c442;
+            iVar5 = DAT_0002c4f4 + 0x2c444;
+          }
+          else {
+            if (*piVar18 < 1) {
+              return;
+            }
+            iVar19 = DAT_0002c4d4 + 0x2c40e;
+            iVar4 = DAT_0002c4d8 + 0x2c410;
+            iVar5 = DAT_0002c4dc + 0x2c412;
+          }
+          __android_log_print(3,iVar19,iVar4,iVar5);
+          break;
+        }
+        if (0 < *piVar18) {
+          if (*(uint *)(iVar19 + 0x48) < 0xb) {
+            iVar15 = *(int *)(DAT_0002c4fc + 0x2c338 + *(uint *)(iVar19 + 0x48) * 4);
+          }
+          else {
+            iVar15 = DAT_0002c4f8 + 0x2c342;
+          }
+          __android_log_print(3,DAT_0002c500 + 0x2c34e,DAT_0002c504 + 0x2c350,DAT_0002c508 + 0x2c352
+                              ,iVar15);
+        }
+        uVar20 = *(uint *)(iVar19 + 0x48);
+        if (uVar20 < 0xb) {
+                    /* WARNING: Could not recover jumptable at 0x0002c35a. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+          (*(code *)(&switchD_0002c35a::switchdataD_0002c35e +
+                    (uint)(&switchD_0002c35a::switchdataD_0002c35e)[uVar20] * 2))();
+          return;
+        }
+        OSI_mem_free(psVar14);
+        uVar16 = *(uint *)(iVar19 + 0x48);
+        if ((uVar20 == uVar16) || (*piVar18 < 1)) goto LAB_0002c2aa;
+        if (uVar20 < 0xb) {
+          iVar15 = *(int *)(DAT_0002c50c + 0x2c3c6 + uVar20 * 4);
+          if (uVar16 < 0xb) goto LAB_0002c290;
+LAB_0002c3dc:
+          iVar17 = DAT_0002c514 + 0x2c3e2;
+        }
+        else {
+          iVar15 = DAT_0002c510 + 0x2c3d8;
+          if (10 < uVar16) goto LAB_0002c3dc;
+LAB_0002c290:
+          iVar17 = *(int *)(DAT_0002c50c + 0x2c3c6 + uVar16 * 4);
+        }
+        __android_log_print(3,DAT_0002c518 + 0x2c2a4,DAT_0002c51c + 0x2c2a6,DAT_0002c520 + 0x2c2a8,
+                            iVar15,iVar17);
+      }
+LAB_0002c2aa:
+      iVar15 = OSI_task_isRun(*(sOSI_TASK **)(iVar19 + 0x27c));
+    } while (iVar15 == 4);
+  }
+  if (*piVar18 < 2) {
+    return;
+  }
+  __android_log_print(4,DAT_0002c524 + 0x2c45a,DAT_0002c528 + 0x2c45c,DAT_0002c52c + 0x2c45e);
+  return;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC nfc_hal_get_update_image_dual_Opt @ 00024d48 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* nfc_hal_get_update_image_dual_Opt(int, bool, bool*) */
+
+uint nfc_hal_get_update_image_dual_Opt(int param_1,bool param_2,bool *param_3)
+
+{
+  uint *puVar1;
+  undefined4 uVar2;
+  char *pcVar3;
+  int iVar4;
+  uint uVar5;
+  uint *__ptr;
+  FILE *__stream;
+  size_t sVar6;
+  void *pvVar7;
+  stat *psVar8;
+  byte bVar9;
+  uint uVar10;
+  int iVar11;
+  undefined1 uVar12;
+  undefined1 uVar13;
+  char *pcVar14;
+  int *__s2;
+  void *__s1;
+  uint uVar15;
+  undefined1 uVar16;
+  char *pcVar17;
+  undefined1 uVar18;
+  int *piVar19;
+  int *piVar20;
+  int iVar21;
+  int local_c4 [5];
+  int local_b0;
+  byte local_ac;
+  undefined3 local_ab;
+  undefined4 local_a8;
+  undefined8 local_a0;
+  undefined4 local_98;
+  stat local_90;
+  __uid_t _Stack_38;
+  __ino_t _Stack_34;
+  undefined4 local_30;
+  undefined4 local_2c;
+  int local_28;
+  
+  piVar19 = *(int **)(DAT_00024f28 + 0x24d5a);
+  local_28 = *piVar19;
+  piVar20 = *(int **)(DAT_00024f2c + 0x24d68);
+  if ((((0 < *piVar20) &&
+       (__android_log_print(3,DAT_00024f30 + 0x24d7e,DAT_00024f34 + 0x24d80,DAT_00024f38 + 0x24d82),
+       0 < *piVar20)) &&
+      (__android_log_print(3,DAT_00024f40 + 0x24d9e,DAT_00024f44 + 0x24da0,DAT_00024f48 + 0x24da2,
+                           DAT_00024f3c + 0x24d92), 0 < *piVar20)) &&
+     (__android_log_print(3,DAT_00024f4c + 0x24dbc,DAT_00024f50 + 0x24dbe,DAT_00024f54 + 0x24dc0,
+                          param_1), 0 < *piVar20)) {
+    uVar2 = get_sales_code();
+    __android_log_print(3,DAT_00024f58 + 0x24ddc,DAT_00024f5c + 0x24dde,DAT_00024f60 + 0x24de0,uVar2
+                       );
+    if (0 < *piVar20) {
+      iVar4 = DAT_00024f6c + 0x24df6;
+      if (**(int **)(DAT_00024f64 + 0x24df4) == param_1) {
+        iVar4 = DAT_00024f68 + 0x24df8;
+      }
+      __android_log_print(3,DAT_00024f70 + 0x24e0e,DAT_00024f74 + 0x24e10,DAT_00024f78 + 0x24e12,
+                          iVar4);
+    }
+  }
+  uVar15 = (uint)**(byte **)(DAT_00024f7c + 0x24e1a);
+  if (uVar15 == param_1) {
+    pcVar3 = (char *)(DAT_00024f80 + 0x24e26);
+LAB_00024e48:
+    pcVar14 = (char *)(DAT_00024f94 + 0x24e52);
+    iVar4 = get_config_string(pcVar3,pcVar14,0x100);
+    if (iVar4 < 1) {
+      pcVar14 = (char *)0x0;
+    }
+  }
+  else {
+    if ((uint)**(byte **)(DAT_00024f84 + 0x24e2c) == param_1) {
+      pcVar3 = (char *)(DAT_00024f88 + 0x24e38);
+      goto LAB_00024e48;
+    }
+    if ((uint)**(byte **)(DAT_00024f8c + 0x24e3e) == param_1) {
+      pcVar3 = (char *)(DAT_00024f90 + 0x24e4a);
+      goto LAB_00024e48;
+    }
+    pcVar14 = (char *)0x0;
+  }
+  uVar5 = get_sales_code();
+  if ((0 < *piVar20) &&
+     (__android_log_print(3,DAT_00024f98 + 0x24e78,DAT_00024f9c + 0x24e7a,DAT_00024fa0 + 0x24e7c,
+                          uVar5), 0 < *piVar20)) {
+    __android_log_print(3,DAT_00024fa4 + 0x24e94,DAT_00024fa8 + 0x24e96,DAT_00024fac + 0x24e98,
+                        pcVar14);
+  }
+  __ptr = malloc(0x14);
+  if (__ptr == (uint *)0x0) {
+LAB_0002527e:
+    if (0 < *piVar20) {
+      __android_log_print(3,DAT_00025384 + 0x25296,DAT_00025388 + 0x25298,DAT_0002538c + 0x2529a,
+                          __ptr);
+    }
+    if (__ptr == (uint *)0x0) goto LAB_0002552a;
+    if (param_2) goto LAB_000258c2;
+    local_a0 = 0;
+    local_b0 = 0;
+    _local_ac = 0;
+    local_90.st_dev._0_4_ = 0;
+    local_90.st_dev._4_4_ = 0;
+    local_98 = 0;
+    local_a8 = 0;
+    local_c4[0] = 0;
+    local_90.__pad1 = 0;
+    local_90._10_2_ = 0;
+    if (uVar15 == param_1) {
+      psVar8 = (stat *)(DAT_00025390 + 0x252ce);
+    }
+    else if ((uint)**(byte **)(DAT_00025394 + 0x252d4) == param_1) {
+      psVar8 = (stat *)(DAT_00025398 + 0x252e0);
+    }
+    else {
+      psVar8 = &local_90;
+      if ((uint)**(byte **)(DAT_00025754 + 0x253b0) == param_1) {
+        psVar8 = (stat *)(DAT_00025758 + 0x253b2);
+      }
+    }
+    local_90.st_dev._0_4_ = 0;
+    local_98 = *(undefined4 *)&psVar8->__pad1;
+    uVar5 = __ptr[2];
+    local_a0 = psVar8->st_dev;
+    if (uVar5 == 0) {
+LAB_0002554a:
+      iVar4 = 0;
+      bVar9 = 0;
+      uVar12 = 0;
+      uVar18 = 0;
+LAB_00025554:
+      uVar16 = 0;
+      uVar13 = 0;
+    }
+    else {
+      uVar10 = *__ptr;
+      if (uVar10 == uVar15) {
+        bVar9 = *(byte *)(uVar5 + 0x10);
+        uVar12 = *(undefined1 *)(uVar5 + 0x11);
+        uVar18 = *(undefined1 *)(uVar5 + 0x12);
+        if (*piVar20 < 1) {
+          iVar4 = 3;
+        }
+        else {
+          iVar4 = 3;
+          __android_log_print(3,DAT_0002575c + 0x25416,DAT_00025760 + 0x25418,DAT_00025764 + 0x2541a
+                              ,__ptr,bVar9,uVar12,uVar18);
+        }
+        goto LAB_00025554;
+      }
+      if (uVar10 == **(byte **)(DAT_00025768 + 0x25428)) {
+        iVar4 = uVar5 + __ptr[3];
+        bVar9 = *(byte *)(iVar4 + -6);
+        uVar12 = *(undefined1 *)(iVar4 + -5);
+        uVar18 = *(undefined1 *)(iVar4 + -4);
+        uVar16 = *(undefined1 *)(iVar4 + -3);
+        uVar13 = *(undefined1 *)(iVar4 + -2);
+        if (0 < *piVar20) {
+          iVar4 = DAT_0002576c + 0x25472;
+          iVar11 = DAT_00025770 + 0x25474;
+LAB_000254c4:
+          __android_log_print(3,iVar4,iVar11,DAT_00025780 + 0x254ce,__ptr,(bVar9 >> 4) + 0xe,
+                              bVar9 & 0xf,uVar12,uVar18,uVar16,uVar13);
+        }
+      }
+      else {
+        if (uVar10 != **(byte **)(DAT_00025774 + 0x2547a)) goto LAB_0002554a;
+        iVar4 = uVar5 + __ptr[3];
+        bVar9 = *(byte *)(iVar4 + -6);
+        uVar12 = *(undefined1 *)(iVar4 + -5);
+        uVar18 = *(undefined1 *)(iVar4 + -4);
+        uVar16 = *(undefined1 *)(iVar4 + -3);
+        uVar13 = *(undefined1 *)(iVar4 + -2);
+        if (0 < *piVar20) {
+          iVar4 = DAT_00025778 + 0x254c4;
+          iVar11 = DAT_0002577c + 0x254c6;
+          goto LAB_000254c4;
+        }
+      }
+      iVar4 = 5;
+    }
+    _local_ac = CONCAT31(CONCAT21(CONCAT11(uVar16,uVar18),uVar12),bVar9);
+    local_90.__unused5 = *(ulong *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+    _Stack_38 = *(__uid_t *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+    _Stack_34 = *(__ino_t *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+    local_a8 = CONCAT13(local_90.st_dev._2_1_,CONCAT21((undefined2)local_90.st_dev,uVar13));
+    local_90.__unused4 = 0;
+    local_90.st_rdev._0_4_ = 0;
+    local_90.st_rdev._4_4_ = local_90.__unused5;
+    local_90._40_4_ = _Stack_38;
+    local_90.st_size = _Stack_34;
+    local_90.st_mode = 0;
+    local_90.st_nlink = local_90.__unused5;
+    local_90.st_uid = _Stack_38;
+    local_90.st_gid = _Stack_34;
+    local_90.st_mtim.tv_sec = 0;
+    local_90.st_mtim.tv_nsec = local_90.__unused5;
+    local_90.st_ctim.tv_sec = _Stack_38;
+    local_90.st_ctim.tv_nsec = _Stack_34;
+    local_90.st_blksize = 0;
+    local_90.st_blocks = local_90.__unused5;
+    local_90.st_atim.tv_sec = _Stack_38;
+    local_90.st_atim.tv_nsec = _Stack_34;
+    local_90.st_dev._0_4_ = 0;
+    local_90.st_dev._4_4_ = local_90.__unused5;
+    local_90._8_4_ = _Stack_38;
+    local_90.st_ino = _Stack_34;
+    local_30 = 0;
+    iVar11 = (int)local_a0;
+    local_b0 = iVar4;
+    if (0 < (int)local_a0) {
+      psVar8 = &local_90;
+      iVar21 = (int)local_a0;
+      do {
+        uVar5 = sprintf((char *)psVar8,(char *)0xffffffff);
+        psVar8 = (stat *)((int)&psVar8->st_dev + (uVar5 & 0xff));
+        iVar21 = iVar21 + -1;
+      } while (iVar21 != 0);
+    }
+    if (0 < *piVar20) {
+      __android_log_print(3,DAT_00025934 + 0x25608,DAT_00025938 + 0x2560a,DAT_0002593c + 0x2560c,
+                          DAT_00025930 + 0x255fa,&local_90);
+    }
+    local_90.st_dev._4_4_ = *(__nlink_t *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+    local_90._8_4_ = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+    local_90.st_ino = *(__ino_t *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+    local_90.st_rdev._0_4_ = 0;
+    local_90.st_mode = 0;
+    local_90.__unused4 = 0;
+    local_90.st_mtim.tv_sec = 0;
+    local_90.st_blksize = 0;
+    local_90.st_dev._0_4_ = 0;
+    local_30 = 0;
+    local_90.st_nlink = local_90.st_dev._4_4_;
+    local_90.st_uid = local_90._8_4_;
+    local_90.st_gid = local_90.st_ino;
+    local_90.st_rdev._4_4_ = local_90.st_dev._4_4_;
+    local_90._40_4_ = local_90._8_4_;
+    local_90.st_size = local_90.st_ino;
+    local_90.st_blocks = local_90.st_dev._4_4_;
+    local_90.st_atim.tv_sec = local_90._8_4_;
+    local_90.st_atim.tv_nsec = local_90.st_ino;
+    local_90.st_mtim.tv_nsec = local_90.st_dev._4_4_;
+    local_90.st_ctim.tv_sec = local_90._8_4_;
+    local_90.st_ctim.tv_nsec = local_90.st_ino;
+    local_90.__unused5 = local_90.st_dev._4_4_;
+    _Stack_38 = local_90._8_4_;
+    _Stack_34 = local_90.st_ino;
+    if (iVar4 != 0) {
+      uVar5 = sprintf((char *)&local_90,(char *)0x64);
+      pcVar3 = (char *)((int)&local_90.st_dev + (uVar5 & 0xff));
+      uVar5 = sprintf(pcVar3,(char *)0xffffffff);
+      iVar4 = iVar4 + -2;
+      do {
+        pcVar3 = pcVar3 + (uVar5 & 0xff);
+        uVar5 = sprintf(pcVar3,(char *)0xffffffff);
+        iVar4 = iVar4 + -1;
+      } while (iVar4 != 0);
+    }
+    if ((0 < *piVar20) &&
+       (__android_log_print(3,DAT_00025944 + 0x25690,DAT_00025948 + 0x25692,DAT_0002594c + 0x25694,
+                            DAT_00025940 + 0x25682,&local_90), 0 < *piVar20)) {
+      uVar5 = __ptr[1];
+      uVar2 = get_sales_code();
+      __android_log_print(3,DAT_00025954 + 0x256c4,DAT_00025958 + 0x256c6,DAT_0002595c + 0x256c8,
+                          DAT_00025950 + 0x256b4,uVar5,uVar2);
+    }
+    iVar4 = get_config_int(*(char **)(*(int *)(DAT_00025960 + 0x256da) + 0x3c),local_c4);
+    if (iVar4 != 0) {
+      if (0 < *piVar20) {
+        __android_log_print(3,DAT_00025964 + 0x256fc,DAT_00025968 + 0x256fe,DAT_0002596c + 0x25700,
+                            local_c4[0]);
+      }
+      if (local_c4[0] < 2) goto LAB_0002571c;
+      if (*piVar20 < 1) goto LAB_000258c2;
+      iVar4 = DAT_00025970 + 0x2571a;
+      iVar11 = DAT_00025974 + 0x2571c;
+LAB_000257f2:
+      __android_log_print(3,iVar4,iVar11,DAT_00025978 + 0x257fa);
+LAB_000258c2:
+      if (0 < *piVar20) {
+        __android_log_print(3,DAT_000259b8 + 0x258d6,DAT_000259bc + 0x258d8,DAT_000259c0 + 0x258da);
+      }
+      uVar15 = __ptr[2];
+      free(__ptr);
+      *param_3 = true;
+      goto LAB_000258ea;
+    }
+LAB_0002571c:
+    if (__ptr == (uint *)0x0) {
+      __s2 = _DAT_00000004;
+    }
+    else {
+      __s2 = (int *)__ptr[1];
+      if (__s2 == (int *)0x0) {
+        __s2 = (int *)0x0;
+      }
+      else if ((*__s2 == 0x53504d) &&
+              (iVar4 = memcmp((void *)(DAT_0002597c + 0x25740),(void *)(DAT_00025980 + 0x25742),3),
+              iVar4 != 0)) goto LAB_000258c2;
+    }
+    iVar4 = memcmp((void *)(DAT_00025984 + 0x257b0),__s2,3);
+    if (iVar4 != 0) {
+      if (0 < *piVar20) {
+        __android_log_print(3,DAT_00025988 + 0x257ca,DAT_0002598c + 0x257cc,DAT_00025990 + 0x257ce);
+      }
+      pvVar7 = (void *)get_sales_code();
+      iVar4 = memcmp((void *)(DAT_00025994 + 0x257de),pvVar7,3);
+      if (iVar4 == 0) {
+        pvVar7 = (void *)get_sales_code();
+        __s1 = (void *)(DAT_000259a0 + 0x2580c);
+        iVar4 = memcmp(__s1,pvVar7,3);
+        if ((iVar4 == 0) || ((uint)**(byte **)(DAT_000259a4 + 0x25818) != param_1))
+        goto LAB_00025850;
+        if (0 < *piVar20) {
+          uVar2 = get_sales_code();
+          __android_log_print(3,DAT_000259a8 + 0x2583a,DAT_000259ac + 0x2583c,DAT_000259b0 + 0x2583e
+                              ,__s1,uVar2);
+        }
+        nfc_hal_sw_set_id_dual_Opt((uchar *)(__ptr[2] + 5),__ptr[3],(uchar *)__ptr[1]);
+      }
+      else if (0 < *piVar20) {
+        iVar4 = DAT_00025998 + 0x257f2;
+        iVar11 = DAT_0002599c + 0x257f4;
+        goto LAB_000257f2;
+      }
+      goto LAB_000258c2;
+    }
+LAB_00025850:
+    if (iVar11 < 1) {
+      iVar4 = 0;
+    }
+    else {
+      iVar21 = 0;
+      do {
+        if (**(int **)(DAT_000259b4 + 0x2586a) == param_1 && iVar21 == 1) {
+          iVar4 = 0;
+        }
+        else {
+          iVar4 = (uint)*(byte *)((int)&local_a0 + iVar21 + 4) -
+                  (uint)*(byte *)((int)local_c4 + iVar21 + 0x18);
+        }
+        iVar21 = iVar21 + 1;
+      } while ((iVar21 < iVar11) && (iVar4 == 0));
+    }
+    if (local_c4[0] == 0) {
+      if (iVar4 != 0) goto LAB_000258c2;
+    }
+    else if (iVar4 < 0) goto LAB_000258c2;
+    if (uVar15 != param_1) {
+      uVar15 = __ptr[2];
+      free(__ptr);
+      goto LAB_000258ea;
+    }
+    if (__ptr != (uint *)0x0) {
+      if ((void *)__ptr[2] != (void *)0x0) {
+        free((void *)__ptr[2]);
+      }
+      free(__ptr);
+      uVar15 = 0;
+      goto LAB_000258ea;
+    }
+  }
+  else {
+    local_90.st_dev._4_4_ = *(__nlink_t *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+    local_90._8_4_ = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+    local_90.st_ino = *(__ino_t *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+    __ptr[3] = 0;
+    __ptr[4] = 0;
+    *__ptr = param_1;
+    __ptr[1] = uVar5;
+    puVar1 = __ptr + 2;
+    *puVar1 = 0;
+    local_30 = 0;
+    local_90.__unused4 = 0;
+    local_90.st_mtim.tv_sec = 0;
+    local_90.st_blksize = 0;
+    local_90.st_rdev._0_4_ = 0;
+    local_90.st_mode = 0;
+    local_90.st_dev._0_4_ = 0;
+    local_2c = 0;
+    local_90.st_nlink = local_90.st_dev._4_4_;
+    local_90.st_uid = local_90._8_4_;
+    local_90.st_gid = local_90.st_ino;
+    local_90.st_rdev._4_4_ = local_90.st_dev._4_4_;
+    local_90._40_4_ = local_90._8_4_;
+    local_90.st_size = local_90.st_ino;
+    local_90.st_blocks = local_90.st_dev._4_4_;
+    local_90.st_atim.tv_sec = local_90._8_4_;
+    local_90.st_atim.tv_nsec = local_90.st_ino;
+    local_90.st_mtim.tv_nsec = local_90.st_dev._4_4_;
+    local_90.st_ctim.tv_sec = local_90._8_4_;
+    local_90.st_ctim.tv_nsec = local_90.st_ino;
+    local_90.__unused5 = local_90.st_dev._4_4_;
+    _Stack_38 = local_90._8_4_;
+    _Stack_34 = local_90.st_ino;
+    if (pcVar14 == (char *)0x0) {
+LAB_000250bc:
+      pcVar3 = (char *)0x0;
+      if (*__ptr == (uint)**(byte **)(DAT_00025334 + 0x250c8)) {
+        pcVar3 = (char *)(DAT_00025338 + 0x250ca);
+      }
+      pcVar14 = (char *)(DAT_0002533c + 0x250da);
+      if (*__ptr != uVar15) {
+        pcVar14 = pcVar3;
+      }
+      if (0 < *piVar20) {
+        __android_log_print(3,DAT_00025340 + 0x250f2,DAT_00025344 + 0x250f4,DAT_00025348 + 0x250f6,
+                            pcVar14);
+      }
+      if ((pcVar14 != (char *)0x0) &&
+         (iVar4 = get_config_string(pcVar14,(char *)(DAT_0002534c + 0x2510c),0x100), 0 < iVar4)) {
+        __ptr[1] = DAT_00025350 + 0x25118;
+        goto LAB_0002511a;
+      }
+      if (-1 < *piVar20) {
+        iVar4 = DAT_0002536c + 0x251d2;
+        iVar11 = DAT_00025370 + 0x251d4;
+        goto LAB_0002551a;
+      }
+    }
+    else {
+      if (uVar15 == param_1) {
+        pcVar3 = (char *)(DAT_00024fb0 + 0x24f10);
+LAB_00024fcc:
+        get_config_string(pcVar3,(char *)(DAT_00025308 + 0x24fd4),0x32);
+      }
+      else {
+        if ((uint)**(byte **)(DAT_00024fb4 + 0x24f16) == param_1) {
+          pcVar3 = (char *)(DAT_00024fb8 + 0x24f22);
+          goto LAB_00024fcc;
+        }
+        if ((uint)**(byte **)(DAT_00025300 + 0x24fc2) == param_1) {
+          pcVar3 = (char *)(DAT_00025304 + 0x24fce);
+          goto LAB_00024fcc;
+        }
+      }
+      uVar5 = DAT_0002530c + 0x24fe0;
+      if (__ptr[1] == uVar5) {
+LAB_0002505e:
+        pcVar17 = (char *)(DAT_0002531c + 0x25068);
+        pcVar3 = strncpy(pcVar17,pcVar14,0xff);
+        __strncat_chk(pcVar3,DAT_00025320 + 0x25078,1,0x100);
+        iVar4 = __strlen_chk(pcVar17,0x100);
+        __strncat_chk(pcVar17,DAT_00025324 + 0x25094,0xff - iVar4,0x100);
+        iVar4 = stat(pcVar17,&local_90);
+        if (iVar4 != 0) {
+          if (0 < *piVar20) {
+            __android_log_print(3,DAT_00025328 + 0x250b6,DAT_0002532c + 0x250b8,
+                                DAT_00025330 + 0x250ba,pcVar17);
+          }
+          goto LAB_000250bc;
+        }
+      }
+      else {
+        pcVar17 = (char *)(DAT_00025310 + 0x24fee);
+        pcVar3 = strncpy(pcVar17,pcVar14,0xff);
+        iVar4 = DAT_00025314 + 0x25006;
+        __strncat_chk(pcVar3,iVar4,1,0x100);
+        __strncat_chk(pcVar17,__ptr[1],3,0x100);
+        __strncat_chk(pcVar17,iVar4,1,0x100);
+        iVar4 = __strlen_chk(pcVar17,0x100);
+        __strncat_chk(pcVar17,DAT_00025318 + 0x2504a,0xff - iVar4,0x100);
+        iVar4 = stat(pcVar17,&local_90);
+        if (iVar4 != 0) {
+          __ptr[1] = uVar5;
+          goto LAB_0002505e;
+        }
+      }
+LAB_0002511a:
+      if (uVar15 == param_1) {
+        if (0 < *piVar20) {
+          __android_log_print(3,DAT_00025358 + 0x25146,DAT_0002535c + 0x25148,DAT_00025360 + 0x2514a
+                              ,DAT_00025354 + 0x25138,__ptr[1]);
+        }
+        pcVar3 = (char *)(DAT_00025364 + 0x25154);
+        __stream = fopen(pcVar3,(char *)(DAT_00025368 + 0x25156));
+        if (__stream == (FILE *)0x0) {
+          if (*piVar20 < 0) goto LAB_00025524;
+          __android_log_print(6,DAT_0002539c + 0x252f8,DAT_000253a0 + 0x252fa,DAT_000253a4 + 0x252fc
+                              ,pcVar3);
+        }
+        else {
+          fseek(__stream,0,2);
+          sVar6 = ftell(__stream);
+          if (0 < (int)sVar6) {
+            fseek(__stream,0,0);
+            __ptr[3] = sVar6;
+            pvVar7 = malloc(sVar6);
+            __ptr[2] = (uint)pvVar7;
+            if (pvVar7 != (void *)0x0) {
+              sVar6 = fread_unlocked(pvVar7,sVar6,1,__stream);
+              if (sVar6 != 0) {
+                fclose(__stream);
+                if (__ptr[3] < 0x80000000) goto LAB_0002527e;
+                goto LAB_0002550a;
+              }
+              free((void *)*puVar1);
+              *puVar1 = 0;
+            }
+          }
+          fclose(__stream);
+        }
+LAB_0002550a:
+        if (*piVar20 < 0) goto LAB_00025524;
+        iVar4 = DAT_0002578c + 0x2551a;
+        iVar11 = DAT_00025790 + 0x2551c;
+      }
+      else if ((uint)**(byte **)(DAT_00025374 + 0x251da) == param_1) {
+        pvVar7 = malloc(0x1005);
+        *puVar1 = (uint)pvVar7;
+        if (pvVar7 == (void *)0x0) {
+LAB_00025218:
+          if (__ptr[3] < 0x80000000) goto LAB_0002527e;
+        }
+        else {
+          uVar5 = nfc_hal_option_get_reg_dual_Opt
+                            ((uchar *)((int)pvVar7 + 5),(char *)(DAT_00025378 + 0x251fa));
+          if (-1 < (int)uVar5) {
+            __ptr[3] = uVar5;
+            *(uint *)(__ptr[2] + 1) = uVar5;
+            *(undefined1 *)__ptr[2] = 4;
+            goto LAB_00025218;
+          }
+          free((void *)*puVar1);
+        }
+        if (*piVar20 < 0) goto LAB_00025524;
+        iVar4 = DAT_00025784 + 0x254f0;
+        iVar11 = DAT_00025788 + 0x254f2;
+      }
+      else {
+        if ((uint)**(byte **)(DAT_0002537c + 0x2522a) != param_1) goto LAB_0002527e;
+        pvVar7 = malloc(0x405);
+        *puVar1 = (uint)pvVar7;
+        if (pvVar7 == (void *)0x0) {
+LAB_00025272:
+          if (-1 < (int)__ptr[3]) goto LAB_0002527e;
+        }
+        else {
+          uVar5 = nfc_hal_option_get_reg_dual_Opt
+                            ((uchar *)((int)pvVar7 + 5),(char *)(DAT_00025380 + 0x25246));
+          if (-1 < (int)uVar5) {
+            __ptr[3] = uVar5;
+            *(uint *)(__ptr[2] + 1) = uVar5;
+            *(undefined1 *)__ptr[2] = 4;
+            nfc_hal_sw_set_id_dual_Opt((uchar *)(__ptr[2] + 5),__ptr[3],(uchar *)__ptr[1]);
+            goto LAB_00025272;
+          }
+          free((void *)*puVar1);
+        }
+        if (*piVar20 < 0) goto LAB_00025524;
+        iVar4 = DAT_00025928 + 0x25922;
+        iVar11 = DAT_0002592c + 0x25924;
+      }
+LAB_0002551a:
+      __android_log_print(6,iVar4,iVar11,DAT_00025794 + 0x25522);
+    }
+LAB_00025524:
+    free(__ptr);
+LAB_0002552a:
+    if (0 < *piVar20) {
+      __android_log_print(3,DAT_00025798 + 0x2553e,DAT_0002579c + 0x25540,DAT_000257a0 + 0x25542);
+    }
+  }
+  uVar15 = 0;
+LAB_000258ea:
+  if (*piVar19 != local_28) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return uVar15;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC nfc_hal_get_update_image @ 00025b90 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* nfc_hal_get_update_image(int, bool) */
+
+undefined4 nfc_hal_get_update_image(int param_1,bool param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  char *pcVar3;
+  tIMAGE *ptVar4;
+  tIMAGE **pptVar5;
+  undefined1 *puVar6;
+  uint uVar7;
+  void *pvVar8;
+  int extraout_r2;
+  undefined4 uVar9;
+  char *pcVar10;
+  undefined4 uVar11;
+  void *__s1;
+  char *pcVar12;
+  int *__s2;
+  tIMAGE *ptVar13;
+  int iVar14;
+  int *piVar15;
+  int *piVar16;
+  tIMAGE *ptVar17;
+  tIMAGE *ptVar18;
+  tIMAGE *local_f0;
+  tIMAGE *ptStack_ec;
+  tIMAGE *local_e8;
+  tIMAGE *local_e4;
+  undefined1 *local_e0;
+  int local_dc;
+  int local_d4 [5];
+  undefined8 local_c0;
+  undefined4 local_b8;
+  undefined8 local_b0;
+  tIMAGE *local_a8;
+  tIMAGE *local_a0;
+  tIMAGE *ptStack_9c;
+  tIMAGE *local_98;
+  tIMAGE *ptStack_94;
+  tIMAGE *local_90;
+  tIMAGE *ptStack_8c;
+  tIMAGE *ptStack_88;
+  tIMAGE *ptStack_84;
+  tIMAGE *local_80;
+  tIMAGE *ptStack_7c;
+  tIMAGE *ptStack_78;
+  tIMAGE *ptStack_74;
+  tIMAGE *local_70;
+  tIMAGE *ptStack_6c;
+  tIMAGE *ptStack_68;
+  tIMAGE *ptStack_64;
+  tIMAGE *local_60;
+  tIMAGE *ptStack_5c;
+  tIMAGE *ptStack_58;
+  tIMAGE *local_54;
+  tIMAGE *ptStack_50;
+  tIMAGE *ptStack_4c;
+  tIMAGE *ptStack_48;
+  tIMAGE *ptStack_44;
+  undefined4 local_40;
+  int local_3c;
+  
+  ptVar13 = (tIMAGE *)0x0;
+  ptVar4 = *(tIMAGE **)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  ptVar17 = *(tIMAGE **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  ptVar18 = *(tIMAGE **)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  piVar15 = *(int **)(DAT_00025f24 + 0x25bae);
+  local_3c = *piVar15;
+  local_e0 = (undefined1 *)0x0;
+  local_f0 = (tIMAGE *)0x0;
+  local_dc = 0;
+  piVar16 = *(int **)(DAT_00025f28 + 0x25bc8);
+  if (0 < *piVar16) {
+    ptStack_ec = ptVar4;
+    local_e8 = ptVar17;
+    local_e4 = ptVar18;
+    __android_log_print(3,DAT_00025f2c + 0x25bde,DAT_00025f30 + 0x25be0,DAT_00025f34 + 0x25be2);
+  }
+  local_e0 = (undefined1 *)0x0;
+  local_e4 = (tIMAGE *)(DAT_00025f38 + 0x25bf2);
+  local_c0 = (ulonglong)local_c0._4_4_ << 0x20;
+  local_f0 = ptVar13;
+  ptStack_ec = ptVar4;
+  local_e8 = ptVar17;
+  local_dc = param_1;
+  local_a0 = ptVar13;
+  ptStack_9c = ptVar4;
+  local_98 = ptVar17;
+  ptStack_94 = ptVar18;
+  local_90 = ptVar13;
+  ptStack_8c = ptVar4;
+  ptStack_88 = ptVar17;
+  ptStack_84 = ptVar18;
+  local_80 = ptVar13;
+  ptStack_7c = ptVar4;
+  ptStack_78 = ptVar17;
+  ptStack_74 = ptVar18;
+  local_70 = ptVar13;
+  ptStack_6c = ptVar4;
+  ptStack_68 = ptVar17;
+  ptStack_64 = ptVar18;
+  local_60 = ptVar13;
+  ptStack_5c = ptVar4;
+  ptStack_58 = ptVar17;
+  local_54 = ptVar13;
+  ptStack_50 = ptVar4;
+  ptStack_4c = ptVar17;
+  ptStack_48 = ptVar18;
+  if (param_1 == 2) {
+    android::sysprop::NfcProperties::revision();
+    iVar2 = (int)local_b0;
+    if (local_b0._4_1_ == '\0') {
+      iVar2 = 0;
+    }
+    if (0 < *piVar16) {
+      __android_log_print(3,DAT_00025f3c + 0x25c4c,DAT_00025f40 + 0x25c4e,DAT_00025f44 + 0x25c50,
+                          iVar2);
+    }
+    iVar14 = *(int *)(DAT_00025f48 + 0x25c58);
+    iVar1 = get_config_int(*(char **)(iVar14 + 0x1c),(int *)&local_c0);
+    if (iVar1 == 0) goto LAB_00025cd2;
+    if (0 < *piVar16) {
+      __android_log_print(3,DAT_00025f4c + 0x25c7a,DAT_00025f50 + 0x25c7c,DAT_00025f54 + 0x25c7e,
+                          (int)local_c0);
+    }
+    if (((int)local_c0 < iVar2) ||
+       (iVar2 = get_config_string(*(char **)(iVar14 + 0x20),(char *)&local_a0,0x5c), iVar2 == 0))
+    goto LAB_00025cd2;
+    if (0 < *piVar16) {
+      __android_log_print(3,DAT_00025f58 + 0x25ca6,DAT_00025f5c + 0x25ca8,DAT_00025f60 + 0x25caa);
+    }
+    local_e0 = (undefined1 *)(DAT_00025f64 + 0x25cb6);
+    local_e8 = (tIMAGE *)get_image((tUPDATE_INFO *)&local_f0,(char *)0x0,2);
+    if (0 < *piVar16) {
+      iVar2 = DAT_00025f68 + 0x25cd0;
+      iVar1 = DAT_00025f6c + 0x25cd2;
+      goto LAB_00025eec;
+    }
+LAB_00025ef6:
+    if (param_2) goto LAB_00025efe;
+    local_b0 = 0;
+    local_c0 = 0;
+    local_a8 = (tIMAGE *)0x0;
+    local_b8 = 0;
+    local_d4[0] = 0;
+    if (local_e8 != (tIMAGE *)0x0) {
+      if (local_e4 == (tIMAGE *)0x0) {
+        ptVar13 = local_e8;
+        if (0 < *piVar16) {
+          __android_log_print(3,DAT_00026470 + 0x26150,DAT_00026474 + 0x26152,DAT_00026478 + 0x26154
+                             );
+          ptVar13 = local_e8;
+        }
+joined_r0x00026424:
+        if (ptVar13 == (tIMAGE *)0x0) goto LAB_00026428;
+      }
+      else {
+        local_a0 = (tIMAGE *)0x0;
+        ptStack_9c = (tIMAGE *)0x0;
+        local_98 = (tIMAGE *)0x0;
+        if (local_dc == 1) {
+          pptVar5 = (tIMAGE **)(DAT_0002647c + 0x26166);
+        }
+        else if (local_dc == 2) {
+          pptVar5 = (tIMAGE **)(DAT_000263fc + 0x2606a);
+        }
+        else {
+          pptVar5 = &local_a0;
+        }
+        local_b0 = *(undefined8 *)pptVar5;
+        local_a8 = pptVar5[2];
+        get_image_version((tIMAGE *)&local_a0);
+        local_c0 = CONCAT44(ptStack_9c,local_a0);
+        local_b8 = local_98;
+        ptStack_4c = *(tIMAGE **)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+        ptStack_48 = *(tIMAGE **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+        ptStack_44 = *(tIMAGE **)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+        ptStack_50 = (tIMAGE *)0x0;
+        local_70 = (tIMAGE *)0x0;
+        ptStack_6c = ptStack_4c;
+        ptStack_68 = ptStack_48;
+        ptStack_64 = ptStack_44;
+        local_80 = (tIMAGE *)0x0;
+        ptStack_7c = ptStack_4c;
+        ptStack_78 = ptStack_48;
+        ptStack_74 = ptStack_44;
+        local_90 = (tIMAGE *)0x0;
+        ptStack_8c = ptStack_4c;
+        ptStack_88 = ptStack_48;
+        ptStack_84 = ptStack_44;
+        local_60 = (tIMAGE *)0x0;
+        ptStack_5c = ptStack_4c;
+        ptStack_58 = ptStack_48;
+        local_54 = ptStack_44;
+        local_a0 = (tIMAGE *)0x0;
+        ptStack_9c = ptStack_4c;
+        local_98 = ptStack_48;
+        ptStack_94 = ptStack_44;
+        iVar2 = (int)local_b0;
+        local_40 = 0;
+        if (0 < (int)local_b0) {
+          pptVar5 = &local_a0;
+          iVar1 = (int)local_b0;
+          do {
+            uVar7 = sprintf((char *)pptVar5,(char *)0xffffffff);
+            pptVar5 = (tIMAGE **)((int)pptVar5 + (uVar7 & 0xff));
+            iVar1 = iVar1 + -1;
+          } while (iVar1 != 0);
+        }
+        if (0 < *piVar16) {
+          __android_log_print(3,DAT_00026484 + 0x26206,DAT_00026488 + 0x26208,DAT_0002648c + 0x2620a
+                              ,DAT_00026480 + 0x261f8,(tIMAGE *)&local_a0);
+        }
+        ptStack_5c = *(tIMAGE **)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+        ptStack_58 = *(tIMAGE **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+        local_54 = *(tIMAGE **)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+        local_70 = (tIMAGE *)0x0;
+        ptStack_6c = ptStack_5c;
+        ptStack_68 = ptStack_58;
+        ptStack_64 = local_54;
+        local_80 = (tIMAGE *)0x0;
+        ptStack_7c = ptStack_5c;
+        ptStack_78 = ptStack_58;
+        ptStack_74 = local_54;
+        local_90 = (tIMAGE *)0x0;
+        ptStack_8c = ptStack_5c;
+        ptStack_88 = ptStack_58;
+        ptStack_84 = local_54;
+        ptStack_50 = (tIMAGE *)0x0;
+        local_60 = (tIMAGE *)0x0;
+        local_a0 = (tIMAGE *)0x0;
+        ptStack_9c = ptStack_5c;
+        local_98 = ptStack_58;
+        ptStack_94 = local_54;
+        local_40 = 0;
+        ptStack_4c = ptStack_5c;
+        ptStack_48 = ptStack_58;
+        ptStack_44 = local_54;
+        if (0 < (int)local_c0) {
+          pptVar5 = &local_a0;
+          iVar1 = (int)local_c0;
+          do {
+            uVar7 = sprintf((char *)pptVar5,(char *)0xffffffff);
+            pptVar5 = (tIMAGE **)((int)pptVar5 + (uVar7 & 0xff));
+            iVar1 = iVar1 + -1;
+          } while (iVar1 != 0);
+        }
+        if (0 < *piVar16) {
+          __android_log_print(3,DAT_00026494 + 0x26276,DAT_00026498 + 0x26278,DAT_0002649c + 0x2627a
+                              ,DAT_00026490 + 0x26268,(tIMAGE *)&local_a0);
+          ptVar13 = local_e4;
+          if (0 < *piVar16) {
+            uVar11 = *(undefined4 *)(local_e8 + 4);
+            uVar9 = get_sales_code();
+            __android_log_print(3,DAT_000264a0 + 0x262a0,DAT_000264a4 + 0x262a2,
+                                DAT_000264a8 + 0x262a4,ptVar13,uVar11,uVar9);
+          }
+        }
+        iVar1 = get_config_int(*(char **)(*(int *)(DAT_000264ac + 0x262ac) + 0x3c),local_d4);
+        if (iVar1 == 0) {
+LAB_000262ee:
+          if (local_e8 == (tIMAGE *)0x0) {
+            __s2 = _DAT_00000004;
+          }
+          else {
+            __s2 = *(int **)(local_e8 + 4);
+            if (__s2 == (int *)0x0) {
+              __s2 = (int *)0x0;
+            }
+            else if ((*__s2 == 0x53504d) &&
+                    (iVar1 = memcmp(local_e4,(void *)(DAT_000264c8 + 0x2630e),3), iVar1 != 0))
+            goto LAB_00025efe;
+          }
+          ptVar13 = local_e4;
+          iVar1 = memcmp(local_e4,__s2,3);
+          if (iVar1 == 0) {
+LAB_000263ca:
+            if (iVar2 < 1) {
+              ptVar13 = (tIMAGE *)0x0;
+            }
+            else {
+              iVar1 = 0;
+              do {
+                if (local_dc == 1 && iVar1 == 1) {
+                  ptVar13 = (tIMAGE *)0x0;
+                }
+                else {
+                  ptVar13 = (tIMAGE *)
+                            ((uint)*(byte *)((int)&local_b0 + iVar1 + 4) -
+                            (uint)*(byte *)((int)local_d4 + iVar1 + 0x18));
+                }
+                iVar1 = iVar1 + 1;
+              } while ((iVar1 < iVar2) && (ptVar13 == (tIMAGE *)0x0));
+            }
+            if (local_d4[0] == 0) goto joined_r0x00026424;
+            if (-1 < (int)ptVar13) goto LAB_00026428;
+          }
+          else {
+            if (0 < *piVar16) {
+              __android_log_print(3,DAT_000264cc + 0x26348,DAT_000264d0 + 0x2634a,
+                                  DAT_000264d4 + 0x2634c);
+              ptVar13 = local_e4;
+            }
+            pvVar8 = (void *)get_sales_code();
+            iVar1 = memcmp(ptVar13,pvVar8,3);
+            if (iVar1 == 0) {
+              pvVar8 = (void *)get_sales_code();
+              __s1 = (void *)(DAT_000264e0 + 0x2638c);
+              iVar1 = memcmp(__s1,pvVar8,3);
+              if ((iVar1 == 0) || (local_dc != 2)) goto LAB_000263ca;
+              if (0 < *piVar16) {
+                uVar9 = get_sales_code();
+                __android_log_print(3,DAT_000264e4 + 0x263b4,DAT_000264e8 + 0x263b6,
+                                    DAT_000264ec + 0x263b8,__s1,uVar9);
+              }
+              nfc_hal_rf_set_id((uchar *)(*(int *)(local_e8 + 8) + 5),*(int *)(local_e8 + 0xc),
+                                *(uchar **)(local_e8 + 4));
+            }
+            else if (0 < *piVar16) {
+              iVar2 = DAT_000264d8 + 0x26372;
+              iVar1 = DAT_000264dc + 0x26374;
+              goto LAB_00026372;
+            }
+          }
+        }
+        else {
+          if (0 < *piVar16) {
+            __android_log_print(3,DAT_000264b0 + 0x262ce,DAT_000264b4 + 0x262d0,
+                                DAT_000264b8 + 0x262d2,local_d4[0]);
+          }
+          if (local_d4[0] < 2) goto LAB_000262ee;
+          if (*piVar16 < 1) goto LAB_00025efe;
+          iVar2 = DAT_000264bc + 0x262ec;
+          iVar1 = DAT_000264c0 + 0x262ee;
+LAB_00026372:
+          __android_log_print(3,iVar2,iVar1,DAT_000264c4 + 0x2637a);
+        }
+      }
+LAB_00025efe:
+      if (0 < *piVar16) {
+        __android_log_print(3,DAT_00026020 + 0x25f12,DAT_00026024 + 0x25f14,DAT_00026028 + 0x25f16);
+      }
+      uVar9 = *(undefined4 *)(local_e8 + 8);
+      free(local_e8);
+      goto LAB_0002643c;
+    }
+LAB_00026428:
+    ptVar13 = local_e8;
+    if (local_e8 != (tIMAGE *)0x0) {
+      if (*(void **)(local_e8 + 8) != (void *)0x0) {
+        free(*(void **)(local_e8 + 8));
+      }
+      free(ptVar13);
+    }
+  }
+  else {
+LAB_00025cd2:
+    if (((0 < *piVar16) &&
+        (__android_log_print(3,DAT_00025f70 + 0x25cea,DAT_00025f74 + 0x25cec,DAT_00025f78 + 0x25cee,
+                             local_e4), 0 < *piVar16)) &&
+       (__android_log_print(3,DAT_00025f7c + 0x25d08,DAT_00025f80 + 0x25d0a,DAT_00025f84 + 0x25d0c,
+                            local_dc), 0 < *piVar16)) {
+      uVar9 = get_sales_code();
+      __android_log_print(3,DAT_00025f88 + 0x25d28,DAT_00025f8c + 0x25d2a,DAT_00025f90 + 0x25d2c,
+                          uVar9);
+      if (0 < *piVar16) {
+        iVar2 = DAT_00025f98 + 0x25d40;
+        if (param_1 == 1) {
+          iVar2 = DAT_00025f94 + 0x25d42;
+        }
+        __android_log_print(3,DAT_00025f9c + 0x25d52,DAT_00025fa0 + 0x25d54,DAT_00025fa4 + 0x25d56,
+                            iVar2);
+      }
+    }
+    pcVar12 = (char *)(DAT_00025fac + 0x25d64);
+    iVar2 = get_config_string((char *)(DAT_00025fa8 + 0x25d66),pcVar12,0x100);
+    if (iVar2 < 1) {
+      if (param_1 == 1) {
+        pcVar3 = (char *)(DAT_00025fb0 + 0x25d78);
+      }
+      else {
+        pcVar3 = (char *)(DAT_00025fb4 + 0x25d7e);
+      }
+      pcVar12 = (char *)(DAT_00025fb8 + 0x25d86);
+      iVar2 = get_config_string(pcVar3,pcVar12,0x100);
+      if (iVar2 < 1) {
+        pcVar12 = (char *)0x0;
+      }
+    }
+    if (0 < *piVar16) {
+      iVar2 = DAT_00025fc0 + 0x25da2;
+      if (param_1 == 1) {
+        iVar2 = DAT_00025fbc + 0x25da4;
+      }
+      __android_log_print(3,DAT_00025fc4 + 0x25db4,DAT_00025fc8 + 0x25db6,DAT_00025fcc + 0x25db8,
+                          iVar2);
+    }
+    if (param_1 == 1) {
+      pcVar3 = (char *)(DAT_00025fd0 + 0x25dc4);
+    }
+    else {
+      pcVar3 = (char *)(DAT_00025fd4 + 0x25dca);
+    }
+    pcVar10 = (char *)(DAT_00025fd8 + 0x25dd2);
+    iVar2 = get_config_string(pcVar3,pcVar10,0x100);
+    if (iVar2 < 1) {
+      pcVar10 = (char *)0x0;
+    }
+    local_e0 = (undefined1 *)get_sales_code();
+    if ((0 < *piVar16) &&
+       (__android_log_print(3,DAT_00025fdc + 0x25df8,DAT_00025fe0 + 0x25dfa,DAT_00025fe4 + 0x25dfc,
+                            local_e0), 0 < *piVar16)) {
+      __android_log_print(3,DAT_00025fe8 + 0x25e14,DAT_00025fec + 0x25e16,DAT_00025ff0 + 0x25e18,
+                          pcVar12);
+    }
+    local_f0 = (tIMAGE *)get_image((tUPDATE_INFO *)&local_f0,pcVar12,1);
+    if (0 < *piVar16) {
+      __android_log_print(3,DAT_00025ff4 + 0x25e3c,DAT_00025ff8 + 0x25e3e,DAT_00025ffc + 0x25e40,
+                          pcVar10);
+    }
+    ptVar13 = (tIMAGE *)get_image((tUPDATE_INFO *)&local_f0,pcVar10,0);
+    ptStack_ec = ptVar13;
+    if (local_f0 != (tIMAGE *)0x0) {
+      ptVar4 = local_f0;
+      if (ptVar13 != (tIMAGE *)0x0) {
+        iVar2 = extraout_r2;
+        if (local_e0 != (undefined1 *)0x0) {
+          iVar2 = *(int *)(local_f0 + 4);
+        }
+        if ((local_e0 != (undefined1 *)0x0 && iVar2 != 0) && (*(int *)(ptVar13 + 4) != 0)) {
+          if ((0 < *piVar16) &&
+             (__android_log_print(3,DAT_00026400 + 0x26092,DAT_00026404 + 0x26094,
+                                  DAT_00026408 + 0x26096,*local_e0,local_e0[1],local_e0[2]),
+             0 < *piVar16)) {
+            puVar6 = *(undefined1 **)(local_f0 + 4);
+            __android_log_print(3,DAT_0002640c + 0x260bc,DAT_00026410 + 0x260be,
+                                DAT_00026414 + 0x260c0,*puVar6,puVar6[1],puVar6[2]);
+            if (0 < *piVar16) {
+              puVar6 = *(undefined1 **)(ptStack_ec + 4);
+              __android_log_print(3,DAT_00026458 + 0x260e6,DAT_0002645c + 0x260e8,
+                                  DAT_00026460 + 0x260ea,*puVar6,puVar6[1],puVar6[2]);
+              if (0 < *piVar16) {
+                __android_log_print(3,DAT_00026464 + 0x2610e,DAT_00026468 + 0x26110,
+                                    DAT_0002646c + 0x26112,*local_e4,local_e4[1],local_e4[2]);
+              }
+            }
+          }
+          ptVar13 = ptStack_ec;
+          ptVar4 = local_f0;
+          pvVar8 = *(void **)(local_f0 + 4);
+          iVar2 = memcmp(pvVar8,*(void **)(ptStack_ec + 4),3);
+          if (iVar2 != 0) {
+            iVar2 = memcmp(pvVar8,local_e0,3);
+            if (iVar2 == 0) {
+              ptVar13 = ptVar4;
+            }
+            goto LAB_00025e6e;
+          }
+        }
+        ptVar4 = (tIMAGE *)get_high_ver_image(ptVar4,ptVar13);
+      }
+      ptVar13 = ptVar4;
+    }
+LAB_00025e6e:
+    ptVar4 = local_f0;
+    local_e8 = ptVar13;
+    if (ptVar13 != local_f0 && local_f0 != (tIMAGE *)0x0) {
+      if (*(void **)(local_f0 + 8) != (void *)0x0) {
+        free(*(void **)(local_f0 + 8));
+      }
+      free(ptVar4);
+    }
+    ptVar13 = ptStack_ec;
+    if (local_e8 != ptStack_ec && ptStack_ec != (tIMAGE *)0x0) {
+      if (*(void **)(ptStack_ec + 8) != (void *)0x0) {
+        free(*(void **)(ptStack_ec + 8));
+      }
+      free(ptVar13);
+    }
+    if (local_e8 == local_f0) {
+      if (0 < *piVar16) {
+        iVar2 = DAT_0002600c + 0x25ede;
+        iVar1 = DAT_00026010 + 0x25ee0;
+LAB_00025eec:
+        __android_log_print(3,iVar2,iVar1,DAT_0002601c + 0x25ef4);
+      }
+      goto LAB_00025ef6;
+    }
+    if (local_e8 == ptStack_ec) {
+      if (0 < *piVar16) {
+        iVar2 = DAT_00026014 + 0x25eec;
+        iVar1 = DAT_00026018 + 0x25eee;
+        goto LAB_00025eec;
+      }
+      goto LAB_00025ef6;
+    }
+    if (-1 < *piVar16) {
+      __android_log_print(6,DAT_00026000 + 0x25ec6,DAT_00026004 + 0x25ec8,DAT_00026008 + 0x25eca);
+    }
+  }
+  uVar9 = 0;
+LAB_0002643c:
+  if (*piVar15 != local_3c) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return uVar9;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC get_sales_code @ 000269a8 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* get_sales_code() */
+
+int get_sales_code(void)
+
+{
+  int iVar1;
+  int iVar2;
+  char *__src;
+  int iVar3;
+  int *piVar4;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  char *local_30;
+  uint local_28;
+  undefined4 uStack_24;
+  void *local_20;
+  undefined4 local_1c;
+  int local_14;
+  
+  uStack_24 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  local_20 = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  local_1c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  piVar4 = *(int **)(DAT_00026a6c + 0x269b8);
+  local_14 = *piVar4;
+  local_28 = 0;
+  android::sysprop::NfcProperties::dynamic_fw_loading();
+  if ((char)local_1c == '\0') {
+    local_38 = 0;
+    uStack_34 = 0;
+    local_30 = (char *)0x0;
+  }
+  else {
+    std::string::string((string *)&local_38,(string *)&local_28);
+    if ((local_38 & 1) != 0) {
+      __src = local_30;
+      goto LAB_000269ec;
+    }
+  }
+  __src = (char *)((int)&local_38 + 1);
+LAB_000269ec:
+  strncpy((char *)(DAT_00026a70 + 0x269f4),__src,0x5c);
+  if ((local_38 & 1) != 0) {
+    operator_delete(local_30);
+  }
+  iVar3 = DAT_00026a74 + 0x26a0c;
+  iVar1 = __strlen_chk(iVar3,0x5d);
+  if ((iVar1 != 0) && (0 < **(int **)(DAT_00026a78 + 0x26a18))) {
+    __android_log_print(3,DAT_00026a7c + 0x26a2c,DAT_00026a80 + 0x26a2e,DAT_00026a84 + 0x26a30,iVar3
+                       );
+  }
+  iVar2 = __strlen_chk(iVar3,0x5d);
+  iVar1 = DAT_00026a88 + 0x26a42;
+  if (iVar2 != 0) {
+    iVar1 = iVar3;
+  }
+  if (((char)local_1c != '\0') && ((local_28 & 1) != 0)) {
+    operator_delete(local_20);
+  }
+  if (*piVar4 != local_14) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return iVar1;
+}
+
+ (GhidraScript)  
+INFO  Trigger.java> 
+===== FUNC get_sales_code @ 000259c4 ===== (GhidraScript)  
+INFO  Trigger.java> 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* get_sales_code() */
+
+int get_sales_code(void)
+
+{
+  int iVar1;
+  int iVar2;
+  char *__src;
+  int iVar3;
+  int *piVar4;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  char *local_30;
+  uint local_28;
+  undefined4 uStack_24;
+  void *local_20;
+  undefined4 local_1c;
+  int local_14;
+  
+  uStack_24 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  local_20 = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  local_1c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  piVar4 = *(int **)(DAT_00025a88 + 0x259d4);
+  local_14 = *piVar4;
+  local_28 = 0;
+  android::sysprop::NfcProperties::dynamic_fw_loading();
+  if ((char)local_1c == '\0') {
+    local_38 = 0;
+    uStack_34 = 0;
+    local_30 = (char *)0x0;
+  }
+  else {
+    std::string::string((string *)&local_38,(string *)&local_28);
+    if ((local_38 & 1) != 0) {
+      __src = local_30;
+      goto LAB_00025a08;
+    }
+  }
+  __src = (char *)((int)&local_38 + 1);
+LAB_00025a08:
+  strncpy((char *)(DAT_00025a8c + 0x25a10),__src,0x5c);
+  if ((local_38 & 1) != 0) {
+    operator_delete(local_30);
+  }
+  iVar3 = DAT_00025a90 + 0x25a28;
+  iVar1 = __strlen_chk(iVar3,0x5d);
+  if ((iVar1 != 0) && (0 < **(int **)(DAT_00025a94 + 0x25a34))) {
+    __android_log_print(3,DAT_00025a98 + 0x25a48,DAT_00025a9c + 0x25a4a,DAT_00025aa0 + 0x25a4c,iVar3
+                       );
+  }
+  iVar2 = __strlen_chk(iVar3,0x5d);
+  iVar1 = DAT_00025aa4 + 0x25a5e;
+  if (iVar2 != 0) {
+    iVar1 = iVar3;
+  }
+  if (((char)local_1c != '\0') && ((local_28 & 1) != 0)) {
+    operator_delete(local_20);
+  }
+  if (*piVar4 != local_14) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return iVar1;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /nfc_nci_sec.so (HeadlessAnalyzer)  
