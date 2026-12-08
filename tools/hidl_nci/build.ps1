@@ -15,18 +15,19 @@ foreach ($p in @($javac, $androidJar, $d8)) {
     if (-not (Test-Path $p)) { throw "Missing: $p" }
 }
 
-Remove-Item HidlNciTest*.class, hidl_nci.dex -ErrorAction SilentlyContinue
+Remove-Item HidlNci*.class, hidl_nci.dex -ErrorAction SilentlyContinue
 
-$sources = @("HidlNciTest.java") + (Get-ChildItem "stubs\android\os\*.java" | ForEach-Object { $_.FullName })
-$javacOut = & $javac -source 1.8 -target 1.8 -Xlint:-options -bootclasspath $androidJar -cp "stubs" @sources 2>&1
+$appSources = @("HidlNciTest.java", "HidlNciRelay.java")
+$stubSources = (Get-ChildItem "stubs\android\os\*.java" | ForEach-Object { $_.FullName })
+$javacOut = & $javac -source 1.8 -target 1.8 -Xlint:-options -bootclasspath $androidJar -cp "stubs" @appSources @stubSources 2>&1
 foreach ($line in $javacOut) { if ("$line" -match '^.*: error:') { throw "javac error: $line" } }
 
-if (-not (Test-Path "HidlNciTest.class")) { throw "Compile failed" }
+if (-not (Test-Path "HidlNciRelay.class")) { throw "Compile failed" }
 
-$classes = (Get-ChildItem HidlNciTest*.class).FullName
+$classes = (Get-ChildItem HidlNci*.class).FullName
 $d8Out = & $d8 --min-api 30 --output . @classes 2>&1
 foreach ($line in $d8Out) { if ("$line" -match 'Error:') { throw "d8 error: $line" } }
 
 Move-Item -Force classes.dex hidl_nci.dex
-Remove-Item HidlNciTest*.class
+Remove-Item HidlNci*.class
 Write-Host ("Built hidl_nci.dex ({0} bytes)" -f (Get-Item hidl_nci.dex).Length)
