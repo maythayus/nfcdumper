@@ -75,7 +75,7 @@ public class EmulatorActivity extends Activity implements NciController.Callback
         }
 
         MifareEmulator emu = new MifareEmulator(uid, atqa, sak, keyA, keyB, blocks);
-        nci = new NciController(emu, this);
+        nci = new NciController(this, emu, this);
         nci.start();
 
         emulating = true;

@@ -31,3 +31,9 @@ foreach ($line in $d8Out) { if ("$line" -match 'Error:') { throw "d8 error: $lin
 Move-Item -Force classes.dex hidl_nci.dex
 Remove-Item HidlNci*.class
 Write-Host ("Built hidl_nci.dex ({0} bytes)" -f (Get-Item hidl_nci.dex).Length)
+
+# Also deposit into the Android app's assets so the APK can ship it.
+$assetsDir = Join-Path $here "..\..\android\app\src\main\assets"
+if (-not (Test-Path $assetsDir)) { New-Item -ItemType Directory -Path $assetsDir -Force | Out-Null }
+Copy-Item -Force hidl_nci.dex (Join-Path $assetsDir "hidl_nci.dex")
+Write-Host ("Copied to {0}" -f (Join-Path $assetsDir "hidl_nci.dex"))

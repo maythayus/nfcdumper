@@ -1,37 +1,38 @@
 package com.nfcdumper;
 
+import android.content.Context;
 import android.util.Log;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Arrays;
 
 /**
- * Direct NCI controller for Samsung S3NRN82 via /dev/sec-nfc.
+ * Direct NCI controller for Samsung S3NRN82.
  *
- * Launches /data/local/tmp/nfc_relay (hand-assembled ARM32 ELF) inside su.
- * The binary performs open(), ioctl(SEC_NFC_SET_MODE=0x40045301, 1),
- * dup2 to fd 3, then execs sh with a dd-based bidirectional relay.
+ * Talks to the chip via the Samsung HAL's HIDL interface
+ * (android.hardware.nfc@1.2::INfc), through a root helper process:
  *
- * STATUS: ioctl path verified. open() succeeds, SET_MODE returns OK
- * (kernel: "sec_nfc_set_mode: NFC mode is : 1"). However NCI commands
- * fail because the chip needs its firmware loaded first:
- *   kernel: "sec_nfc_read: read failed: return: -6 count: 258"  (-ENXIO)
- *   kernel: "nfc_state_print: en:1 firm:0 power:1 irq:0"
+ *   su -c "CLASSPATH=/data/local/tmp/hidl_nci.dex app_process / HidlNciRelay"
  *
- * The Samsung HAL (sec.android.hardware.nfc@1.2-service) normally loads
- * /vendor/firmware/nfc/sec_s3nrn82_firmware.bin (148KB) through the same
- * device after setting mode=1. Without firmware the chip's bootloader
- * cannot process NCI frames and read() fails with -ENXIO.
+ * The HAL handles firmware download and the /dev/sec-nfc ioctl dance for us;
+ * we only exchange NCI frames. Framing on the relay's stdout:
+ *   'D' <nci_frame>        data packet (payload length in byte 2)
+ *   'E' <event> <status>   HAL event (e.g. OPEN_CPLT = 00 00)
+ *   'L' <ascii> '\n'       diagnostic log line
+ * stdin is raw NCI bytes.
  *
- * Next step: either reverse-engineer the Samsung firmware download
- * protocol from nfc_nci_sec.so, or use the HAL's HIDL INfc interface
- * (android.hardware.nfc@1.2::INfc) and let it handle firmware/transport.
+ * Preconditions: svc nfc disable before start, svc nfc enable on stop.
  */
 public final class NciController {
 
     private static final String TAG = "NciController";
-    private static final String NFC_DEV = "/dev/sec-nfc";
+    private static final String DEX_ASSET = "hidl_nci.dex";
+    private static final String DEX_PATH = "/data/local/tmp/hidl_nci.dex";
+    private static final String RELAY_CLASS = "HidlNciRelay";
+    private static final int RELAY_OPEN_TIMEOUT_MS = 8000;
 
     private static final int MT_DATA = 0x00;
     private static final int MT_CMD  = 0x20;
@@ -66,6 +67,8 @@ public final class NciController {
     private Thread workerThread;
     private volatile boolean running;
     private Callback callback;
+    private Context appContext;
+    private boolean openCpltSeen;
 
     public interface Callback {
         void onStateChange(String state);
@@ -73,7 +76,8 @@ public final class NciController {
         void onDataExchange(String direction, byte[] data, int len);
     }
 
-    public NciController(MifareEmulator emulator, Callback callback) {
+    public NciController(Context context, MifareEmulator emulator, Callback callback) {
+        this.appContext = context.getApplicationContext();
         this.emulator = emulator;
         this.callback = callback;
     }
@@ -97,29 +101,26 @@ public final class NciController {
 
     private void run() {
         try {
-            notify("Stopping NFC service...");
+            notify("Deploying HIDL relay...");
+            if (!deployRelayDex()) { error("Could not deploy HIDL relay dex"); return; }
+
+            notify("Disabling Android NFC service (releases HAL)...");
             execRoot("svc nfc disable");
-            Thread.sleep(1000);
+            Thread.sleep(1500);
 
-            notify("Launching native NFC relay (root)...");
+            notify("Launching HIDL NCI relay (root)...");
             suProcess = Runtime.getRuntime().exec(new String[]{"su", "-c",
-                "/data/local/tmp/nfc_relay"});
-            Thread.sleep(500);
-
-            try {
-                int exit = suProcess.exitValue();
-                String stderr = readStream(suProcess.getErrorStream());
-                error("nfc_relay exited immediately (rc=" + exit + "): " + stderr);
-                return;
-            } catch (IllegalThreadStateException ok) {
-                // still running — good
-            }
-
+                "CLASSPATH=" + DEX_PATH + " exec app_process / " + RELAY_CLASS});
             nfcIn = suProcess.getInputStream();
             nfcOut = suProcess.getOutputStream();
-            notify("NFC relay running — device opened with ioctl SET_MODE");
 
-            notify("NCI reset...");
+            notify("Waiting for HAL OPEN_CPLT...");
+            if (!waitOpenCplt()) {
+                error("HAL did not fire OPEN_CPLT within " + RELAY_OPEN_TIMEOUT_MS + " ms");
+                return;
+            }
+            notify("HAL ready — sending NCI init sequence");
+
             if (!nciReset()) { error("CORE_RESET failed"); return; }
             if (!nciInit())  { error("CORE_INIT failed"); return; }
 
@@ -247,33 +248,116 @@ public final class NciController {
     }
 
     private byte[] nciRecv(int timeoutMs) throws IOException, InterruptedException {
-        byte[] hdr = new byte[3];
-        if (timeoutMs > 0) {
-            long deadline = System.currentTimeMillis() + timeoutMs;
-            while (nfcIn.available() < 3) {
-                if (System.currentTimeMillis() > deadline) return null;
-                Thread.sleep(10);
+        long deadline = timeoutMs > 0 ? System.currentTimeMillis() + timeoutMs : Long.MAX_VALUE;
+        while (running) {
+            int marker = readByteWithTimeout(deadline);
+            if (marker < 0) return null;
+            if (marker == 'D') {
+                return readNciFrame();
+            } else if (marker == 'E') {
+                int ev = readByteBlocking();
+                int st = readByteBlocking();
+                if (ev < 0 || st < 0) return null;
+                Log.d(TAG, "HAL event " + ev + " status " + st);
+                if (ev == 0) openCpltSeen = true;   // NFC_EVENT_OPEN_CPLT
+            } else if (marker == 'L') {
+                StringBuilder sb = new StringBuilder();
+                while (true) {
+                    int c = readByteBlocking();
+                    if (c < 0 || c == '\n') break;
+                    sb.append((char) c);
+                }
+                Log.d(TAG, "[relay] " + sb);
+            } else {
+                Log.w(TAG, "Unknown relay marker: 0x" + Integer.toHexString(marker));
             }
-        } else {
-            while (nfcIn.available() < 3 && running) Thread.sleep(10);
-            if (!running) return null;
         }
-        int n = nfcIn.read(hdr, 0, 3);
-        if (n < 3) return null;
+        return null;
+    }
 
+    private boolean waitOpenCplt() throws IOException, InterruptedException {
+        long deadline = System.currentTimeMillis() + RELAY_OPEN_TIMEOUT_MS;
+        while (running && !openCpltSeen) {
+            int marker = readByteWithTimeout(deadline);
+            if (marker < 0) return false;
+            if (marker == 'E') {
+                int ev = readByteBlocking();
+                int st = readByteBlocking();
+                if (ev < 0 || st < 0) return false;
+                Log.d(TAG, "HAL event " + ev + " status " + st + " (during open wait)");
+                if (ev == 0) openCpltSeen = true;
+            } else if (marker == 'L') {
+                StringBuilder sb = new StringBuilder();
+                while (true) {
+                    int c = readByteBlocking();
+                    if (c < 0 || c == '\n') break;
+                    sb.append((char) c);
+                }
+                Log.d(TAG, "[relay] " + sb);
+            } else if (marker == 'D') {
+                // Unexpected data before OPEN_CPLT — drain the frame.
+                readNciFrame();
+            }
+        }
+        return openCpltSeen;
+    }
+
+    private int readByteWithTimeout(long deadline) throws IOException, InterruptedException {
+        while (nfcIn.available() == 0) {
+            if (System.currentTimeMillis() > deadline) return -1;
+            Thread.sleep(10);
+            if (!running) return -1;
+        }
+        return nfcIn.read();
+    }
+
+    private int readByteBlocking() throws IOException, InterruptedException {
+        while (nfcIn.available() == 0) {
+            Thread.sleep(5);
+            if (!running) return -1;
+        }
+        return nfcIn.read();
+    }
+
+    private byte[] readNciFrame() throws IOException, InterruptedException {
+        byte[] hdr = new byte[3];
+        for (int i = 0; i < 3; i++) {
+            int b = readByteBlocking();
+            if (b < 0) return null;
+            hdr[i] = (byte) b;
+        }
         int payloadLen = hdr[2] & 0xFF;
         byte[] msg = new byte[3 + payloadLen];
         System.arraycopy(hdr, 0, msg, 0, 3);
-        if (payloadLen > 0) {
-            int read = 0;
-            while (read < payloadLen) {
-                int r = nfcIn.read(msg, 3 + read, payloadLen - read);
-                if (r < 0) return null;
-                read += r;
-            }
+        for (int i = 0; i < payloadLen; i++) {
+            int b = readByteBlocking();
+            if (b < 0) return null;
+            msg[3 + i] = (byte) b;
         }
         Log.d(TAG, "RX: " + bytesToHex(msg));
         return msg;
+    }
+
+    private boolean deployRelayDex() {
+        try {
+            File target = new File(DEX_PATH);
+            // Always re-copy to catch upgrades. Writing to /data/local/tmp from the
+            // app's UID isn't allowed by SELinux, so write to app-private first and
+            // use root to move it to /data/local/tmp.
+            File staging = new File(appContext.getCacheDir(), DEX_ASSET);
+            try (InputStream is = appContext.getAssets().open(DEX_ASSET);
+                 OutputStream os = new FileOutputStream(staging)) {
+                byte[] buf = new byte[4096];
+                int r;
+                while ((r = is.read(buf)) > 0) os.write(buf, 0, r);
+            }
+            int rc = execRoot("cp " + staging.getAbsolutePath() + " " + DEX_PATH
+                + " && chmod 644 " + DEX_PATH + " && chown shell:shell " + DEX_PATH);
+            return rc == 0;
+        } catch (IOException e) {
+            Log.e(TAG, "deployRelayDex", e);
+            return false;
+        }
     }
 
     private void closeDevice() {
