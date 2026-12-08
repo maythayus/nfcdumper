@@ -103,7 +103,10 @@ public final class MifareEmulator {
             return new Response(resp, respParity, 0);
         }
 
-        if (cmdLen >= 2 && (cmd[0] & 0xFF) == CMD_SEL1) {
+        // While awaiting the encrypted {nR}{aR} response (8 bytes), never re-dispatch
+        // by opcode: the ciphertext's first byte can equal REQA/SEL/AUTH and would
+        // otherwise misroute the nonce, failing ~3% of real authentications.
+        if (cmdLen >= 2 && (cmd[0] & 0xFF) == CMD_SEL1 && state != ST_AUTH_WAIT) {
             if ((cmd[1] & 0xFF) == 0x20 && cmdLen == 2) {
                 resp[0] = uid[0]; resp[1] = uid[1];
                 resp[2] = uid[2]; resp[3] = uid[3];
@@ -124,7 +127,8 @@ public final class MifareEmulator {
             }
         }
 
-        if (cmdLen >= 2 && ((cmd[0] & 0xFF) == CMD_AUTH_A || (cmd[0] & 0xFF) == CMD_AUTH_B)) {
+        if (cmdLen >= 2 && ((cmd[0] & 0xFF) == CMD_AUTH_A || (cmd[0] & 0xFF) == CMD_AUTH_B)
+                && state != ST_AUTH_WAIT) {
             int block = cmd[1] & 0xFF;
             int sector = block / BLOCKS_PER_SEC;
             if (sector >= NUM_SECTORS)
