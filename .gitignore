@@ -97,3 +97,9 @@ firmware/card_data.h
 # Built dex artifacts
 tools/hidl_nci/*.dex
 tools/hidl_nci/*.class
+
+# Dumps pulled/analysed locally by tools/analyze-dump.ps1 (real badge data + its
+# Claude analysis — NEVER commit)
+tools/dumps/
+nfc_dump_*.txt
+*.analysis.md
