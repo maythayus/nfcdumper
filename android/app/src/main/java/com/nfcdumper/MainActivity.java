@@ -60,10 +60,12 @@ public class MainActivity extends Activity {
         exportButton = findViewById(R.id.exportButton);
 
         // Boutons de démo crypto obsolètes : masqués (le vrai Crypto-1 sert à l'analyse hors-ligne).
-        hide(R.id.simulateButton);
         hide(R.id.cryptoRawButton);
         hide(R.id.cryptoSampleButton);
         hide(R.id.cryptoStepButton);
+
+        findViewById(R.id.simulateButton).setOnClickListener(v ->
+            startActivity(new Intent(this, EmulatorActivity.class)));
 
         clearButton = findViewById(R.id.scanButton);
         if (clearButton != null) {

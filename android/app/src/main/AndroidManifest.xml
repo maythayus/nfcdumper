@@ -20,5 +20,10 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".EmulatorActivity"
+            android:exported="false"
+            android:label="MIFARE Emulator" />
+
     </application>
 </manifest>

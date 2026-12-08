@@ -62,7 +62,7 @@
                         <ImageView
                             android:layout_width="32dp"
                             android:layout_height="32dp"
-                            android:src="?attr/colorPrimary"
+                            android:src="@android:drawable/ic_dialog_alert"
                             android:contentDescription="NFC Icon"
                             app:tint="#1976D2"/>
 
@@ -351,7 +351,7 @@
                             <ImageView
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
-                                android:src="?attr/colorPrimary"
+                                android:src="@android:drawable/ic_menu_view"
                                 app:tint="#757575"/>
 
                             <LinearLayout
@@ -401,7 +401,7 @@
                             <ImageView
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
-                                android:src="?attr/colorPrimary"
+                                android:src="@android:drawable/ic_menu_share"
                                 app:tint="#757575"/>
 
                             <LinearLayout

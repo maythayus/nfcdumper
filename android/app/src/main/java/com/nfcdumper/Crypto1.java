@@ -35,7 +35,7 @@ public final class Crypto1 {
         f  = (0xf22c0 >>> (x         & 0xf)) & 16;
         f |= (0x6c9c0 >>> ((x >>> 4)  & 0xf)) & 8;
         f |= (0x3c8b0 >>> ((x >>> 8)  & 0xf)) & 4;
-        f |= (0x1e458 >>> ((x >>> 12) & 0xf)) & 2;
+        f |= (0x1b270 >>> ((x >>> 12) & 0xf)) & 2;
         f |= (0x0d938 >>> ((x >>> 16) & 0xf)) & 1;
         return (0xEC57E80A >>> f) & 1;
     }
@@ -100,5 +100,27 @@ public final class Crypto1 {
             ret |= clockBit(beBit(in & 0xFFFFFFFFL, i), encrypted) << (24 ^ i);
         }
         return ret;
+    }
+
+    /** Feed 32 bits into the LFSR in BEBIT order without returning keystream (used for UID^nT). */
+    public void feed(int data) {
+        for (int i = 0; i < 32; i++) {
+            clockBit(beBit(data & 0xFFFFFFFFL, i), false);
+        }
+    }
+
+    /** Encrypted parity: even parity of byte XOR filter peek (no clock), matching C crypto1_parity_bit. */
+    public int parityBit(int byteVal) {
+        return (Integer.bitCount(byteVal & 0xFF) & 1) ^ filter(odd);
+    }
+
+    /** MIFARE Classic PRNG: advance {@code state} by {@code steps} clock cycles. */
+    public static int prngSuccessor(int state, int steps) {
+        state = Integer.reverseBytes(state);
+        for (int i = 0; i < steps; i++) {
+            int newBit = ((state >>> 16) ^ (state >>> 18) ^ (state >>> 19) ^ (state >>> 21)) & 1;
+            state = (state >>> 1) | (newBit << 31);
+        }
+        return Integer.reverseBytes(state);
     }
 }
