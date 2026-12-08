@@ -1,0 +1,6 @@
+id=s3nrn82-fw-emulator
+name=S3NRN82 MIFARE Classic Emulator
+version=v0.1
+versionCode=1
+author=nfc-backup research
+description=Provides NFC_FW.bin for force-flash testing of custom MIFARE Classic emulator firmware on Samsung S3NRN82. Does NOT auto-flash at boot (stock sec_s3nrn82_firmware.bin unchanged). Enable with: resetprop nfc.fw.force_download true + svc nfc enable.

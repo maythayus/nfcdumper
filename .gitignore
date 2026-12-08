@@ -103,3 +103,23 @@ tools/hidl_nci/*.class
 tools/dumps/
 nfc_dump_*.txt
 *.analysis.md
+
+# --- Samsung proprietary NFC HAL binaries pulled from the device — do NOT publish ---
+# These are stock vendor libraries and firmware, copyright Samsung.
+phone_binaries/
+sec_s3nrn82_firmware*.bin
+sec_s3nrn82_rfreg*.bin
+iskuri_header.bin
+fw_payload.bin
+
+# Custom-built firmware image (contains fragments of Samsung header)
+magisk_module/**/system/vendor/firmware/nfc/NFC_FW.bin
+
+# Stray/empty build outputs
+firmware/firmware
+firmware/firmware_new
+android/nul
+android/settings.gradle.kts.disabled
+
+# Ghidra distribution (3rd-party, 200+ MB) — do not commit
+ghidra_*/
