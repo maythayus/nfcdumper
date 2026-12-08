@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="108" height="108" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+ <!-- Background circle -->
+ <circle cx="54" cy="54" r="52" fill="#1a1a2e"/>
+ 
+ <!-- NFC waves/radiation symbol -->
+ <g stroke="#00d9ff" stroke-width="3" fill="none" opacity="0.6">
+ <path d="M 54 20 Q 54 30 54 40" />
+ <path d="M 54 20 Q 54 30 54 40" transform="translate(18,0)"/>
+ <path d="M 54 20 Q 54 30 54 40" transform="translate(-18,0)"/>
+ <path d="M 54 20 Q 54 30 54 40" transform="translate(36,0)"/>
+ <path d="M 54 20 Q 54 30 54 40" transform="translate(-36,0)"/>
+ </g>
+ 
+ <!-- Main NFC waves -->
+ <g stroke="#00d9ff" stroke-width="4" fill="none">
+ <path d="M 54 12 Q 54 22 54 32" />
+ <path d="M 54 12 Q 54 22 54 32" transform="translate(18,0)"/>
+ <path d="M 54 12 Q 54 22 54 32" transform="translate(-18,0)"/>
+ <path d="M 54 12 Q 54 22 54 32" transform="translate(36,0)"/>
+ <path d="M 54 12 Q 54 22 54 32" transform="translate(-36,0)"/>
+ </g>
+ 
+ <!-- Center badge/card representation -->
+ <circle cx="54" cy="54" r="28" fill="#16213e" stroke="#00d9ff" stroke-width="2"/>
+ <text x="54" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#00d9ff">NF</text>
+</svg>

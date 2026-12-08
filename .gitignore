@@ -83,3 +83,5 @@ V95PRO/
 hf-mf-*
 autopwn*_log.txt
 .proxmark3/
+# Build outputs / third-party APKs (do not distribute on public remote)
+*.apk
