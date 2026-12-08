@@ -93,3 +93,7 @@ firmware/*.map
 firmware/*.tmp
 # Card data (contains real keys/UID/dump — NEVER commit)
 firmware/card_data.h
+
+# Built dex artifacts
+tools/hidl_nci/*.dex
+tools/hidl_nci/*.class
