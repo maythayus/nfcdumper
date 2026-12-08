@@ -31,3 +31,11 @@ local.properties
 # ---- OS ----
 .DS_Store
 Thumbs.db
+
+# ---- Sensitive NFC research artifacts (keys / badge data) — do NOT publish ----
+Hexact_Badge_Analysis.md
+V95PRO/
+*.dic
+hf-mf-*
+autopwn*_log.txt
+.proxmark3/
