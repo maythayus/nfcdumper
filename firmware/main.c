@@ -13,10 +13,6 @@
  * state machine, responding to reader commands via the RF registers.
  */
 
-/* Simple busy-wait delay */
-static void delay(volatile uint32_t count) {
-    while (count--) __asm__ volatile("nop");
-}
 
 /* Wait for a command from the reader (blocking poll on RX length register) */
 static int wait_for_command(uint8_t *buf, int max_len) {
@@ -112,7 +108,7 @@ static void card_emulation_loop(void) {
 }
 
 /* Entry point (called from reset vector) */
-void main(void) {
+int main(void) {
     /* Initialize card emulation with our badge data */
     mf_init(&CARD);
 
@@ -121,4 +117,5 @@ void main(void) {
 
     /* Run forever */
     card_emulation_loop();
+    return 0;
 }

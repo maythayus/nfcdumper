@@ -62,26 +62,6 @@ static uint8_t filter(uint64_t state) {
     return (FILTER_TABLE >> idx) & 1;
 }
 
-/*
- * Full Crypto-1 filter (standard 20-bit version from crapto1).
- * Uses cascaded sub-lookups: fa, fb, fc -> final output.
- */
-static uint8_t crypto1_filter_full(uint32_t x) {
-    uint32_t f;
-
-    /* Layer 1: four 4-to-1 subfunctions */
-    f  = 0xf22c0 >> (((x)       & 0xf) << 1) & 4;
-    f |= 0x6c9c0 >> (((x >>  4) & 0xf) << 1) & 2;
-    f |= 0x3c8b0 >> (((x >>  8) & 0xf) << 1) & 1;
-
-    /* Layer 2 */
-    f  = 0xec57e80a >> (f | ((x >> 12) & 0xf) << 3) & 1;
-
-    /* Incorporate bits 16-19 */
-    f |= 0xec57e80a >> ((((x >> 16) & 0xf) << 1) | f) & 1;
-
-    return f & 1;
-}
 
 /* Clock the LFSR once, return filter output */
 static uint8_t lfsr_step(uint64_t *state, uint8_t input_bit) {
@@ -115,10 +95,24 @@ void crypto1_feed_uid(uint64_t *state, uint32_t uid_xor_nt) {
     }
 }
 
-/* Generate one keystream bit, optionally XOR with input */
+/* Generate one keystream bit, XOR with input.
+ * LFSR always receives the plaintext bit as feedback:
+ *   encrypt (is_encrypted=0): input IS plaintext → feed input
+ *   decrypt (is_encrypted=1): plaintext = ks^input → feed ks^input */
 uint8_t crypto1_bit(uint64_t *state, uint8_t input, int is_encrypted) {
-    uint8_t ks = lfsr_step(state, is_encrypted ? input : 0);
-    return ks ^ input;
+    uint8_t ks = filter(*state);
+    uint8_t in_bit = input & 1;
+    uint8_t out_bit = ks ^ in_bit;
+
+    /* Plaintext feedback: encrypt feeds in_bit, decrypt feeds out_bit */
+    uint8_t feed = is_encrypted ? out_bit : in_bit;
+
+    uint8_t fb_odd  = parity32((uint32_t)(*state >> 24) & FEEDBACK_ODD);
+    uint8_t fb_even = parity32((uint32_t)(*state)       & FEEDBACK_EVEN);
+    *state = ((*state) << 1) | (fb_odd ^ fb_even ^ feed);
+    *state &= 0xFFFFFFFFFFFFULL;
+
+    return out_bit;
 }
 
 /* Encrypt/decrypt one byte (8 keystream bits) */

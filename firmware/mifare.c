@@ -1,6 +1,18 @@
 #include "mifare.h"
 #include "crypto1.h"
-#include <string.h>
+
+static void *my_memcpy(void *dst, const void *src, unsigned int n) {
+    unsigned char *d = dst;
+    const unsigned char *s = src;
+    while (n--) *d++ = *s++;
+    return dst;
+}
+
+static void *my_memset(void *dst, int c, unsigned int n) {
+    unsigned char *d = dst;
+    while (n--) *d++ = (unsigned char)c;
+    return dst;
+}
 
 static const mf_card_t *g_card;
 static mf_state_t g_state;
@@ -20,12 +32,7 @@ static uint16_t crc_a(const uint8_t *data, int len) {
     return crc;
 }
 
-static uint8_t parity8(uint8_t x) {
-    x ^= x >> 4;
-    x ^= x >> 2;
-    x ^= x >> 1;
-    return x & 1;
-}
+
 
 void mf_init(const mf_card_t *card) {
     g_card = card;
@@ -65,9 +72,9 @@ static void decrypt_command(uint8_t *cmd, int len) {
 int mf_process(const uint8_t *cmd_in, int cmd_len, uint8_t *resp, uint8_t *resp_parity) {
     uint8_t cmd[32];
     if (cmd_len > (int)sizeof(cmd)) cmd_len = sizeof(cmd);
-    memcpy(cmd, cmd_in, cmd_len);
+    my_memcpy(cmd, cmd_in, cmd_len);
 
-    memset(resp_parity, 0, 20);
+    my_memset(resp_parity, 0, 20);
 
     /* Short frames (7 bits): REQA/WUPA */
     if (cmd_len == 1 && (cmd[0] == MF_CMD_REQA || cmd[0] == MF_CMD_WUPA)) {
@@ -159,7 +166,7 @@ int mf_process(const uint8_t *cmd_in, int cmd_len, uint8_t *resp, uint8_t *resp_
                 return 1;
             }
             /* 16 data bytes + 2 CRC */
-            memcpy(resp, g_card->blocks[block], MF_BLOCK_SIZE);
+            my_memcpy(resp, g_card->blocks[block], MF_BLOCK_SIZE);
             uint16_t crc = crc_a(resp, MF_BLOCK_SIZE);
             resp[16] = crc & 0xFF;
             resp[17] = (crc >> 8) & 0xFF;
