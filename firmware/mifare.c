@@ -16,7 +16,7 @@ static void *my_memset(void *dst, int c, unsigned int n) {
 
 static const mf_card_t *g_card;
 static mf_state_t g_state;
-static uint64_t   g_crypto;
+static crypto1_state_t g_crypto;
 static int        g_authed;
 static uint8_t    g_authed_sector;
 static uint32_t   g_nonce_counter; /* simple incrementing nonce */
@@ -137,7 +137,7 @@ int mf_process(const uint8_t *cmd_in, int cmd_len, uint8_t *resp, uint8_t *resp_
                        | ((uint32_t)g_card->uid[1] << 8)
                        | ((uint32_t)g_card->uid[2] << 16)
                        | ((uint32_t)g_card->uid[3] << 24);
-        crypto1_feed_uid(&g_crypto, uid32 ^ nT);
+        crypto1_feed(&g_crypto, uid32 ^ nT);
 
         /* Send nT (plaintext, 4 bytes) */
         resp[0] = (nT >> 24) & 0xFF;

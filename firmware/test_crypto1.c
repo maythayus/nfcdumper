@@ -1,76 +1,45 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
-
-/*
- * Host-side test for Crypto1 implementation.
- * Compile with: gcc -o test_crypto1 test_crypto1.c crypto1.c
- * Uses known test vectors from the MIFARE Classic spec / crapto1.
- */
-
-/* Pull in our implementation */
 #include "crypto1.h"
 
-/* Known test vector:
- * Key = FF FF FF FF FF FF
- * UID = 0xDEADBEEF
- * nT  = 0x01020304
- * After init + feed(UID^nT), the keystream should produce specific bytes.
- *
- * We validate by checking that:
- * 1. init loads the key correctly
- * 2. encrypt/decrypt round-trips
- * 3. parity bits are computed
- */
-
-static void print_state(const char *label, uint64_t state) {
-    printf("  %s: 0x%012llX\n", label, (unsigned long long)(state & 0xFFFFFFFFFFFFULL));
+static void print_state(const char *label, crypto1_state_t *s) {
+    printf("  %s: odd=0x%06X even=0x%06X\n", label, s->odd, s->even);
 }
 
 static int test_roundtrip(void) {
     printf("=== Test 1: Encrypt/Decrypt round-trip ===\n");
     uint8_t key[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
-    uint64_t state_enc, state_dec;
+    crypto1_state_t state_enc, state_dec;
 
     crypto1_init(&state_enc, key);
-    uint64_t state_after_init = state_enc;
-    print_state("after init", state_after_init);
+    print_state("after init", &state_enc);
 
-    /* State should be all 1s for key FFFFFFFFFFFF */
-    if ((state_after_init & 0xFFFFFFFFFFFFULL) != 0xFFFFFFFFFFFFULL) {
-        printf("  FAIL: expected 0xFFFFFFFFFFFF\n");
+    if (state_enc.odd != 0xFFFFFF || state_enc.even != 0xFFFFFF) {
+        printf("  FAIL: expected odd=0xFFFFFF even=0xFFFFFF\n");
         return 1;
     }
     printf("  PASS: init state correct\n");
 
-    /* Feed UID XOR nT */
-    uint32_t uid = 0xDEADBEEF;
-    uint32_t nT  = 0x01020304;
-    crypto1_feed_uid(&state_enc, uid ^ nT);
-    print_state("after feed", state_enc);
+    crypto1_feed(&state_enc, 0xDEADBEEF ^ 0x01020304);
+    print_state("after feed", &state_enc);
 
-    /* Encrypt 4 test bytes */
-    uint8_t plain[4] = {0x11, 0x22, 0x33, 0x44};
-    uint8_t cipher[4];
-
-    /* Save state for decrypt */
     state_dec = state_enc;
 
-    for (int i = 0; i < 4; i++) {
+    uint8_t plain[8] = {0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88};
+    uint8_t cipher[8], decrypted[8];
+
+    for (int i = 0; i < 8; i++)
         cipher[i] = crypto1_byte(&state_enc, plain[i], 0);
-    }
-    printf("  plain:  %02X %02X %02X %02X\n", plain[0], plain[1], plain[2], plain[3]);
-    printf("  cipher: %02X %02X %02X %02X\n", cipher[0], cipher[1], cipher[2], cipher[3]);
 
-    /* Decrypt */
-    uint8_t decrypted[4];
-    for (int i = 0; i < 4; i++) {
+    printf("  cipher: ");
+    for (int i = 0; i < 8; i++) printf("%02X ", cipher[i]);
+    printf("\n");
+
+    for (int i = 0; i < 8; i++)
         decrypted[i] = crypto1_byte(&state_dec, cipher[i], 1);
-    }
-    printf("  decrypted: %02X %02X %02X %02X\n",
-           decrypted[0], decrypted[1], decrypted[2], decrypted[3]);
 
-    if (memcmp(plain, decrypted, 4) != 0) {
+    if (memcmp(plain, decrypted, 8) != 0) {
         printf("  FAIL: round-trip mismatch!\n");
         return 1;
     }
@@ -78,23 +47,39 @@ static int test_roundtrip(void) {
     return 0;
 }
 
-static int test_parity(void) {
-    printf("\n=== Test 2: Parity bits ===\n");
-    uint8_t key[6] = {0x48, 0x45, 0x58, 0x41, 0x43, 0x54}; /* "HEXACT" */
-    uint64_t state;
+static int test_keystream_vectors(void) {
+    printf("\n=== Test 2: Cross-validate with Python reference ===\n");
+    uint8_t key[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+    crypto1_state_t state;
+
     crypto1_init(&state, key);
-    print_state("HEXACT key", state);
+    print_state("after init", &state);
 
-    /* Feed some UID^nT */
-    crypto1_feed_uid(&state, 0x846D0BC9 ^ 0xAAAAAAAA);
+    crypto1_feed(&state, 0x12345678);
+    print_state("after feed", &state);
 
-    /* Generate parity for several bytes */
-    for (int i = 0; i < 8; i++) {
-        uint8_t p = crypto1_parity_bit(&state, (uint8_t)i);
-        uint8_t ks = crypto1_byte(&state, 0, 0);
-        printf("  byte=0x%02X parity=%d ks=0x%02X\n", i, p, ks);
+    if (state.odd != 0xFF7C52 || state.even != 0xFF140A) {
+        printf("  FAIL: expected odd=0xFF7C52 even=0xFF140A\n");
+        return 1;
     }
-    printf("  PASS: parity computed (manual verification needed)\n");
+
+    uint8_t expected[16] = {
+        0x17, 0x97, 0x17, 0x24, 0x1E, 0x55, 0x72, 0x73,
+        0xE9, 0x2C, 0x70, 0x8D, 0xE1, 0x03, 0xC4, 0x4C
+    };
+    uint8_t ks[16];
+    for (int i = 0; i < 16; i++)
+        ks[i] = crypto1_byte(&state, 0, 0);
+
+    printf("  keystream: ");
+    for (int i = 0; i < 16; i++) printf("%02X ", ks[i]);
+    printf("\n");
+
+    if (memcmp(ks, expected, 16) != 0) {
+        printf("  FAIL: keystream mismatch with Python reference!\n");
+        return 1;
+    }
+    printf("  PASS: keystream matches Python reference\n");
     return 0;
 }
 
@@ -102,13 +87,12 @@ static int test_different_keys(void) {
     printf("\n=== Test 3: Different keys produce different keystreams ===\n");
     uint8_t key1[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
     uint8_t key2[6] = {0x48, 0x45, 0x58, 0x41, 0x43, 0x54};
-    uint64_t s1, s2;
+    crypto1_state_t s1, s2;
 
     crypto1_init(&s1, key1);
     crypto1_init(&s2, key2);
-
-    crypto1_feed_uid(&s1, 0xDEADBEEF);
-    crypto1_feed_uid(&s2, 0xDEADBEEF);
+    crypto1_feed(&s1, 0xDEADBEEF);
+    crypto1_feed(&s2, 0xDEADBEEF);
 
     uint8_t ks1[8], ks2[8];
     for (int i = 0; i < 8; i++) {
@@ -116,9 +100,9 @@ static int test_different_keys(void) {
         ks2[i] = crypto1_byte(&s2, 0, 0);
     }
 
-    printf("  key1 stream: ");
+    printf("  key1: ");
     for (int i = 0; i < 8; i++) printf("%02X ", ks1[i]);
-    printf("\n  key2 stream: ");
+    printf("\n  key2: ");
     for (int i = 0; i < 8; i++) printf("%02X ", ks2[i]);
     printf("\n");
 
@@ -133,9 +117,8 @@ static int test_different_keys(void) {
 int main(void) {
     int failures = 0;
     failures += test_roundtrip();
-    failures += test_parity();
+    failures += test_keystream_vectors();
     failures += test_different_keys();
-
     printf("\n=== %d test(s) failed ===\n", failures);
     return failures;
 }

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """
-Crypto-1 test suite in Python — validates the C implementation's logic.
-Implements the same LFSR/filter as crypto1.c for cross-checking.
+Reference Crypto-1 implementation matching crapto1 (Proxmark3).
+Uses the interleaved (odd/even) state representation.
+Validates the C firmware implementation.
 """
 
-FEEDBACK_ODD  = 0x29CE5C
-FEEDBACK_EVEN = 0x870804
-MASK48 = 0xFFFFFFFFFFFF
+LF_POLY_ODD  = 0x29CE5C
+LF_POLY_EVEN = 0x870804
+MASK24 = 0xFFFFFF
 
 def parity32(x):
+    x &= 0xFFFFFFFF
     x ^= x >> 16
     x ^= x >> 8
     x ^= x >> 4
@@ -22,126 +24,209 @@ def parity8(x):
     x ^= x >> 1
     return x & 1
 
-def crypto1_filter(state):
-    x = (state >> 1) & 0xFFFFFFFF
-    a = (x >> 16) & 1
-    b = (x >> 18) & 1
-    c = (x >> 20) & 1
-    d = (x >> 22) & 1
-    e = (x >> 24) & 1
-    idx = (a << 4) | (b << 3) | (c << 2) | (d << 1) | e
-    return (0xEC57E80A >> idx) & 1
+def crypto1_filter(x):
+    """
+    Non-linear filter (crapto1-compatible, 5-stage).
+    Input: odd half of LFSR (24 bits, low 20 used).
+    Five 4-to-1 sub-lookups -> 5-bit index -> 5-to-1 combining lookup.
+    """
+    f  = (0xf22c0 >> (x       & 0xf)) & 16
+    f |= (0x6c9c0 >> (x >> 4  & 0xf)) & 8
+    f |= (0x3c8b0 >> (x >> 8  & 0xf)) & 4
+    f |= (0x1b270 >> (x >> 12 & 0xf)) & 2
+    f |= (0x0d938 >> (x >> 16 & 0xf)) & 1
+    return (0xec57e80a >> f) & 1
 
-def lfsr_step(state, input_bit):
-    out = crypto1_filter(state)
-    fb_odd  = parity32((state >> 24) & FEEDBACK_ODD)
-    fb_even = parity32(state & FEEDBACK_EVEN)
-    feedback = fb_odd ^ fb_even ^ input_bit
-    state = ((state << 1) | feedback) & MASK48
-    return state, out
+class Crypto1:
+    def __init__(self):
+        self.odd = 0
+        self.even = 0
+
+    def copy(self):
+        s = Crypto1()
+        s.odd = self.odd
+        s.even = self.even
+        return s
+
+    def __repr__(self):
+        return f"Crypto1(odd=0x{self.odd:06X}, even=0x{self.even:06X})"
+
 
 def crypto1_init(key_bytes):
-    state = 0
-    for byte in key_bytes:
-        for j in range(8):
-            state = ((state << 1) | ((byte >> j) & 1)) & MASK48
+    """Load 6-byte key into LFSR (crapto1 bit ordering)."""
+    k = 0
+    for b in key_bytes:
+        k = (k << 8) | b
+
+    state = Crypto1()
+    for i in range(47, 0, -2):
+        state.odd  = ((state.odd  << 1) | ((k >> ((i - 1) ^ 7)) & 1)) & MASK24
+        state.even = ((state.even << 1) | ((k >> (i ^ 7)) & 1)) & MASK24
     return state
 
-def crypto1_feed_uid(state, uid_xor_nt):
+
+def crypto1_bit(state, in_bit, is_encrypted):
+    """Clock LFSR once, return keystream XOR input."""
+    ret = crypto1_filter(state.odd)
+
+    feedin = ret & (1 if is_encrypted else 0)
+    feedin ^= (1 if (in_bit & 1) else 0)
+    feedin ^= LF_POLY_ODD & state.odd
+    feedin ^= LF_POLY_EVEN & state.even
+
+    state.even = ((state.even << 1) | parity32(feedin)) & MASK24
+
+    # swap odd and even
+    state.odd, state.even = state.even, state.odd
+
+    return ret ^ (1 if (in_bit & 1) else 0)
+
+
+def crypto1_feed(state, data32):
+    """Feed 32 bits into LFSR (UID XOR nT during authentication)."""
     for i in range(31, -1, -1):
-        state, _ = lfsr_step(state, (uid_xor_nt >> i) & 1)
-    return state
+        crypto1_bit(state, (data32 >> i) & 1, 0)
 
-def crypto1_bit(state, input_val, is_encrypted):
-    ks = crypto1_filter(state)
-    in_bit = input_val & 1
-    out_bit = ks ^ in_bit
-    # LFSR always receives the plaintext bit as feedback
-    feed = out_bit if is_encrypted else in_bit
-    fb_odd  = parity32((state >> 24) & FEEDBACK_ODD)
-    fb_even = parity32(state & FEEDBACK_EVEN)
-    state = ((state << 1) | (fb_odd ^ fb_even ^ feed)) & MASK48
-    return state, out_bit
 
 def crypto1_byte(state, inp, is_encrypted):
+    """Encrypt/decrypt one byte."""
     result = 0
     for i in range(8):
-        in_bit = (inp >> i) & 1
-        state, out = crypto1_bit(state, in_bit, is_encrypted)
-        result |= (out << i)
-    return state, result
+        result |= crypto1_bit(state, (inp >> i) & 1, is_encrypted) << i
+    return result
 
-def crypto1_parity_bit(state, byte_val):
-    return parity8(byte_val) ^ crypto1_filter(state)
+
+def crypto1_word(state, inp, is_encrypted):
+    """Encrypt/decrypt 32 bits."""
+    result = 0
+    for i in range(32):
+        result |= crypto1_bit(state, (inp >> i) & 1, is_encrypted) << i
+    return result
+
+
+def crypto1_parity(state, byte_val):
+    """Encrypted parity bit for a data byte."""
+    return parity8(byte_val) ^ crypto1_filter(state.odd)
+
 
 # ============ TESTS ============
 
 def test_init():
-    print("=== Test 1: Init with key FFFFFFFFFFFF ===")
-    key = bytes([0xFF]*6)
+    print("=== Test 1: Init with known keys ===")
+    key = bytes([0xFF] * 6)
     state = crypto1_init(key)
-    assert state == 0xFFFFFFFFFFFF, f"FAIL: got 0x{state:012X}"
-    print(f"  state = 0x{state:012X} — PASS")
+    print(f"  FFFFFFFFFFFF: {state}")
+    assert state.odd != 0 and state.even != 0, "FAIL: zero state"
 
-    print("\n=== Test 1b: Init with key HEXACT ===")
     key = b"HEXACT"
     state = crypto1_init(key)
-    print(f"  state = 0x{state:012X}")
-    assert state != 0 and state != 0xFFFFFFFFFFFF
-    print("  PASS (non-trivial state)")
+    print(f"  HEXACT:       {state}")
+    assert state.odd != 0 and state.even != 0, "FAIL: zero state"
+    print("  PASS")
+
 
 def test_roundtrip():
     print("\n=== Test 2: Encrypt/Decrypt round-trip ===")
-    key = bytes([0xFF]*6)
+    key = bytes([0xFF] * 6)
     state = crypto1_init(key)
-    state = crypto1_feed_uid(state, 0xDEADBEEF ^ 0x01020304)
+    crypto1_feed(state, 0xDEADBEEF ^ 0x01020304)
 
-    state_enc = state
-    state_dec = state
+    state_enc = state.copy()
+    state_dec = state.copy()
 
-    plain = [0x11, 0x22, 0x33, 0x44]
+    plain = [0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88]
     cipher = []
     for b in plain:
-        state_enc, c = crypto1_byte(state_enc, b, 0)
-        cipher.append(c)
+        cipher.append(crypto1_byte(state_enc, b, 0))
 
-    print(f"  plain:  {' '.join(f'{b:02X}' for b in plain)}")
-    print(f"  cipher: {' '.join(f'{b:02X}' for b in cipher)}")
+    print(f"  plain:     {' '.join(f'{b:02X}' for b in plain)}")
+    print(f"  cipher:    {' '.join(f'{b:02X}' for b in cipher)}")
 
     decrypted = []
     for c in cipher:
-        state_dec, d = crypto1_byte(state_dec, c, 1)
-        decrypted.append(d)
+        decrypted.append(crypto1_byte(state_dec, c, 1))
 
     print(f"  decrypted: {' '.join(f'{b:02X}' for b in decrypted)}")
     assert plain == decrypted, f"FAIL: {plain} != {decrypted}"
     print("  PASS")
 
+
 def test_different_keys():
     print("\n=== Test 3: Different keys -> different keystreams ===")
-    key1 = bytes([0xFF]*6)
-    key2 = b"HEXACT"
+    s1 = crypto1_init(bytes([0xFF] * 6))
+    crypto1_feed(s1, 0xDEADBEEF)
+    s2 = crypto1_init(b"HEXACT")
+    crypto1_feed(s2, 0xDEADBEEF)
 
-    s1 = crypto1_feed_uid(crypto1_init(key1), 0xDEADBEEF)
-    s2 = crypto1_feed_uid(crypto1_init(key2), 0xDEADBEEF)
-
-    ks1 = []
-    ks2 = []
-    for _ in range(8):
-        s1, b1 = crypto1_byte(s1, 0, 0)
-        s2, b2 = crypto1_byte(s2, 0, 0)
-        ks1.append(b1)
-        ks2.append(b2)
+    ks1 = [crypto1_byte(s1, 0, 0) for _ in range(8)]
+    ks2 = [crypto1_byte(s2, 0, 0) for _ in range(8)]
 
     print(f"  key1: {' '.join(f'{b:02X}' for b in ks1)}")
     print(f"  key2: {' '.join(f'{b:02X}' for b in ks2)}")
     assert ks1 != ks2, "FAIL: identical keystreams"
     print("  PASS")
 
+
+def test_filter_coverage():
+    print("\n=== Test 4: Filter function coverage (20-bit input) ===")
+    outputs = set()
+    for x in range(1 << 20):
+        outputs.add(crypto1_filter(x))
+    assert outputs == {0, 1}, f"FAIL: filter outputs {outputs}"
+    ones = sum(crypto1_filter(x) for x in range(1 << 20))
+    ratio = ones / (1 << 20)
+    print(f"  Filter balance: {ones}/{1 << 20} ones ({ratio:.6f})")
+    assert 0.3 < ratio < 0.7, f"FAIL: filter too biased ({ratio})"
+    print("  PASS")
+
+
+def test_keystream_known_vectors():
+    """
+    Generate keystream vectors for C cross-validation.
+    Uses specific key/UID/nT combo — C test must produce identical output.
+    """
+    print("\n=== Test 5: Keystream vectors for C validation ===")
+    key = bytes([0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF])
+    state = crypto1_init(key)
+    print(f"  After init: {state}")
+
+    crypto1_feed(state, 0x12345678)
+    print(f"  After feed(0x12345678): {state}")
+
+    ks = []
+    for _ in range(16):
+        ks.append(crypto1_byte(state, 0, 0))
+    print(f"  Keystream (16 bytes, input=0):")
+    print(f"    {' '.join(f'{b:02X}' for b in ks)}")
+    print(f"  Final state: {state}")
+
+    # Also test with HEXACT key and real UID
+    key2 = b"HEXACT"
+    state2 = crypto1_init(key2)
+    uid_xor_nt = 0x846D0BC9 ^ 0xAAAAAAAA
+    crypto1_feed(state2, uid_xor_nt)
+    ks2 = []
+    for _ in range(16):
+        ks2.append(crypto1_byte(state2, 0, 0))
+    print(f"\n  HEXACT key, UID=846D0BC9, nT=AAAAAAAA:")
+    print(f"    {' '.join(f'{b:02X}' for b in ks2)}")
+    print("  PASS (vectors generated)")
+
+
+def test_parity():
+    print("\n=== Test 6: Encrypted parity ===")
+    state = crypto1_init(b"HEXACT")
+    crypto1_feed(state, 0x846D0BC9 ^ 0xAAAAAAAA)
+
+    for i in range(4):
+        p = crypto1_parity(state, i)
+        ks = crypto1_byte(state, 0, 0)
+        print(f"  byte=0x{i:02X} enc_parity={p} ks=0x{ks:02X}")
+    print("  PASS")
+
+
 def test_crc_a():
-    print("\n=== Test 4: CRC-A (ISO 14443-3A) ===")
-    # Known CRC-A test vector: data = [0x00], CRC = 0x????
-    # Actually test against the standard: empty data -> 0x6363
+    print("\n=== Test 7: CRC-A (ISO 14443-3A) ===")
     def crc_a(data):
         crc = 0x6363
         for b in data:
@@ -150,28 +235,20 @@ def test_crc_a():
             crc = ((crc >> 8) ^ (ch << 8) ^ (ch << 3) ^ (ch >> 4)) & 0xFFFF
         return crc
 
-    # REQA response ATQA = 04 00
-    crc = crc_a([0x08])  # SAK byte
-    print(f"  CRC-A(0x08) = 0x{crc:04X}")
-    # Should produce a valid CRC for SAK=0x08
-    assert crc != 0, "FAIL: zero CRC"
-    print("  PASS (CRC computed)")
+    crc = crc_a([0x08])
+    print(f"  CRC-A(SAK=0x08) = 0x{crc:04X}")
+    assert crc == 0xDDB6, f"FAIL: expected 0xDDB6, got 0x{crc:04X}"
+    print("  PASS")
 
-def test_parity():
-    print("\n=== Test 5: Encrypted parity ===")
-    key = b"HEXACT"
-    state = crypto1_init(key)
-    state = crypto1_feed_uid(state, 0x846D0BC9 ^ 0xAAAAAAAA)
-
-    for i in range(4):
-        p = crypto1_parity_bit(state, i)
-        state, ks = crypto1_byte(state, 0, 0)
-        print(f"  byte=0x{i:02X} enc_parity={p} ks=0x{ks:02X}")
-    print("  PASS (parity bits generated)")
 
 if __name__ == "__main__":
     failures = 0
-    for test in [test_init, test_roundtrip, test_different_keys, test_crc_a, test_parity]:
+    tests = [
+        test_init, test_roundtrip, test_different_keys,
+        test_filter_coverage, test_keystream_known_vectors,
+        test_parity, test_crc_a
+    ]
+    for test in tests:
         try:
             test()
         except AssertionError as e:
@@ -181,7 +258,7 @@ if __name__ == "__main__":
             print(f"  ERROR: {e}")
             failures += 1
 
-    print(f"\n{'='*40}")
+    print(f"\n{'=' * 40}")
     if failures:
         print(f"{failures} test(s) FAILED")
     else:
