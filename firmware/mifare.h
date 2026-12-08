@@ -19,6 +19,7 @@ typedef enum {
     ST_IDLE = 0,
     ST_READY,
     ST_ACTIVE,
+    ST_AUTH_WAIT,
     ST_AUTHED,
     ST_HALT
 } mf_state_t;

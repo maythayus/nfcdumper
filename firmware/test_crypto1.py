@@ -83,9 +83,9 @@ def crypto1_bit(state, in_bit, is_encrypted):
 
 
 def crypto1_feed(state, data32):
-    """Feed 32 bits into LFSR (UID XOR nT during authentication)."""
-    for i in range(31, -1, -1):
-        crypto1_bit(state, (data32 >> i) & 1, 0)
+    """Feed 32 bits into LFSR (UID XOR nT during authentication). BEBIT ordering."""
+    for i in range(32):
+        crypto1_bit(state, (data32 >> (i ^ 24)) & 1, 0)
 
 
 def crypto1_byte(state, inp, is_encrypted):
@@ -97,16 +97,28 @@ def crypto1_byte(state, inp, is_encrypted):
 
 
 def crypto1_word(state, inp, is_encrypted):
-    """Encrypt/decrypt 32 bits."""
+    """Encrypt/decrypt 32 bits. BEBIT ordering (Proxmark3 compatible)."""
     result = 0
     for i in range(32):
-        result |= crypto1_bit(state, (inp >> i) & 1, is_encrypted) << i
+        result |= crypto1_bit(state, (inp >> (i ^ 24)) & 1, is_encrypted) << (i ^ 24)
     return result
 
 
 def crypto1_parity(state, byte_val):
     """Encrypted parity bit for a data byte."""
     return parity8(byte_val) ^ crypto1_filter(state.odd)
+
+
+def swap32(x):
+    return (((x & 0xFF) << 24) | ((x & 0xFF00) << 8) |
+            ((x >> 8) & 0xFF00) | ((x >> 24) & 0xFF))
+
+def prng_successor(x, n):
+    """MIFARE Classic PRNG (32-bit LFSR). Matches Proxmark3 crapto1."""
+    x = swap32(x)
+    for _ in range(n):
+        x = ((x >> 1) | (((x >> 16) ^ (x >> 18) ^ (x >> 19) ^ (x >> 21)) << 31)) & 0xFFFFFFFF
+    return swap32(x)
 
 
 # ============ TESTS ============
@@ -241,12 +253,85 @@ def test_crc_a():
     print("  PASS")
 
 
+def test_prng():
+    print("\n=== Test 8: MIFARE Classic PRNG ===")
+    nT = 0x01020304
+    s1 = prng_successor(nT, 1)
+    s64 = prng_successor(nT, 64)
+    s96 = prng_successor(nT, 96)
+    print(f"  nT          = 0x{nT:08X}")
+    print(f"  suc1(nT)    = 0x{s1:08X}")
+    print(f"  suc64(nT)   = 0x{s64:08X}")
+    print(f"  suc96(nT)   = 0x{s96:08X}")
+    assert s64 != nT, "FAIL: suc64 == nT"
+    assert s96 != s64, "FAIL: suc96 == suc64"
+    assert prng_successor(nT, 64) == prng_successor(prng_successor(nT, 32), 32), \
+        "FAIL: suc(64) != suc(suc(32),32)"
+    print("  PASS")
+
+
+def test_auth_protocol():
+    """
+    Full MIFARE Classic 3-pass auth handshake.
+    Simulates card and reader sides independently.
+    """
+    print("\n=== Test 9: Authentication protocol (3-pass) ===")
+    key = bytes([0xFF] * 6)
+    uid = 0x846D0BC9
+    nT = 0x01020304
+
+    # --- Card side: init and feed ---
+    card = crypto1_init(key)
+    crypto1_feed(card, uid ^ nT)
+
+    # --- Reader side: init and feed (must match) ---
+    reader = crypto1_init(key)
+    crypto1_feed(reader, uid ^ nT)
+
+    # Reader picks nR, computes aR = suc64(nT)
+    nR = 0xDEADBEEF
+    aR = prng_successor(nT, 64)
+    print(f"  nT = 0x{nT:08X}, nR = 0x{nR:08X}")
+    print(f"  aR = suc64(nT) = 0x{aR:08X}")
+
+    # Reader encrypts {nR}{aR}
+    nr_enc = crypto1_word(reader, nR, 0)
+    ar_enc = crypto1_word(reader, aR, 0)
+    print(f"  {{nR}}_enc = 0x{nr_enc:08X}, {{aR}}_enc = 0x{ar_enc:08X}")
+
+    # Card decrypts {nR}{aR}
+    nR_dec = crypto1_word(card, nr_enc, 1)
+    aR_dec = crypto1_word(card, ar_enc, 1)
+    print(f"  nR_dec = 0x{nR_dec:08X}, aR_dec = 0x{aR_dec:08X}")
+
+    assert nR_dec == nR, f"FAIL: nR mismatch 0x{nR_dec:08X} != 0x{nR:08X}"
+    assert aR_dec == aR, f"FAIL: aR mismatch 0x{aR_dec:08X} != 0x{aR:08X}"
+
+    # Card verifies and sends {aT}
+    aT = prng_successor(nT, 96)
+    aT_enc = crypto1_word(card, aT, 0)
+    print(f"  aT = suc96(nT) = 0x{aT:08X}, {{aT}}_enc = 0x{aT_enc:08X}")
+
+    # Reader decrypts {aT} and verifies
+    aT_dec = crypto1_word(reader, aT_enc, 1)
+    print(f"  aT_dec = 0x{aT_dec:08X}")
+    assert aT_dec == aT, f"FAIL: aT mismatch 0x{aT_dec:08X} != 0x{aT:08X}"
+
+    # Post-auth: both sides should produce identical keystream
+    card_ks = [crypto1_byte(card, 0, 0) for _ in range(8)]
+    reader_ks = [crypto1_byte(reader, 0, 0) for _ in range(8)]
+    print(f"  Card   keystream: {' '.join(f'{b:02X}' for b in card_ks)}")
+    print(f"  Reader keystream: {' '.join(f'{b:02X}' for b in reader_ks)}")
+    assert card_ks == reader_ks, "FAIL: post-auth keystream mismatch"
+    print("  PASS")
+
+
 if __name__ == "__main__":
     failures = 0
     tests = [
         test_init, test_roundtrip, test_different_keys,
         test_filter_coverage, test_keystream_known_vectors,
-        test_parity, test_crc_a
+        test_parity, test_crc_a, test_prng, test_auth_protocol
     ]
     for test in tests:
         try:

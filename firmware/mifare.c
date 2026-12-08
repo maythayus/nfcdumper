@@ -19,7 +19,20 @@ static mf_state_t g_state;
 static crypto1_state_t g_crypto;
 static int        g_authed;
 static uint8_t    g_authed_sector;
-static uint32_t   g_nonce_counter; /* simple incrementing nonce */
+static uint32_t   g_prng_state;
+static uint32_t   g_nT;
+
+static uint32_t swap32(uint32_t x) {
+    return ((x & 0xFF) << 24) | ((x & 0xFF00) << 8) |
+           ((x >> 8) & 0xFF00) | ((x >> 24) & 0xFF);
+}
+
+static uint32_t prng_successor(uint32_t x, uint32_t n) {
+    x = swap32(x);
+    while (n--)
+        x = (x >> 1) | (((x >> 16) ^ (x >> 18) ^ (x >> 19) ^ (x >> 21)) << 31);
+    return swap32(x);
+}
 
 /* CRC-A (ISO 14443-3A) */
 static uint16_t crc_a(const uint8_t *data, int len) {
@@ -39,7 +52,8 @@ void mf_init(const mf_card_t *card) {
     g_state = ST_IDLE;
     g_authed = 0;
     g_authed_sector = 0;
-    g_nonce_counter = 0x01020304; /* initial nonce, incremented each auth */
+    g_prng_state = 0x01020304;
+    g_nT = 0;
 }
 
 /*
@@ -115,7 +129,7 @@ int mf_process(const uint8_t *cmd_in, int cmd_len, uint8_t *resp, uint8_t *resp_
         }
     }
 
-    /* AUTH (0x60 = Key A, 0x61 = Key B) */
+    /* AUTH (0x60 = Key A, 0x61 = Key B) — Phase 1: card sends nT */
     if (cmd_len >= 2 && (cmd[0] == MF_CMD_AUTH_A || cmd[0] == MF_CMD_AUTH_B)) {
         uint8_t block = cmd[1];
         uint8_t sector = block / MF_BLOCKS_PER_SEC;
@@ -125,31 +139,58 @@ int mf_process(const uint8_t *cmd_in, int cmd_len, uint8_t *resp, uint8_t *resp_
             ? g_card->key_a[sector]
             : g_card->key_b[sector];
 
-        /* Step 1: Card sends nonce (nT) */
-        uint32_t nT = g_nonce_counter;
-        g_nonce_counter += 0x01010101; /* simple increment for now */
+        g_nT = g_prng_state;
+        g_prng_state = prng_successor(g_prng_state, 32);
 
-        /* Initialize Crypto1 with key */
         crypto1_init(&g_crypto, key);
 
-        /* Feed UID XOR nT */
-        uint32_t uid32 = ((uint32_t)g_card->uid[0])
-                       | ((uint32_t)g_card->uid[1] << 8)
-                       | ((uint32_t)g_card->uid[2] << 16)
-                       | ((uint32_t)g_card->uid[3] << 24);
-        crypto1_feed(&g_crypto, uid32 ^ nT);
+        uint32_t uid32 = ((uint32_t)g_card->uid[0] << 24)
+                       | ((uint32_t)g_card->uid[1] << 16)
+                       | ((uint32_t)g_card->uid[2] << 8)
+                       | ((uint32_t)g_card->uid[3]);
+        crypto1_feed(&g_crypto, uid32 ^ g_nT);
 
-        /* Send nT (plaintext, 4 bytes) */
-        resp[0] = (nT >> 24) & 0xFF;
-        resp[1] = (nT >> 16) & 0xFF;
-        resp[2] = (nT >>  8) & 0xFF;
-        resp[3] = (nT >>  0) & 0xFF;
+        resp[0] = (g_nT >> 24) & 0xFF;
+        resp[1] = (g_nT >> 16) & 0xFF;
+        resp[2] = (g_nT >>  8) & 0xFF;
+        resp[3] = (g_nT >>  0) & 0xFF;
 
         g_authed_sector = sector;
+        g_state = ST_AUTH_WAIT;
+        g_authed = 0;
+
+        return 4;
+    }
+
+    /* AUTH Phase 2: reader sends {nR}{aR} encrypted (8 bytes) */
+    if (g_state == ST_AUTH_WAIT && cmd_len >= 8) {
+        uint32_t nr_enc = ((uint32_t)cmd[0] << 24) | ((uint32_t)cmd[1] << 16)
+                        | ((uint32_t)cmd[2] << 8)  | cmd[3];
+        uint32_t ar_enc = ((uint32_t)cmd[4] << 24) | ((uint32_t)cmd[5] << 16)
+                        | ((uint32_t)cmd[6] << 8)  | cmd[7];
+
+        crypto1_word(&g_crypto, nr_enc, 1);
+        uint32_t aR = crypto1_word(&g_crypto, ar_enc, 1);
+
+        uint32_t expected_aR = prng_successor(g_nT, 64);
+        if (aR != expected_aR) {
+            g_state = ST_IDLE;
+            g_authed = 0;
+            return 0;
+        }
+
+        uint32_t aT = prng_successor(g_nT, 96);
+        uint32_t aT_enc = crypto1_word(&g_crypto, aT, 0);
+
+        resp[0] = (aT_enc >> 24) & 0xFF;
+        resp[1] = (aT_enc >> 16) & 0xFF;
+        resp[2] = (aT_enc >>  8) & 0xFF;
+        resp[3] = (aT_enc >>  0) & 0xFF;
+
         g_state = ST_AUTHED;
         g_authed = 1;
 
-        return 4; /* nT, 4 bytes plaintext */
+        return 4;
     }
 
     /* ---- Encrypted commands (after auth) ---- */

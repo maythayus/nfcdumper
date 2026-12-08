@@ -43,8 +43,8 @@ void crypto1_init(crypto1_state_t *state, const uint8_t key[6]) {
 }
 
 void crypto1_feed(crypto1_state_t *state, uint32_t data) {
-    for (int i = 31; i >= 0; i--)
-        crypto1_bit(state, (data >> i) & 1, 0);
+    for (int i = 0; i < 32; i++)
+        crypto1_bit(state, BEBIT(data, i), 0);
 }
 
 uint8_t crypto1_bit(crypto1_state_t *state, uint8_t input, int is_encrypted) {
@@ -73,7 +73,7 @@ uint8_t crypto1_byte(crypto1_state_t *state, uint8_t input, int is_encrypted) {
 uint32_t crypto1_word(crypto1_state_t *state, uint32_t input, int is_encrypted) {
     uint32_t result = 0;
     for (int i = 0; i < 32; i++)
-        result |= (uint32_t)crypto1_bit(state, (input >> i) & 1, is_encrypted) << i;
+        result |= (uint32_t)crypto1_bit(state, BEBIT(input, i), is_encrypted) << (i ^ 24);
     return result;
 }
 
