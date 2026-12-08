@@ -85,3 +85,11 @@ autopwn*_log.txt
 .proxmark3/
 # Build outputs / third-party APKs (do not distribute on public remote)
 *.apk
+# Firmware build artifacts
+firmware/*.o
+firmware/*.elf
+firmware/*.bin
+firmware/*.map
+firmware/*.tmp
+# Card data (contains real keys/UID/dump — NEVER commit)
+firmware/card_data.h
