@@ -1,15 +1,32 @@
 package com.nfcdumper;
 
 import android.util.Log;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.util.Arrays;
 
 /**
  * Direct NCI controller for Samsung S3NRN82 via /dev/sec-nfc.
- * Puts the NFC chip into NFC-A Listen mode for MIFARE Classic card emulation.
- * Requires root access and the system NFC service to be stopped.
+ *
+ * Launches /data/local/tmp/nfc_relay (hand-assembled ARM32 ELF) inside su.
+ * The binary performs open(), ioctl(SEC_NFC_SET_MODE=0x40045301, 1),
+ * dup2 to fd 3, then execs sh with a dd-based bidirectional relay.
+ *
+ * STATUS: ioctl path verified. open() succeeds, SET_MODE returns OK
+ * (kernel: "sec_nfc_set_mode: NFC mode is : 1"). However NCI commands
+ * fail because the chip needs its firmware loaded first:
+ *   kernel: "sec_nfc_read: read failed: return: -6 count: 258"  (-ENXIO)
+ *   kernel: "nfc_state_print: en:1 firm:0 power:1 irq:0"
+ *
+ * The Samsung HAL (sec.android.hardware.nfc@1.2-service) normally loads
+ * /vendor/firmware/nfc/sec_s3nrn82_firmware.bin (148KB) through the same
+ * device after setting mode=1. Without firmware the chip's bootloader
+ * cannot process NCI frames and read() fails with -ENXIO.
+ *
+ * Next step: either reverse-engineer the Samsung firmware download
+ * protocol from nfc_nci_sec.so, or use the HAL's HIDL INfc interface
+ * (android.hardware.nfc@1.2::INfc) and let it handle firmware/transport.
  */
 public final class NciController {
 
@@ -42,8 +59,9 @@ public final class NciController {
 
     private static final int NCI_STATUS_OK = 0x00;
 
-    private FileInputStream nfcIn;
-    private FileOutputStream nfcOut;
+    private Process suProcess;
+    private InputStream nfcIn;
+    private OutputStream nfcOut;
     private MifareEmulator emulator;
     private Thread workerThread;
     private volatile boolean running;
@@ -83,10 +101,23 @@ public final class NciController {
             execRoot("svc nfc disable");
             Thread.sleep(1000);
 
-            notify("Opening " + NFC_DEV + "...");
-            execRoot("chmod 666 " + NFC_DEV);
-            nfcIn = new FileInputStream(NFC_DEV);
-            nfcOut = new FileOutputStream(NFC_DEV);
+            notify("Launching native NFC relay (root)...");
+            suProcess = Runtime.getRuntime().exec(new String[]{"su", "-c",
+                "/data/local/tmp/nfc_relay"});
+            Thread.sleep(500);
+
+            try {
+                int exit = suProcess.exitValue();
+                String stderr = readStream(suProcess.getErrorStream());
+                error("nfc_relay exited immediately (rc=" + exit + "): " + stderr);
+                return;
+            } catch (IllegalThreadStateException ok) {
+                // still running — good
+            }
+
+            nfcIn = suProcess.getInputStream();
+            nfcOut = suProcess.getOutputStream();
+            notify("NFC relay running — device opened with ioctl SET_MODE");
 
             notify("NCI reset...");
             if (!nciReset()) { error("CORE_RESET failed"); return; }
@@ -178,8 +209,6 @@ public final class NciController {
             }
 
             if (mt == MT_NTF && gid == GID_RF && oid == OID_RF_DATA) {
-                // Data notification: msg[3] = conn_id, msg[4..] = data
-                // But first check if there are enough bytes
                 if (msg.length < 5) continue;
                 int dataLen = msg.length - 4;
                 byte[] cmdData = Arrays.copyOfRange(msg, 4, msg.length);
@@ -248,8 +277,12 @@ public final class NciController {
     }
 
     private void closeDevice() {
-        try { if (nfcIn != null) nfcIn.close(); } catch (IOException ignored) {}
         try { if (nfcOut != null) nfcOut.close(); } catch (IOException ignored) {}
+        try { if (nfcIn != null) nfcIn.close(); } catch (IOException ignored) {}
+        if (suProcess != null) {
+            suProcess.destroy();
+            suProcess = null;
+        }
         nfcIn = null;
         nfcOut = null;
     }
@@ -264,12 +297,30 @@ public final class NciController {
         if (callback != null) callback.onError(msg);
     }
 
-    private static void execRoot(String cmd) {
+private static String readStream(InputStream is) {
+        try {
+            byte[] buf = new byte[1024];
+            int n = is.available() > 0 ? is.read(buf) : 0;
+            return n > 0 ? new String(buf, 0, n).trim() : "";
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    private static int execRoot(String cmd) {
         try {
             Process p = Runtime.getRuntime().exec(new String[]{"su", "-c", cmd});
-            p.waitFor();
+            int rc = p.waitFor();
+            if (rc != 0) {
+                byte[] err = new byte[512];
+                int n = p.getErrorStream().read(err);
+                String msg = n > 0 ? new String(err, 0, n).trim() : "(no stderr)";
+                Log.w(TAG, "Root cmd rc=" + rc + ": " + cmd + " → " + msg);
+            }
+            return rc;
         } catch (Exception e) {
             Log.e(TAG, "Root cmd failed: " + cmd, e);
+            return -1;
         }
     }
 
