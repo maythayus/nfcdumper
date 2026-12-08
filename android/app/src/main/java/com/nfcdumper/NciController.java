@@ -95,7 +95,8 @@ public final class NciController {
             try { workerThread.join(3000); } catch (InterruptedException ignored) {}
         }
         closeDevice();
-        execRoot("svc nfc enable");
+        // Make sure no relay is still holding the HAL from this (or a crashed earlier) run.
+        execRoot("pkill -f " + RELAY_CLASS + " 2>/dev/null; sleep 1; svc nfc enable");
         notify("Stopped");
     }
 
@@ -103,6 +104,9 @@ public final class NciController {
         try {
             notify("Deploying HIDL relay...");
             if (!deployRelayDex()) { error("Could not deploy HIDL relay dex"); return; }
+
+            // Defensive: kill any stale relay that may still own the HAL.
+            execRoot("pkill -f " + RELAY_CLASS + " 2>/dev/null; sleep 1");
 
             notify("Disabling Android NFC service (releases HAL)...");
             execRoot("svc nfc disable");
