@@ -1,52 +1,66 @@
 # NFCDumper
 
-An Android MIFARE Classic reader/emulator plus a research toolkit for the
+An Android MIFARE Classic reader/emulator and research toolkit for the
 Samsung A10 NFC stack (S3NRN82 controller, S.LSI 4.5.10 firmware).
 
-This repository has two tracks:
+## Features
 
-1. **App (`android/`)** — a self-contained APK that reads and dumps
-   MIFARE Classic / Ultralight tags, with a `mfoc`-style nested
-   authentication attack and direct unlocked-block reads.
-2. **Research (`firmware/`, `magisk_module/`, `tools/`)** — a reverse
-   engineering set for the Samsung S3NRN82 NFC controller: a
-   Cortex-M0 bare-metal MIFARE emulator (C + startup), a Crypto-1
-   reference implementation validated against Proxmark3 crapto1, a
-   HIDL NCI relay that drives the vendor HAL from root, and a
-   Magisk module that overlays a custom
-   `/vendor/firmware/nfc/NFC_FW.bin`.
+### Android App (`android/`)
+- **Tag Reader** — read and dump MIFARE Classic 1K/4K and Ultralight tags
+- **Nested Attack** — `mfoc`-style nested authentication to recover unknown keys
+- **MIFARE Emulator** — Crypto-1 card emulation via NCI listen mode
+- **ROM Dump** — extract the S3NRN82 bootloader ROM (8 KB) via side-channel I2C probing (requires root)
+- **Hex Viewer** — color-coded ROM viewer with region highlighting (vectors, code, padding)
+- **Firmware Analysis** — interrupt vector table decoder, function identifier, and CPSID I patcher
 
-## Current status
+### Research Toolkit
+- **Firmware** (`firmware/`) — bare-metal ARM Cortex-M0 MIFARE emulator (C + startup) with Crypto-1 LFSR cipher
+- **Exploit** — Go-based S3NRN82 exploit using buffer overflow at `0x20002D74` for 1-byte memory probes
+- **HIDL NCI Relay** (`tools/`) — drives the vendor NFC HAL from root via `app_process`
+- **Magisk Module** (`magisk_module/`) — systemless overlay for custom `NFC_FW.bin`
+
+## Current Status
 
 | Component | Status |
 |-----------|--------|
-| Android app, read + dump MIFARE Classic 1K/4K | ✅ works |
-| Nested A→B authentication (mfoc-style) | ✅ works |
-| Crypto-1 LFSR implementation (C + Python ref) | ✅ 9/9 known-answer tests pass |
-| HIDL NCI relay via `app_process` under root | ✅ works |
-| MIFARE Classic emulation via Android NCI listen | ⚠️ partial, HCE-F path only |
-| Flashing custom firmware onto the S3NRN82 chip | ❌ written to flash, chip integrity check rejects it and the stock image is restored at next boot |
+| Android app — read + dump MIFARE Classic 1K/4K | Working |
+| Nested authentication attack (mfoc-style) | Working |
+| Crypto-1 LFSR (C + Python reference) | Working — 9/9 known-answer tests pass |
+| HIDL NCI relay via `app_process` (root) | Working |
+| ROM dump via side-channel exploit | Working — 8192/8192 bytes extracted |
+| Hex viewer + firmware analysis UI | Working |
+| MIFARE Classic emulation (NCI listen) | Partial — HCE-F path only |
+| Custom firmware flash to S3NRN82 | Research — writes to flash but chip integrity check rejects; stock image restored at next boot |
 
-The firmware track is research-grade. It writes successfully to the chip's
-flash (sectors 0–35, 151 KB), but the chip's internal bootloader verifies
-the image before executing it and falls back to the stock copy when the
-check fails. No chip damage or boot regression has been observed.
+The firmware track is research-grade. Writing to the chip's flash
+(sectors 0-35, 151 KB) succeeds, but the internal bootloader verifies
+the image before execution and falls back to stock when the check fails.
+No chip damage or boot regression has been observed.
 
 ## Hardware
 
 - Samsung Galaxy A10 (SM-A105FN), Android 11
-- NFC controller: Samsung S.LSI **S3NRN82** (ARM Cortex-M0, Thumb-only)
+- NFC controller: Samsung S.LSI **S3NRN82** (ARM Cortex-M0, Thumb-only, chip-id `0x82`)
 - Root via Magisk 30.7
-- Proxmark3 Ultimate Iceman (COM port, tuning ≈51 V at 13.56 MHz)
+- Proxmark3 Longa Ultimate PRO (Iceman firmware, COM9)
 
-## Building the Android app
+## Building the Android App
 
-```powershell
+Requirements: JDK 17, Android SDK.
+
+```bash
 cd android
-./gradlew.bat assembleDebug
+export JAVA_HOME="/path/to/jdk-17"
+export JAVA_TOOL_OPTIONS="-Djava.net.preferIPv4Stack=true"
+./gradlew assembleDebug
 ```
 
-APK: `android/app/build/outputs/apk/debug/app-debug.apk`.
+APK output: `android/app/build/outputs/apk/debug/app-debug.apk`
+
+Install on device:
+```bash
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+```
 
 ## Building the custom firmware
 
@@ -88,38 +102,81 @@ adb shell "su -c 'resetprop nfc.fw.force_download true && svc nfc disable && svc
 The firmware binary itself is **not** committed — it is derived from
 Samsung-signed material.
 
-## Proxmark3 verification
+## Proxmark3 Verification
 
-The PM3 Ultimate on COM9 is used to re-tune the antenna and sniff the
-emulator:
+Use the Proxmark3 to verify tag reads and emulation against a known-good
+reader. The bundled script `proxmark3_crypto1_validate.sh` automates the
+full workflow.
 
-```powershell
-pm3 -p COM9 -c "hw tune"
-pm3 -p COM9 -c "hf 14a reader"
-pm3 -p COM9 -c "hf mf sim --uid DEADBEEF"
+```bash
+# Detect a tag on the antenna
+pm3 -c "hf 14a info"
+
+# Read a block with Crypto-1 auth
+pm3 -c "hf mf rdbl --blk 0 -a -k FFFFFFFFFFFF"
+
+# Full key recovery + dump
+pm3 -c "hf mf autopwn"
+
+# Antenna tuning
+pm3 -c "hw tune"
 ```
 
-## Repository layout
+For the Longa Ultimate PRO clone, use the bundled client:
+```bash
+./proxmark3 COM9    # Windows
+```
+
+## Repository Layout
 
 ```
 nfc_backup/
-├── android/                      # Android app (reader/dumper, HIDL relay, emulator UI)
-│   └── app/src/main/java/com/nfcdumper/
-├── firmware/                     # S3NRN82 custom firmware (C + startup + linker)
+├── android/                        # Android app
+│   └── app/src/main/
+│       ├── java/com/nfcdumper/
+│       │   ├── MainActivity.java         # Main screen with navigation
+│       │   ├── MifareClassicDumper.java   # Tag reader / nested attack
+│       │   ├── MifareEmulator.java        # Crypto-1 card emulation
+│       │   ├── Crypto1.java               # LFSR cipher (Java)
+│       │   ├── RomDumper.java             # Side-channel ROM extraction
+│       │   ├── RomDumpActivity.java       # ROM dump UI
+│       │   ├── RomViewActivity.java       # Hex viewer with color regions
+│       │   ├── FirmwarePatcher.java       # Binary patcher (CPSID→NOP)
+│       │   ├── AnalysisActivity.java      # Vector table + function analysis
+│       │   ├── NciController.java         # NCI HAL interface
+│       │   └── EmulatorActivity.java      # Emulation control
+│       └── assets/
+│           ├── exploit_writer_arm64       # Native exploit binary (Go, arm64)
+│           └── a10_bootloader.bin         # Verified S3NRN82 bootloader ROM
+├── firmware/                       # S3NRN82 custom firmware (C + startup + linker)
 │   ├── main.c  mifare.c  crypto1.c  startup.s  linker.ld  Makefile
-│   ├── card_data.h               # gitignored — real badge dump
-│   └── test_crypto1.py           # Crypto-1 known-answer tests
-├── magisk_module/                # Magisk systemless overlay
+│   ├── card_data.h                 # gitignored — real badge data
+│   └── test_crypto1.py             # Crypto-1 known-answer tests
+├── magisk_module/                  # Magisk systemless overlay
 │   └── s3nrn82-fw-emulator/
-├── tools/                        # Analysis & relay tools (dumper APIs, hidl_nci)
-└── docs/                         # Procedure notes
+├── tools/                          # Analysis & relay tools (hidl_nci)
+├── proxmark3_crypto1_validate.sh   # PM3 verification script
+└── docs/                           # Research notes
 ```
 
-## What is NOT in this repository (by policy)
+## S3NRN82 Bootloader ROM
+
+The app includes a verified dump of the S3NRN82 bootloader ROM (8192 bytes,
+address range `0x0000`–`0x1FFF`):
+
+- **Vectors**: `0x0000`–`0x00BF` — 48 Cortex-M0 interrupt vectors
+- **Code**: `0x00C0`–`0x1D87` — 7560 bytes of Thumb instructions
+- **Padding**: `0x1D88`–`0x1FFF` — `0xFF` fill
+- **Initial SP**: `0x20003000`, **Reset vector**: `0x000002F5`
+
+Extracted via side-channel I2C probing with transition-based decoding,
+corrected through multi-pass re-reads (fixdump) and reference verification.
+
+## What is NOT in This Repository (by policy)
 
 - Real badge dumps, UIDs, or Crypto-1 keys
 - Samsung vendor HAL binaries pulled from the device
-- Stock `sec_s3nrn82_firmware.bin` and iskuri header bytes
+- Stock `sec_s3nrn82_firmware.bin` and header bytes
 - Proxmark3 traces or logs containing card data
 
 See `.gitignore` for the full list.
