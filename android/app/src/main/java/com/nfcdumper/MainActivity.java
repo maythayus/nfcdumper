@@ -67,6 +67,15 @@ public class MainActivity extends Activity {
         findViewById(R.id.simulateButton).setOnClickListener(v ->
             startActivity(new Intent(this, EmulatorActivity.class)));
 
+        findViewById(R.id.romDumpButton).setOnClickListener(v ->
+            startActivity(new Intent(this, RomDumpActivity.class)));
+
+        findViewById(R.id.romViewButton).setOnClickListener(v ->
+            startActivity(new Intent(this, RomViewActivity.class)));
+
+        findViewById(R.id.analysisButton).setOnClickListener(v ->
+            startActivity(new Intent(this, AnalysisActivity.class)));
+
         clearButton = findViewById(R.id.scanButton);
         if (clearButton != null) {
             clearButton.setText("Effacer");

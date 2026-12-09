@@ -25,5 +25,20 @@
             android:exported="false"
             android:label="MIFARE Emulator" />
 
+        <activity
+            android:name=".RomDumpActivity"
+            android:exported="false"
+            android:label="ROM Dumper" />
+
+        <activity
+            android:name=".RomViewActivity"
+            android:exported="false"
+            android:label="ROM Hex Viewer" />
+
+        <activity
+            android:name=".AnalysisActivity"
+            android:exported="false"
+            android:label="Firmware Analysis" />
+
     </application>
 </manifest>
