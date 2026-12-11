@@ -3,6 +3,7 @@
 
     <!-- NFC permission - required for tag detection -->
     <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 
     <application
         android:allowBackup="true"
@@ -22,7 +23,7 @@
 
         <activity
             android:name=".EmulatorActivity"
-            android:exported="false"
+            android:exported="true"
             android:label="MIFARE Emulator" />
 
         <activity
@@ -39,6 +40,18 @@
             android:name=".AnalysisActivity"
             android:exported="false"
             android:label="Firmware Analysis" />
+
+        <service
+            android:name=".MifareHceService"
+            android:exported="true"
+            android:permission="android.permission.BIND_NFC_SERVICE">
+            <intent-filter>
+                <action android:name="android.nfc.cardemulation.action.HOST_APDU_SERVICE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.nfc.cardemulation.host_apdu_service"
+                android:resource="@xml/hce_aids" />
+        </service>
 
     </application>
 </manifest>

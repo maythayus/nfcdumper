@@ -47,6 +47,10 @@ public final class MifareEmulator {
     private int prngState;
     private int nT;
 
+    public byte[] getUid() { return uid.clone(); }
+    public int getAtqa() { return atqa; }
+    public byte getSak() { return sak; }
+
     public MifareEmulator(byte[] uid, int atqa, byte sak, byte[][] keyA, byte[][] keyB, byte[][] blocks) {
         this.uid = uid.clone();
         this.atqa = atqa;

@@ -2,11 +2,18 @@ package com.nfcdumper;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.Button;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Card emulation UI. Loads a default MIFARE Classic 1K card image,
@@ -38,6 +45,10 @@ public class EmulatorActivity extends Activity implements NciController.Callback
             if (emulating) stopEmulation();
             else           startEmulation();
         });
+
+        if (getIntent().getBooleanExtra("autostart", false)) {
+            startButton.postDelayed(this::startEmulation, 500);
+        }
     }
 
     @Override
@@ -47,32 +58,30 @@ public class EmulatorActivity extends Activity implements NciController.Callback
     }
 
     private void startEmulation() {
-        byte[] uid = {(byte) 0xDE, (byte) 0xAD, (byte) 0xBE, (byte) 0xEF};
-        int atqa = 0x0004;
-        byte sak = 0x08;
+        byte[][] blocks = loadDumpFromFile();
+        if (blocks == null) {
+            appendLog("[ERROR] No dump file found. Push .eml to /sdcard/emulate.eml");
+            detailText.setText("Push dump: adb push dump.eml /sdcard/emulate.eml");
+            return;
+        }
+
+        byte[] uid = new byte[4];
+        System.arraycopy(blocks[0], 0, uid, 0, 4);
+        int atqa = ((blocks[0][7] & 0xFF) << 8) | (blocks[0][6] & 0xFF);
+        if (atqa == 0) atqa = 0x0004;
+        byte sak = (byte)(blocks[0][5] & 0x7F);
+        if (sak == 0) sak = 0x08;
 
         byte[][] keyA = new byte[16][6];
         byte[][] keyB = new byte[16][6];
         for (int s = 0; s < 16; s++) {
-            for (int i = 0; i < 6; i++) { keyA[s][i] = (byte) 0xFF; keyB[s][i] = (byte) 0xFF; }
-        }
-
-        byte[][] blocks = new byte[64][16];
-        blocks[0][0] = uid[0]; blocks[0][1] = uid[1];
-        blocks[0][2] = uid[2]; blocks[0][3] = uid[3];
-        blocks[0][4] = (byte)(uid[0] ^ uid[1] ^ uid[2] ^ uid[3]);
-        blocks[0][5] = (byte) 0x08;
-        blocks[0][6] = 0x04; blocks[0][7] = 0x00;
-
-        for (int s = 0; s < 16; s++) {
             int trailer = s * 4 + 3;
-            System.arraycopy(keyA[s], 0, blocks[trailer], 0, 6);
-            blocks[trailer][6] = (byte) 0xFF;
-            blocks[trailer][7] = 0x07;
-            blocks[trailer][8] = (byte) 0x80;
-            blocks[trailer][9] = 0x69;
-            System.arraycopy(keyB[s], 0, blocks[trailer], 10, 6);
+            System.arraycopy(blocks[trailer], 0, keyA[s], 0, 6);
+            System.arraycopy(blocks[trailer], 10, keyB[s], 0, 6);
         }
+
+        String uidHex = String.format("%02X%02X%02X%02X", uid[0] & 0xFF, uid[1] & 0xFF, uid[2] & 0xFF, uid[3] & 0xFF);
+        appendLog("[INFO] Loaded dump UID=" + uidHex + " ATQA=" + String.format("%04X", atqa) + " SAK=" + String.format("%02X", sak));
 
         MifareEmulator emu = new MifareEmulator(uid, atqa, sak, keyA, keyB, blocks);
         nci = new NciController(this, emu, this);
@@ -81,6 +90,43 @@ public class EmulatorActivity extends Activity implements NciController.Callback
         emulating = true;
         startButton.setText("Stop Emulation");
         startButton.setBackgroundColor(0xFFC62828);
+    }
+
+    private byte[][] loadDumpFromFile() {
+        File emlFile = new File("/sdcard/emulate.eml");
+        if (!emlFile.exists() || !emlFile.canRead()) {
+            emlFile = new File(Environment.getExternalStorageDirectory(), "emulate.eml");
+        }
+        if (!emlFile.exists() || !emlFile.canRead()) {
+            emlFile = new File(getFilesDir(), "emulate.eml");
+        }
+        if (!emlFile.exists() || !emlFile.canRead()) {
+            emlFile = new File("/data/local/tmp/emulate.eml");
+        }
+        if (!emlFile.exists() || !emlFile.canRead()) return null;
+
+        try (BufferedReader br = new BufferedReader(new FileReader(emlFile))) {
+            List<String> lines = new ArrayList<>();
+            String line;
+            while ((line = br.readLine()) != null) {
+                line = line.trim();
+                if (line.length() == 32 && line.matches("[0-9A-Fa-f]+")) {
+                    lines.add(line);
+                }
+            }
+            if (lines.size() != 64) return null;
+
+            byte[][] blocks = new byte[64][16];
+            for (int i = 0; i < 64; i++) {
+                String hex = lines.get(i);
+                for (int j = 0; j < 16; j++) {
+                    blocks[i][j] = (byte) Integer.parseInt(hex.substring(j * 2, j * 2 + 2), 16);
+                }
+            }
+            return blocks;
+        } catch (IOException e) {
+            return null;
+        }
     }
 
     private void stopEmulation() {

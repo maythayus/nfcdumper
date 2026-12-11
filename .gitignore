@@ -76,6 +76,9 @@ local.properties
 # macOS
 .DS_Store
 
+# --- Local synthesis / research notes with sensitive data ---
+SYNTHESE_COMPLETE.md
+
 # --- Sensitive NFC research artifacts (keys / badge data) — do NOT publish ---
 Hexact_Badge_Analysis.md
 V95PRO/
